@@ -1,0 +1,113 @@
+Vayu Axis Rev A0, Stage 2 power front end (tools/stage2_stress.py)
+
+1. Set points
+  Input OV cut-off (LM74800-Q1, R 1000 k / 32.4 k): 38.1 / 39.2 / 40.4 V min/typ/max (above 36 V max input)
+  LM5177 UVLO (R 348 k / 86.6 k): on 7.51/8.01/8.51 V, off 5.87/6.02/6.17 V
+  LM5177 RT for 300 kHz: 100.4 k -> 100 k; RSLOPE = 125 k -> 124 k; Rcs/L = 400 Hz (100-8000 Hz window); VOUT = 12.02 V
+  PWR_FAIL threshold (TPS3700, R 200 k / 10.0 k + diode OR): 8.50 / 8.58 / 8.67 V input
+
+2. Steady-state operating points at +85 C (60 W at 12V_SOM, 64.8 W budget input + 5 W charger)
+  VIN  9.0 V: Iin  7.76 A, OR path 1.03 W; LM5177 IL  7.25 A, ripple 0.75 A pp, peak  7.62 A, loss 2.73 W (cond 2.41, sw 0.26, gate 0.06)
+  VIN 24.0 V: Iin  2.91 A, OR path 0.15 W; LM5177 IL  4.99 A, ripple 2.00 A pp, peak  5.99 A, loss 1.57 W (cond 1.15, sw 0.36, gate 0.06)
+  VIN 36.0 V: Iin  1.94 A, OR path 0.06 W; LM5177 IL  4.99 A, ripple 2.67 A pp, peak  6.33 A, loss 1.74 W (cond 1.15, sw 0.54, gate 0.06)
+  LM5177 peak current limit with 4 mOhm: 9.6 / 12.5 / 14.6 A min/typ/max
+
+3. Surge IEC 61000-4-5, 1.2/50 us open circuit, 2 Ohm line to line (DC power port), +85 C
+   Model: CWG open-circuit wave (IEC 61000-4-5 Annex A constants) behind 2 Ohm, no coupling capacitor (worst case);
+   TVS = VBRmax(85 C) + RD(8/20) x I; path Q1+Q2 hot RDS + 10 mOhm ESR into VIN_OR bulk; 64.8 W constant-power load;
+   HGATE opens 5.4 us + 1 us after the input passes the OV threshold max.
+  0.5 kV             C   304 uF (nominal) VIN  9.0 V: Ifet pk  245.9 A, VIN_OR pk  39.6 V, I_TVS pk   79.4 A, V_clamp pk  69.8 V, E(Q)  14.1 mJ
+  0.5 kV             C   304 uF (nominal) VIN 24.0 V: Ifet pk  245.9 A, VIN_OR pk  38.9 V, I_TVS pk  161.8 A, V_clamp pk  77.5 V, E(Q)   8.4 mJ
+  0.5 kV             C   304 uF (nominal) VIN 36.0 V: Ifet pk  245.9 A, VIN_OR pk  41.0 V, I_TVS pk  211.6 A, V_clamp pk  82.1 V, E(Q)   3.1 mJ
+  0.5 kV             C   206 uF (worst  ) VIN  9.0 V: Ifet pk  245.6 A, VIN_OR pk  40.6 V, I_TVS pk  122.3 A, V_clamp pk  73.8 V, E(Q)  11.1 mJ
+  0.5 kV             C   206 uF (worst  ) VIN 24.0 V: Ifet pk  245.6 A, VIN_OR pk  40.8 V, I_TVS pk  177.3 A, V_clamp pk  78.9 V, E(Q)   6.6 mJ
+  0.5 kV             C   206 uF (worst  ) VIN 36.0 V: Ifet pk  245.6 A, VIN_OR pk  43.4 V, I_TVS pk  211.7 A, V_clamp pk  82.1 V, E(Q)   3.1 mJ
+  1 kV (information) C   304 uF (nominal) VIN  9.0 V: Ifet pk  491.9 A, VIN_OR pk  37.4 V, I_TVS pk  341.5 A, V_clamp pk  94.1 V, E(Q)  32.1 mJ
+  1 kV (information) C   304 uF (nominal) VIN 24.0 V: Ifet pk  491.8 A, VIN_OR pk  36.9 V, I_TVS pk  418.1 A, V_clamp pk 101.2 V, E(Q)  15.6 mJ
+  1 kV (information) C   304 uF (nominal) VIN 36.0 V: Ifet pk  491.8 A, VIN_OR pk  45.8 V, I_TVS pk  437.5 A, V_clamp pk 103.0 V, E(Q)  11.9 mJ
+    -> 1 kV TVS current 437 A vs 320 A rated at +85 C: 137 %. 1 kV line to line is NOT met by the on-board TVS.
+  1 kV (information) C   206 uF (worst  ) VIN  9.0 V: Ifet pk  491.2 A, VIN_OR pk  41.3 V, I_TVS pk  370.0 A, V_clamp pk  96.8 V, E(Q)  25.5 mJ
+  1 kV (information) C   206 uF (worst  ) VIN 24.0 V: Ifet pk  491.2 A, VIN_OR pk  41.6 V, I_TVS pk  421.8 A, V_clamp pk 101.6 V, E(Q)  14.5 mJ
+  1 kV (information) C   206 uF (worst  ) VIN 36.0 V: Ifet pk  491.2 A, VIN_OR pk  50.3 V, I_TVS pk  437.5 A, V_clamp pk 103.0 V, E(Q)  11.8 mJ
+  TVS 8/20 rating at +85 C: 444 A x 0.72 = 320 A
+  Q1/Q2 surge: 519 W peak, ZthJC(50 us) x RthJC = 20 mK/W -> dTj 10.4 K on top of 111 C steady state
+
+4. EFT IEC 61000-4-4 (2 kV, 5/50 ns, 5 kHz/100 kHz): energy per pulse < 4 mJ into 50 Ohm; absorbed by the 100 nF
+   100 V X7R across each input at the terminal plus the TVS; no separate check. ESD at the terminal: TVS.
+
+5. Hold-up (spec Rev A0: ~100 ms)
+  Load after hardware shed: 24.0 W at 12V_SOM -> 27.2 W input; 100 ms -> 2.72 J
+  Bank 46 V down to 6.67 V (UVLO off max + 0.5 V): C >= 2.59 mF nominal, 4.63 mF with tolerance and -40 C
+  Fitted 5 x 1000 uF 63 V: 193 ms nominal, 108 ms at -20 % and -40 C
+  Switch-over gap: 78 us (2.88 mJ) carried by VIN_OR bulk 206 uF (worst): 8.50 V -> 6.66 V
+  Charger LM5156 SEPIC: bank set point 46.3 V, D 0.796, winding ripple 1.02 A pp, switch peak 1.53 A, current limit 1.86/2.14 A
+  Bank charge from 12V_SOM via LM5156 SEPIC at 5 W input: 1.3 s energy-limited (+ current-limited start), bank ready before QyneticOS boot
+
+6. Loss and thermal estimate at +85 C ambient (board-level RthJA from datasheets; enclosure model in Stage 5/9)
+  VIN  9.0 V: OR path 1.03 W + LM5177 stage 2.73 W + LM7480/control ~0.10 W = 3.87 W -> efficiency input to 12V_SOM 93.9 %
+  VIN 24.0 V: OR path 0.15 W + LM5177 stage 1.57 W + LM7480/control ~0.10 W = 1.81 W -> efficiency input to 12V_SOM 97.1 %
+  VIN 36.0 V: OR path 0.06 W + LM5177 stage 1.74 W + LM7480/control ~0.10 W = 1.91 W -> efficiency input to 12V_SOM 96.9 %
+  Hottest switch at 9 V: buck high side 0.71 W -> Tj 121 C; Q1/Q2 0.52 W each -> Tj 111 C
+
+7. Derating checks
+passed   derating  Q1-Q4 CSD19532Q5B: ID at 9 V [steady]: 7.756 A vs 92 A: 8 % (limit 70 %)
+passed   derating  Q10-Q13 BSC070N10LS5: ID at 9 V [steady]: 7.246 A vs 61 A: 12 % (limit 70 %) (61 A rating is at TC 100 C)
+passed   derating  L1 XAL1010-103ME: Irms at 9 V [steady]: 7.246 A vs 11.5 A: 63 % (limit 70 %)
+passed   derating  L1 XAL1010-103ME: peak vs Isat at 9 V [steady]: 7.623 A vs 17.5 A: 44 % (limit 70 %)
+passed   derating  R_CS 4 mOhm: peak vs current limit min at 9 V [steady]: 7.623 A vs 9.625 A: 79 % (limit 83 %) (20 % headroom rule, LM5177 8.2.2.4)
+passed   derating  Q1-Q4 CSD19532Q5B: ID at 24 V [steady]: 2.908 A vs 92 A: 3 % (limit 70 %)
+passed   derating  Q10-Q13 BSC070N10LS5: ID at 24 V [steady]: 4.993 A vs 61 A: 8 % (limit 70 %) (61 A rating is at TC 100 C)
+passed   derating  L1 XAL1010-103ME: Irms at 24 V [steady]: 4.993 A vs 11.5 A: 43 % (limit 70 %)
+passed   derating  L1 XAL1010-103ME: peak vs Isat at 24 V [steady]: 5.993 A vs 17.5 A: 34 % (limit 70 %)
+passed   derating  R_CS 4 mOhm: peak vs current limit min at 24 V [steady]: 5.993 A vs 9.625 A: 62 % (limit 83 %) (20 % headroom rule, LM5177 8.2.2.4)
+passed   derating  Q1-Q4 CSD19532Q5B: ID at 36 V [steady]: 1.939 A vs 92 A: 2 % (limit 70 %)
+passed   derating  Q10-Q13 BSC070N10LS5: ID at 36 V [steady]: 4.993 A vs 61 A: 8 % (limit 70 %) (61 A rating is at TC 100 C)
+passed   derating  L1 XAL1010-103ME: Irms at 36 V [steady]: 4.993 A vs 11.5 A: 43 % (limit 70 %)
+passed   derating  L1 XAL1010-103ME: peak vs Isat at 36 V [steady]: 6.327 A vs 17.5 A: 36 % (limit 70 %)
+passed   derating  R_CS 4 mOhm: peak vs current limit min at 36 V [steady]: 6.327 A vs 9.625 A: 66 % (limit 83 %) (20 % headroom rule, LM5177 8.2.2.4)
+passed   derating  L1 XAL1010-103ME: current limit max vs Isat [limit]: 14.62 A vs 17.5 A: 84 % (limit 100 %) (must stay below Isat)
+passed   derating  LM5177: gate charge per driver [steady]: 2e-08 C vs 4.2e-08 C: 48 % (limit 80 %)
+passed   derating  U1-U2 LM74800-Q1: A_op (36 V max input) [steady]: 36 V vs 65 V: 55 % (limit 80 %)
+passed   derating  U1-U2 LM74800-Q1: VS_op (36 V max input) [steady]: 36 V vs 65 V: 55 % (limit 80 %)
+passed   derating  U1-U2 LM74800-Q1: A_op (46.9 V bank dump) [steady]: 47.23 V vs 65 V: 73 % (limit 80 %)
+passed   derating  U3 LM5177: VIN_op (36 V max input) [steady]: 36 V vs 60 V: 60 % (limit 80 %)
+passed   derating  U3 LM5177: VIN_op (46.9 V bank dump) [steady]: 47.23 V vs 60 V: 79 % (limit 80 %)
+passed   derating  Q1-Q4 CSD19532Q5B: VDS (36 V input against -36 V reversed input) [steady]: 72 V vs 100 V: 72 % (limit 80 %)
+passed   derating  Q1-Q4 CSD19532Q5B: VDS (46.9 V bank dump) [steady]: 47.23 V vs 100 V: 47 % (limit 80 %)
+passed   derating  Q10-Q13 BSC070N10LS5: VDS (46.9 V bank dump) [steady]: 47.23 V vs 100 V: 47 % (limit 80 %)
+passed   derating  D1-D2 SMC50J48CA: VRM (36 V max input) [steady]: 36 V vs 48 V: 75 % (limit 80 %)
+passed   derating  U5 TPS48110-Q1: VS_op (46.9 V bank dump) [steady]: 47.23 V vs 80 V: 59 % (limit 80 %)
+passed   derating  U4 TPS3700: VDD_op (12.6 V) [steady]: 12.62 V vs 18 V: 70 % (limit 80 %)
+passed   derating  U6 LM5156: BIAS_op (12.6 V) [steady]: 12.62 V vs 60 V: 21 % (limit 80 %)
+passed   derating  D7 STPS3H100U: VRRM (59.8 V) [steady]: 59.84 V vs 100 V: 60 % (limit 80 %)
+passed   derating  Q20 BSC070N10LS5: VDS (59.8 V) [steady]: 59.84 V vs 100 V: 60 % (limit 80 %)
+passed   derating  D5-D6 STPS1H100A: VRRM (36 V input against -36 V reversed input) [steady]: 72 V vs 100 V: 72 % (limit 80 %)
+passed   derating  U3 LM5177: BIAS_abs (12.6 V) [steady]: 12.62 V vs 50 V: 25 % (limit 80 %)
+warning  derating  U1-U2 LM74800-Q1: C to A, reversed input -36 V vs other input +36 V [steady]: 72 V vs 85 V: 85 % (limit 80 %) DEV-01: below absolute maximum, above derating; fault case only, needs approval.
+passed   derating  U1-U2 LM74800-Q1: A at reversed input [steady]: -36 V vs -60 V: 60 % (limit 80 %)
+passed   derating  U1-U2 LM74800-Q1: DGATE drive vs MOSFET VGS [steady]: 13 V vs 20 V: 65 % (limit 80 %)
+passed   derating  D1-D2 SMC50J48CA: reversed input -36 V (bidirectional, VRM) [steady]: 36 V vs 48 V: 75 % (limit 80 %)
+warning  derating  F1-F2 fuse: rating: pending datasheet (CONFIRM: Littelfuse 456 series 20 A 125 V DC (0456020.ER) datasheet; temperature rerating curve)
+warning  derating  C VIN_OR bulk: rating: pending datasheet (CONFIRM: 63 V aluminium-polymer hybrid, 100 uF, -55 to 125 C (Panasonic EEH-ZA1J101P class) datasheet)
+warning  derating  C hold-up bank: rating: pending datasheet (CONFIRM: 63 V aluminium electrolytic 1000 uF, -40 to 105 C or better, low-temperature ESR and capacitance)
+warning  derating  C VIN_OR ceramics: rating: pending datasheet (CONFIRM: 100 V X7R 1210 2.2 uF (Murata GRM32 class) DC-bias curve)
+passed   derating  D1-D2 SMC50J48CA: 8/20 pulse current at 0.5 kV [transient]: 211.7 A vs 319.7 A: 66 % (limit 70 %) (derated to +85 C, Figure 3)
+passed   derating  Q1-Q4 CSD19532Q5B: surge pulse current [transient]: 245.9 A vs 400 A: 61 % (limit 70 %)
+passed   derating  Q1-Q4 CSD19532Q5B: VDS at clamp (Q1 off, VIN_OR at 9 V) [transient]: 73.08 V vs 100 V: 73 % (limit 80 %)
+passed   derating  Q1-Q4 CSD19532Q5B: Tj during surge at 9 V full load [transient]: 121.2 C vs 150 C: 81 % (limit 83 %)
+passed   derating  U1-U2 LM74800-Q1: VIN_OR peak during 0.5 kV surge [transient]: 43.39 V vs 70 V: 62 % (limit 80 %)
+passed   derating  U3 LM5177: VIN_OR peak during 0.5 kV surge [transient]: 43.39 V vs 85 V: 51 % (limit 80 %)
+passed   derating  Q10-Q13 BSC070N10LS5: VIN_OR peak during 0.5 kV surge [transient]: 43.39 V vs 100 V: 43 % (limit 80 %)
+passed   derating  U1-U2 LM74800-Q1: VS behind 1 k / 1 uF during surge [transient]: 38.68 V vs 70 V: 55 % (limit 80 %)
+passed   derating  U4 TPS3700: INA+/INB- at clamp voltage [transient]: 3.908 V vs 7 V: 56 % (limit 80 %)
+passed   derating  C hold-up bank: hold-up at worst capacitance [function]: 107.9 ms vs 100 ms: capacitance loss at -40 C is an allowance until the capacitor datasheet is in (CONFIRM)
+passed   derating  VIN_OR bulk: switch-over gap stays above LM5177 UVLO off max + 0.3 V [function]: 6.663 V vs 6.473 V: 
+passed   derating  U6 LM5156: duty cycle vs DMAX min at 100 kHz [steady]: 0.796 - vs 0.9 -: 88 % (limit 90 %)
+passed   derating  L2 MSD1278-473ML: current limit max vs Isat [steady]: 2.14 A vs 5.2 A: 41 % (limit 70 %)
+passed   derating  L2 MSD1278-473ML: Irms (both windings) at 5 W [steady]: 0.4161 A vs 1.45 A: 29 % (limit 70 %)
+passed   derating  D7 STPS3H100U: IF(AV) at current limit [steady]: 0.4365 A vs 3 A: 15 % (limit 70 %)
+passed   derating  U6 LM5156: bank set point vs LM5177 VIN_op [steady]: 47.23 V vs 60 V: 79 % (limit 80 %)
+passed   derating  Q10 BSC070N10LS5: Tj at 9 V full load [temperature]: 120.7 C vs 125 C: RthJA 50 C/W, 6 cm2 copper
+passed   derating  Q1-Q4 CSD19532Q5B: Tj at 9 V full load [temperature]: 110.8 C vs 125 C: RthJA 50 C/W, 1 in2 2 oz
+
+warning  stage2    54 passed, 0 failed, 4 pending datasheet (CONFIRM), 1 deviation awaiting approval

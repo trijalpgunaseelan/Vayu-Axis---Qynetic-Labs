@@ -1,0 +1,14 @@
+Stage 2 check runs, 2026-12-13 (container kicad/kicad:9.0.9, kicad-cli version 9.0.9)
+
+$ python3 tools/stage2_stress.py > docs/evidence/stage2/stage2_stress-output.txt    (exit 0)
+warning  stage2    54 passed, 0 failed, 4 pending datasheet (CONFIRM), 1 deviation awaiting approval
+
+$ docker run --rm -u root -v $PWD:/work -w /work kicad/kicad:9.0.9 python3 tools/kicad/gen_power_sch.py
+passed   schgen    115 symbols, 67 nets written to hardware/kicad/vayu-axis-power/vayu-axis-power.kicad_sch
+passed   schgen    every local net has two or more pins
+
+$ docker run ... kicad-cli sch erc --severity-all --format report -o docs/evidence/stage2/erc-report.txt hardware/kicad/vayu-axis-power/vayu-axis-power.kicad_sch
+ ** ERC messages: 0  Errors 0  Warnings 0
+
+$ docker run ... kicad-cli sch export netlist -o docs/evidence/stage2/power.net ...
+$ docker run ... kicad-cli sch export pdf -o docs/evidence/stage2/vayu-axis-power.pdf ...

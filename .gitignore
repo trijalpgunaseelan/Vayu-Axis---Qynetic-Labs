@@ -9,3 +9,4 @@ gerbers/
 !hardware/datasheets/**/*.pdf
 __pycache__/
 logs/
+!docs/evidence/**/*.pdf

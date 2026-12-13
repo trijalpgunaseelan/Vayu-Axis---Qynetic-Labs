@@ -127,6 +127,8 @@ Notes:
 
 ## 4. Power tree
 
+> Stage 2 update (13 December 2026): the OR-ing stage is now LM74800-Q1 with back-to-back FETs, the buck-boost is the LM5177, and the hold-up bank is 46.3 V. See [`02-power-front-end.md`](02-power-front-end.md), section 1. The Stage 1 text below is kept as reviewed.
+
 ```
  VIN_A 9-36 V ─┬─ fuse ─ TVS ─ LM74700-class ideal diode ─┐
  VIN_B 9-36 V ─┴─ fuse ─ TVS ─ LM74700-class ideal diode ─┴─ VIN_OR ──┬── input monitor ── PWR_FAIL_L (P4.4, GPIO0, IRQ)
