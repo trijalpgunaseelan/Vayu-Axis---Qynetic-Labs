@@ -10,3 +10,5 @@ gerbers/
 __pycache__/
 logs/
 !docs/evidence/**/*.pdf
+build/
+!archive/datasheets-unused/*.pdf

@@ -83,7 +83,7 @@ passed   derating  D7 STPS3H100U: VRRM (59.8 V) [steady]: 59.84 V vs 100 V: 60 %
 passed   derating  Q20 BSC070N10LS5: VDS (59.8 V) [steady]: 59.84 V vs 100 V: 60 % (limit 80 %)
 passed   derating  D5-D6 STPS1H100A: VRRM (36 V input against -36 V reversed input) [steady]: 72 V vs 100 V: 72 % (limit 80 %)
 passed   derating  U3 LM5177: BIAS_abs (12.6 V) [steady]: 12.62 V vs 50 V: 25 % (limit 80 %)
-warning  derating  U1-U2 LM74800-Q1: C to A, reversed input -36 V vs other input +36 V [steady]: 72 V vs 85 V: 85 % (limit 80 %) DEV-01: below absolute maximum, above derating; fault case only, needs approval.
+passed   derating  U1-U2 LM74800-Q1: C to A, reversed input -36 V vs other input +36 V [steady]: 72 V vs 85 V: 85 % (limit 80 %) DEV-01: accepted 2026-12-13, fault case only, below absolute maximum.
 passed   derating  U1-U2 LM74800-Q1: A at reversed input [steady]: -36 V vs -60 V: 60 % (limit 80 %)
 passed   derating  U1-U2 LM74800-Q1: DGATE drive vs MOSFET VGS [steady]: 13 V vs 20 V: 65 % (limit 80 %)
 passed   derating  D1-D2 SMC50J48CA: reversed input -36 V (bidirectional, VRM) [steady]: 36 V vs 48 V: 75 % (limit 80 %)
@@ -110,4 +110,4 @@ passed   derating  U6 LM5156: bank set point vs LM5177 VIN_op [steady]: 47.23 V 
 passed   derating  Q10 BSC070N10LS5: Tj at 9 V full load [temperature]: 120.7 C vs 125 C: RthJA 50 C/W, 6 cm2 copper
 passed   derating  Q1-Q4 CSD19532Q5B: Tj at 9 V full load [temperature]: 110.8 C vs 125 C: RthJA 50 C/W, 1 in2 2 oz
 
-warning  stage2    54 passed, 0 failed, 4 pending datasheet (CONFIRM), 1 deviation awaiting approval
+warning  stage2    55 passed (1 by accepted deviation), 0 failed, 4 pending datasheet (CONFIRM), 0 deviation awaiting approval

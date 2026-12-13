@@ -2,7 +2,7 @@ OPEN ITEMS · VAYU AXIS REV A0 · CONFIDENTIAL
 
 # Vayu Axis: decisions, risks and open items
 
-Last updated: 13 December 2026 (Stage 2). Each item names who must answer it.
+Last updated: 13 December 2026 (Stage 3). Each item names who must answer it.
 
 ## 1. Decisions
 
@@ -18,10 +18,11 @@ Last updated: 13 December 2026 (Stage 2). Each item names who must answer it.
 | D8 | Key-E is PCIe-only (no Bluetooth); USB-C service port is USB 2.0 device-only | **Decided** 13 December 2026 | Trijal |
 | D9 | Isolation per group: 8 groups | **Decided** 13 December 2026 | Trijal |
 | D10 | Axis 16 AI ships with 128 GB eMMC (FET3588J-C+2216GSE128GI) | **Decided** 13 December 2026 | Trijal |
-| D11 | Power front end: LM74800-Q1 back-to-back OR-ing with 39 V OV cut-off; LM5177 buck-boost (85 V abs max); 46.3 V hold-up bank (5 × 1000 µF 63 V) with TPS48110-Q1 dump switch (docs/02-power-front-end.md sec. 1) | Proposed in Stage 2 | Trijal |
-| D12 | Built-in surge level ±0.5 kV line to line (2 Ω) on DC inputs; 1 kV needs an external DIN-rail protector stated in the installation manual | Proposed in Stage 2, level to be confirmed by O9 | Trijal + cert lab |
-| D13 | Derating policy for steady state, transient and temperature as written in docs/02-power-front-end.md sec. 7 | Proposed in Stage 2 | Trijal |
-| DEV-01 | LM74800-Q1 C-to-A at 85 % (72 V of 85 V abs max) when one input is reversed at −36 V and the other is live at +36 V; fault case only | Awaiting approval (options a/b/c in 02 sec. 7) | Trijal |
+| D11 | Power front end: LM74800-Q1 back-to-back OR-ing with 39 V OV cut-off; LM5177 buck-boost (85 V abs max); 46.3 V hold-up bank (5 × 1000 µF 63 V) with TPS48110-Q1 dump switch (docs/02-power-front-end.md sec. 1) | **Decided** 13 December 2026 | Trijal |
+| D12 | Built-in surge level ±0.5 kV line to line (2 Ω) on DC inputs; 1 kV needs an external DIN-rail protector stated in the installation manual | **Decided** 13 December 2026; cert lab still to confirm the level (O23) | Trijal + cert lab |
+| D13 | Derating policy for steady state, transient and temperature as written in docs/02-power-front-end.md sec. 7 | **Decided** 13 December 2026 | Trijal |
+| D14 | Parts rated only to +85 °C ambient (TPS25940A, BQ32002, LMK3H0102, TRS3232E, TCA9535, TPD12S016): replace with +105/+125 °C parts where they exist, keep +85 °C parts only with a measured board-air limit (docs/03-library.md sec. 4) | **Proposed** 13 December 2026 | Trijal |
+| DEV-01 | LM74800-Q1 C-to-A at 85 % (72 V of 85 V abs max) when one input is reversed at −36 V and the other is live at +36 V; fault case only | **Accepted** 13 December 2026 as a miswiring-fault exception (option a) | Trijal |
 
 ## 2. Open items
 
@@ -30,7 +31,7 @@ Last updated: 13 December 2026 (Stage 2). Each item names who must answer it.
 | O1 | ~~FET3588-C pin definition~~: found in the public OK3588-C User's Hardware Manual V1.6. Still needed: OK3588-C carrier schematic PDF and the SoM DXF | SoM vendor (Forlinx) | Stages 3–4 |
 | O2 | ~~RK3588J order codes~~: in the 23 November 2026 brief. Still open: a 16 GB / 64 GB code if 128 GB is not wanted | SoM vendor (Forlinx) | D10 |
 | O3 | Written 10-year supply commitment; price at 100 and 1K | SoM vendor (Forlinx) | BOM (Stage 7) |
-| O4 | B2B connector MPNs (SoM and carrier side); the connector drawing in the manual is an image only | SoM vendor (Forlinx) | Stage 3 |
+| O4 | B2B connector MPNs (SoM and carrier side), connector drawing, SoM DXF with connector positions and pin 1. Known: 4 × 100-pin, 0.4 mm pitch, 1.5 mm mated height [FL 2.2, Forlinx brief]. The drawing in the manual is an image, and docs.forlinx.net now blocks this session (Cloudflare 403) | SoM vendor (Forlinx), via Trijal | Stage 3 gate (SoM footprint), Stage 5 |
 | O5 | RK3588J on-chip CAN FD: no longer needed after D2 | Rockchip | closed |
 | O6 | Industrial-grade Hailo-8 M.2: datasheet PDF (8.25 W max read via search only), Key-M 2280 −40 °C qualification, throughput at Gen3 ×2, India price, 500-unit MOQ | Hailo | AI slot, BOM |
 | O7 | −40 °C rated 4G/5G M.2 Key-B module and its peak current | Cellular module vendor | Key-B power |
@@ -42,7 +43,7 @@ Last updated: 13 December 2026 (Stage 2). Each item names who must answer it.
 | O13 | Forlinx pin table lists GPIO3_A2 at both P4.54 and P4.56 (kernel: gmac1_rxd1 = GPIO3_B0) | SoM vendor (Forlinx) | none (RGMII pin) |
 | O14 | Forlinx pin table: P4.49 GMAC0_MDC has no GPIO entry (kernel: GPIO4_C4) | SoM vendor (Forlinx) | none |
 | O15 | Forlinx 6.1 BSP: RS485 DE via RTS and via `rts-gpios` on dw-apb-uart | SoM vendor (Forlinx) | RS485-4/5/7 |
-| O16 | MCP2518FD datasheet: CAN FD max data rate, VDD range, temperature grade (Microchip download host blocked in this session) | Microchip / Trijal to allow ww1.microchip.com | D5 |
+| O16 | ~~MCP2518FD data rate and grade~~: DS20006027B now in hand; 8 Mbit/s CAN FD, E grade −40 to +125 °C. Still open: bench check of 8 Mbit/s over 10 m with TCAN1462V (Stage 10) | Qynetic (Stage 10) | D5 |
 | O17 | USB-A on a Type-C combo PHY: which SS lane pair, lane swap setting | Rockchip HDG / SoM vendor | USB-A #1 layout |
 | O18 | RK3588J junction limit and θJC; whether the SoM's −40 to +85 °C is ambient or case | Rockchip / SoM vendor | Thermal (Stage 9) |
 | O19 | TPM SLB9672 1.8 V supply option and SE050 supply range | Infineon / NXP | Stage 4 |
@@ -52,6 +53,11 @@ Last updated: 13 December 2026 (Stage 2). Each item names who must answer it.
 | O23 | Is ±0.5 kV line-to-line surge (2 Ω) the required DC-port level under IEC 61000-6-2 and IEC 61131-2, or 1 kV? (D12) | Cert lab | D12, enclosure manual |
 | O24 | LM5177 and LM5156 loop compensation: datasheet start values, bench tuning and switch-over gap measurement at −40 °C | Qynetic (Stage 10) | Stage 10 |
 | O25 | Board area and height of the 5 × 16 mm hold-up capacitors (about 1,300 mm², 25 mm tall) | Qynetic (Stage 5/9) | Placement, enclosure |
+| O26 | Datasheets to download (sites refuse this session): Infineon SLB9672, NXP SE050 and SC16IS752, Realtek RTL8211FI. Drop into `hardware/datasheets/<maker>/` | Trijal: download | Stage 3 gate |
+| O27 | Six parts stop at +85 °C ambient; product is +85 °C outside a sealed box (D14). Candidates in docs/03-library.md sec. 4, each [CONFIRM] | Qynetic (Stage 4), Trijal to approve D14 | BOM gate |
+| O28 | TI RER0016 (TQFN-16) package drawing for LMK3H0102: not in the datasheet PDF. TI product page, Packaging tab | Trijal: download | Stage 3 gate (clock footprint) |
+| O29 | Connector drawings and MPNs: Phoenix Contact pluggable headers (3.5 mm and 5.08 mm), industrial RJ45 with magnetics, USB-A 3.0 stacked, USB-C 2.0, HDMI A, microSD, nano-SIM, TE M.2 Key-M / Key-B / Key-E (TE C-2199230 for Key-M). The makers' sites return 403 here | Trijal: download | Stage 3 gate, Stage 5 |
+| O30 | Crystals (40 MHz MCP2518FD, 25 MHz PHY, 32.768 kHz RTC) and RTC supercap: −40 °C parts and datasheets | Qynetic (Stage 4), Trijal downloads | Stage 3 gate |
 
 ## 3. Top risks
 
@@ -63,4 +69,5 @@ Last updated: 13 December 2026 (Stage 2). Each item names who must answer it.
 | SoM vendor gives no 10-year commitment | Product life shorter than industrial buyers expect | O3 before the PO |
 | Hold-up bank size and cold capacitance | 100 ms target missed at −40 °C | 46.3 V bank gives 108 ms with a 30 % cold allowance; a sixth capacitor if the datasheet shows more loss (O21) |
 | Surge level 1 kV demanded by the cert lab | On-board TVS and FETs over-stressed | External protector (D12), or a DO-218AB TVS with more board area |
+| Six +85 °C parts in a sealed box rated +85 °C outside | Parts past rating at top of range | D14: swap to +105/+125 °C parts before the BOM gate |
 | Switch-over gap to hold-up has 0.5 V margin above UVLO | Brown-out on input loss at −40 °C | Bench check in Stage 10 (O24); more VIN_OR capacitance if needed |

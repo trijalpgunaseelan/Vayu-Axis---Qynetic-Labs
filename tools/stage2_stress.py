@@ -127,8 +127,9 @@ checks = []   # (status, part, parameter, applied, rating, limit, kind, note)
 
 
 DEVIATIONS = {
-    # id: (part, parameter) -> reason; a deviation is reported as 'warning' and needs written approval at the gate
-    "DEV-01": ("U1-U2 LM74800-Q1", "C to A, reversed input -36 V vs other input +36 V"),
+    # id: (part, parameter, accepted date or None). Not yet accepted -> 'warning';
+    # accepted in writing at a gate -> 'passed' with the deviation id in the note.
+    "DEV-01": ("U1-U2 LM74800-Q1", "C to A, reversed input -36 V vs other input +36 V", "2026-12-13"),
 }
 
 
@@ -140,10 +141,14 @@ def chk(part, param, applied, key, limit, kind, unit, rating=None, note=""):
         return
     ratio = abs(applied) / abs(rating)
     status = "passed " if ratio <= limit else "failed "
-    dev = [k for k, v in DEVIATIONS.items() if v == (part, param)]
+    dev = [(k, v[2]) for k, v in DEVIATIONS.items() if v[:2] == (part, param)]
     if status.startswith("failed") and dev and ratio <= 1.0:
-        status = "warning"
-        note = f"{dev[0]}: below absolute maximum, above derating; fault case only, needs approval. " + note
+        if dev[0][1]:
+            status = "passed "
+            note = f"{dev[0][0]}: accepted {dev[0][1]}, fault case only, below absolute maximum. " + note
+        else:
+            status = "warning"
+            note = f"{dev[0][0]}: below absolute maximum, above derating; fault case only, needs approval. " + note
     checks.append((status, part, param, applied, rating, limit, kind, unit, f"{ratio*100:.0f} % (limit {limit*100:.0f} %) {note}".strip()))
 
 
@@ -390,6 +395,7 @@ for st, part, param, applied, rating, limit, kind, unit, note in checks:
         p(f"{st}  derating  {part}: {param} [{kind}]: {applied:.4g} {unit} vs {rating:.4g} {unit}: {note}")
 p("")
 n_dev = sum(1 for c in checks if c[0].startswith("warning") and "DEV-" in c[8])
-p(f"{'failed ' if n_fail else ('warning' if n_warn else 'passed ')}  stage2    {n_pass} passed, {n_fail} failed, {n_warn - n_dev} pending datasheet (CONFIRM), {n_dev} deviation awaiting approval")
+n_acc = sum(1 for c in checks if c[0].startswith("passed") and "DEV-" in c[8])
+p(f"{'failed ' if n_fail else ('warning' if n_warn else 'passed ')}  stage2    {n_pass} passed ({n_acc} by accepted deviation), {n_fail} failed, {n_warn - n_dev} pending datasheet (CONFIRM), {n_dev} deviation awaiting approval")
 print("\n".join(out))
 sys.exit(1 if n_fail else 0)
