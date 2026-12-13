@@ -1,0 +1,401 @@
+conn,pin,ball,som_signal,gpio,vol,carrier_net,mux,block,note,source
+P1,1,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,2,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,3,AD1,SDMMC_D1,GPIO4_D1_u,3.3V,SD_D1,sdmmc_d1,SD,SDMMC (not ARM JTAG) when SDMMC_DET is low at power-up [FL 3.5.4],Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,4,AF5,HDMI_RX_CLKN,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,5,AD2,SDMMC_D0,GPIO4_D0_u,3.3V,SD_D0,sdmmc_d0,SD,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,6,AF6,HDMI_RX_CLKP,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,7,AE1,SDMMC_CLK/MCU_JTAG_TMS_M0,GPIO4_D5_d,3.3V,SD_CLK,sdmmc_clk,SD,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,8,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,9,AE2,SDMMC_CMD/MCU_JTAG_TCK_M0,GPIO4_D4_u,3.3V,SD_CMD,sdmmc_cmd,SD,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,10,AG4,HDMI_RX_D0N,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,11,AF1,SDMMC_D3/JTAG_TMS_M0,GPIO4_D3_u,3.3V,SD_D3,sdmmc_d3,SD,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,12,AG5,HDMI_RX_D0P,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,13,AF2,SDMMC_D2/JTAG_TCK_M0,GPIO4_D2_u,3.3V,SD_D2,sdmmc_d2,SD,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,14,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,15,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,16,AH5,HDMI_RX_D1N,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,17,AG1,HDMI0_TX_SBDN/EDP0_TX_AUXN,-,-,HDMI0_TX_SBDN,fixed,HDMI,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,18,AH6,HDMI_RX_D1P,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,19,AG2,HDMI0_TX_SBDP/EDP0_TX_AUXP,-,-,HDMI0_TX_SBDP,fixed,HDMI,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,20,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,21,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,22,AJ4,HDMI_RX_D2N,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,23,AH2,HDMI0_TX3N_PORT/EDP0_TX_D3N,-,-,HDMI0_TX3N,fixed,HDMI,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,24,AJ5,HDMI_RX_D2P,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,25,AH3,HDMI0_TX3P_PORT/EDP0_TX_D3P,-,-,HDMI0_TX3P,fixed,HDMI,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,26,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,27,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,28,AM16,BOOT_SARADC_IN0,-,1.8V,BOOT_SARADC,fixed,SYS,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,29,AJ1,HDMI0_TX0N_PORT/EDP0_TX_D0N,-,-,HDMI0_TX0N,fixed,HDMI,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,30,AL16,SARADC_VIN1,-,1.8V,RECOVERY_KEY,fixed,SYS,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,31,AJ2,HDMI0_TX0P_PORT/EDP0_TX_D0P,-,-,HDMI0_TX0P,fixed,HDMI,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,32,AK16,SARADC_VIN2,-,1.8V,VIN_SENSE_ADC,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,33,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,34,AN17,SARADC_VIN3,-,1.8V,BOARD_ID_ADC,fixed,SYS,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,35,AK2,HDMI0_TX1N_PORT/EDP0_TX_D1N,-,-,HDMI0_TX1N,fixed,HDMI,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,36,AM17,SARADC_VIN4,-,1.8V,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,37,AK3,HDMI0_TX1P_PORT/EDP0_TX_D1P,-,,HDMI0_TX1P,fixed,HDMI,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,38,AK15,SARADC_VIN5,-,1.8V,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,39,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,40,AL17,SARADC_VIN6,-,1.8V,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,41,AL1,HDMI0_TX2N_PORT/EDP0_TX_D2N,-,-,HDMI0_TX2N,fixed,HDMI,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,42,AK17,SARADC_VIN7,-,1.8V,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,43,AL2,HDMI0_TX2P_PORT/EDP0_TX_D2P,-,-,HDMI0_TX2P,fixed,HDMI,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,44,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,45,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,46,AL24,GPIO4_B1,GPIO4_B1_u,3.3V,CANFD2_CS_L,spi0_cs1_m1,CANFD,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,47,AP2,HDMI1_TX_SBDN/EDP1_TX_AUXN,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,48,AK26,GPIO4_B0,GPIO4_B0_d,3.3V,CANFD4_CS_L,spi2_cs1_m1,CANFD,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,49,AN2,HDMI1_TX_SBDP/EDP1_TX_AUXP,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,50,AJ27,GPIO4_B6,GPIO4_B6_d,3.3V,CANFD4_INT_L,gpio,CANFD,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,51,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,52,AK24,GPIO4_C1,GPIO4_C1_d,3.3V,HDMI_CEC,hdmim0_tx0_cec,HDMI,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,53,AN3,HDMI1_TX3N_PORT/EDP1_TX_D3N,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,54,AK25,GPIO4_B2,GPIO4_B2_u,3.3V,CANFD1_CS_L,spi0_cs0_m1,CANFD,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,55,AM3,HDMI1_TX3P_PORT/EDP1_TX_D3P,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,56,AJ26,GPIO4_B5,GPIO4_B5_d,3.3V,UARTX_IRQ_L,gpio,RS232,SC16IS752 IRQ,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,57,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,58,AJ25,GPIO4_C0,GPIO4_C0_u,3.3V,HDMI_DDC_SDA,hdmim0_tx0_sda,HDMI,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,59,AP4,HDMI1_TX0N_PORT/EDP1_TX_D0N,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,60,AL26,GPIO4_B4,GPIO4_B4_u,3.3V,CANFD1_INT_L,gpio,CANFD,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,61,AN4,HDMI1_TX0P_PORT/EDP1_TX_D0P,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,62,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,63,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,64,AK27,GPIO4_A5,GPIO4_A5_d,3.3V,SPI2_MOSI,spi2_mosi_m1,CANFD,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,65,AN5,HDMI1_TX1N_PORT/EDP1_TX_D1N,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,66,AM25,GPIO4_B3,GPIO4_B3_u,3.3V,CANFD2_INT_L,gpio,CANFD,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,67,AM5,HDMI1_TX1P_PORT/EDP1_TX_D1P,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,68,AJ28,GPIO4_B7,GPIO4_B7_u,3.3V,HDMI_DDC_SCL,hdmim0_tx0_scl,HDMI,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,69,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,70,AL27,GPIO4_A6,GPIO4_A6_d,3.3V,SPI2_CLK,spi2_clk_m1,CANFD,SPI CAN FD ctrl 3+4,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,71,AP6,HDMI1_TX2N_PORT/EDP1_TX_D2N,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,72,AM27,GPIO4_A7,GPIO4_A7_d,3.3V,CANFD3_CS_L,spi2_cs0_m1,CANFD,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,73,AN6,HDMI1_TX2P_PORT/EDP1_TX_D2P,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,74,AL28,GPIO4_A4,GPIO4_A4_d,3.3V,SPI2_MISO,spi2_miso_m1,CANFD,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,75,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,76,AM29,GPIO4_A2,GPIO4_A2_d,3.3V,SPI0_CLK,spi0_clk_m1,CANFD,SPI CAN FD ctrl 1+2,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,77,AP8,TYPEC1_SSRX1N,-,-,USBA1_SSRX1N,fixed,USB,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,78,AL29,GPIO4_A3,GPIO4_A3_d,3.3V,CANFD3_INT_L,gpio,CANFD,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,79,AN8,TYPEC1_SSRX1P,-,-,USBA1_SSRX1P,fixed,USB,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,80,AL30,GPIO4_A1,GPIO4_A1_d,3.3V,SPI0_MOSI,spi0_mosi_m1,CANFD,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,81,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,82,AK30,GPIO4_A0,GPIO4_A0_d,3.3V,SPI0_MISO,spi0_miso_m1,CANFD,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,83,AP9,TYPEC1_SSTX1P,-,-,USBA1_SSTX1P,fixed,USB,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,84,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,85,AN9,TYPEC1_SSTX1N,-,-,USBA1_SSTX1N,fixed,USB,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,86,AK6,USB20_HOST0_DP,-,-,M2B_USB_DP,fixed,USB,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,87,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,88,AL6,USB20_HOST0_DM,-,-,M2B_USB_DM,fixed,USB,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,89,AP10,TYPEC1_SSRX2N,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,90,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,91,AN10,TYPEC1_SSRX2P,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,92,AL7,USB20_HOST1_DP,-,-,USBA2_DP,fixed,USB,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,93,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,94,AM7,USB20_HOST1_DM,-,-,USBA2_DM,fixed,USB,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,95,AP11,TYPEC1_SSTX2P,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,96,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,97,AN11,TYPEC1_SSTX2N,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,98,AK8,TYPEC1_USB20_OTG_ID,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,99,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,100,AL8,TYPEC1_USB20_VBUSDET,-,-,USBA1_VBUSDET,fixed,USB,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,1,T31,GPIO0_C0,GPIO0_C0_d,3.3V,I2C2_SDA,i2c2_sda_m0,SYS,"3.3 V system I2C: RTC, SE050, UART expander, IO expanders, monitors",Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,2,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,3,R30,GPIO0_C4,GPIO0_C4_d,3.3V,RS485_1_RX,uart0_rx_m0,RS485,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,4,A28,PCIE30_PORT1_REFCLKP_IN,-,-,M2NVME_PCIE_REFCLKP_IN,fixed,PCIE,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,5,P30,GPIO0_C5,GPIO0_C5_u,3.3V,RS485_1_TX,uart0_tx_m0,RS485,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,6,B28,PCIE30_PORT1_REFCLKN_IN,-,-,M2NVME_PCIE_REFCLKN_IN,fixed,PCIE,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,7,P29,GPIO0_B5,GPIO0_B5_d,3.3V,DBG_UART2_TX,uart2_tx_m0,DEBUG,Forlinx default console [FL 3.5.5],Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,8,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,9,R29,GPIO0_B6,GPIO0_B6_d,3.3V,DBG_UART2_RX,uart2_rx_m0,DEBUG,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,10,B29,PCIE30_PORT1_TX3N,-,-,M2NVME_PCIE_TX3N,fixed,PCIE,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,11,T28,GPIO0_B7,GPIO0_B7_d,3.3V,I2C2_SCL,i2c2_scl_m0,SYS,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,12,C29,PCIE30_PORT1_TX3P,-,-,M2NVME_PCIE_TX3P,fixed,PCIE,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,13,T29,GPIO0_C6,GPIO0_C6_u,3.3V,RS485_1_DE,uart0_rtsn,RS485,RTS as DE,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,14,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,15,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,16,A30,PCIE30_PORT1_TX2N,-,-,M2NVME_PCIE_TX2N,fixed,PCIE,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,17,F25,GPIO1_D7,GPIO1_D7_u,1.8V,TPM_PIRQ_L_1V8,gpio,SEC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,18,B30,PCIE30_PORT1_TX2P,-,-,M2NVME_PCIE_TX2P,fixed,PCIE,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,19,E25,GPIO1_B5,GPIO1_B5_u,1.8V,ETH1_PHY_INT_L,gpio,ETH,Forlinx default GMAC1_INT,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,20,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,21,E24,GPIO1_B4,GPIO1_B4_u,1.8V,ETH1_PHY_RST_L,gpio,ETH,Forlinx default GMAC1_RESET,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,22,B31,PCIE30_PORT1_RX3N,-,-,M2NVME_PCIE_RX3N,fixed,PCIE,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,23,D25,GPIO1_B1,GPIO1_B1_d,1.8V,TPM_RST_L_1V8,gpio,SEC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,24,C31,PCIE30_PORT1_RX3P,-,-,M2NVME_PCIE_RX3P,fixed,PCIE,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,25,C25,GPIO1_A7,GPIO1_A7_u,1.8V,M2AI_PERST_L,gpio,PCIE,PCIe3 port0 x2,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,26,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,27,C24,GPIO1_A6,GPIO1_A6_d,1.8V,M2AI_CLKREQ_L,gpio,PCIE,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,28,A32,PCIE30_PORT1_RX2N,-,-,M2NVME_PCIE_RX2N,fixed,PCIE,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,29,D26,GPIO1_B2,GPIO1_B2_d,1.8V,M2NVME_PERST_L,gpio,PCIE,PCIe3 port1 x2,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,30,B32,PCIE30_PORT1_RX2P,-,-,M2NVME_PCIE_RX2P,fixed,PCIE,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,31,F26,GPIO1_D0,GPIO1_D0_d,1.8V,SPI1_MISO_1V8,spi1_miso_m2,SEC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,32,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,33,F27,GPIO1_D1,GPIO1_D1_d,1.8V,SPI1_MOSI_1V8,spi1_mosi_m2,SEC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,34,C34,PCIE30_PORT0_TX1N,-,-,M2AI_PCIE_TX1N,fixed,PCIE,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,35,G27,GPIO1_C1,GPIO1_C1_z,1.8V,RS485_3_TX,uart3_tx_m0,RS485,1.8 V,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,36,C33,PCIE30_PORT0_TX1P,-,-,M2AI_PCIE_TX1P,fixed,PCIE,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,37,F24,GPIO1_D6,GPIO1_D6_u,1.8V,RS485_2_DE,uart1m1_rtsn,RS485,RTS as DE,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,38,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,39,F28,GPIO1_D2,GPIO1_D2_d,1.8V,SPI1_CLK_1V8,spi1_clk_m2,SEC,"TPM CS0, ISO1228 DI CS1",Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,40,D33,PCIE30_PORT0_TX0N,-,-,M2AI_PCIE_TX0N,fixed,PCIE,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,41,E27,GPIO1_B7,GPIO1_B7_u,1.8V,RS485_2_RX,uart1_rx_m1,RS485,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,42,D32,PCIE30_PORT0_TX0P,-,-,M2AI_PCIE_TX0P,fixed,PCIE,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,43,G29,GPIO1_C0,GPIO1_C0_z,1.8V,RS485_3_RX,uart3_rx_m0,RS485,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,44,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,45,E26,GPIO1_B6,GPIO1_B6_d,1.8V,RS485_2_TX,uart1_tx_m1,RS485,1.8 V,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,46,E34,PCIE30_PORT0_REFCLKN_IN,-,-,M2AI_PCIE_REFCLKN_IN,fixed,PCIE,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,47,D27,GPIO1_B3,PIO1_B3_d,1.8V,M2NVME_CLKREQ_L,gpio,PCIE,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,48,E33,PCIE30_PORT0_REFCLKP_IN,-,-,M2AI_PCIE_REFCLKP_IN,fixed,PCIE,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,49,E29,GPIO1_C7,GPIO1_C7_d,1.8V,M2B_PERST_L,gpio,PCIE,PCIe2 combo PHY1,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,50,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,51,D29,GPIO1_C6,GPIO1_C6_d,1.8V,M2B_RESET_L,gpio,PCIE,Key-B module reset,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,52,F33,PCIE30_PORT0_RX1N,-,-,M2AI_PCIE_RX1N,fixed,PCIE,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,53,D30,GPIO1_C5,GPIO1_C5_d,1.8V,M2E_PERST_L,gpio,PCIE,PCIe2 combo PHY0,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,54,F32,PCIE30_PORT0_RX1P,-,-,M2AI_PCIE_RX1P,fixed,PCIE,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,55,E31,GPIO1_C3,GPIO1_C3_d,1.8V,PCIE_WAKE_L,gpio,PCIE,wired-OR of all slot WAKE#,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,56,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,57,G26,GPIO1_D5,GPIO1_D5_d,1.8V,DI_CS_L_1V8,spi1_cs1_m2,DIO,ISO1228 SPI mode,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,58,G34,PCIE30_PORT0_RX0N,-,-,M2AI_PCIE_RX0N,fixed,PCIE,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,59,D28,GPIO1_D4,GPIO1_D4_d,1.8V,DI_FAULT_L_1V8,gpio,DIO,ISO1228 fault/ready,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,60,G33,PCIE30_PORT0_RX0P,-,-,M2AI_PCIE_RX0P,fixed,PCIE,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,61,E28,GPIO1_D3,GPIO1_D3_d,1.8V,TPM_CS_L_1V8,spi1_cs0_m2,SEC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,62,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,63,E30,GPIO1_C4,GPIO1_C4_d,1.8V,RTC_INT_L_1V8,gpio,SYS,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,64,H33,PCIE20_1_REFCLKN,-,-,M2B_PCIE_REFCLKN,fixed,PCIE,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,65,F30,GPIO1_C2,GPIO1_C2__d,1.8V,RS485_3_DE,uart3_rtsn,RS485,RTS as DE,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,66,H32,PCIE20_1_REFCLKP,-,-,M2B_PCIE_REFCLKP,fixed,PCIE,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,67,B25,GPIO1_A4,GPIO1_A4_d,1.8V,EXP_INT_L_1V8,gpio,SYS,"IO-expander interrupt, Forlinx default IIC_GPIO_INT",Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,68,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,69,A24,GPIO1_A0,GPIO1_A0_d,1.8V,RS485_6_RX,uart6_rx_m1,RS485,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,70,J34,PCIE20_1_RXN/SATA30_1_RXN,-,-,M2B_PCIE_RXN,fixed,PCIE,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,71,B26,GPIO1_A5,GPIO1_A5_d,1.8V,HDMI_HPD_1V8,hdmim0_tx0_hpd,HDMI,level shift 5 V HPD to 1.8 V,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,72,J33,PCIE20_1_RXP/SATA30_1_RXP,-,-,M2B_PCIE_RXP,fixed,PCIE,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,73,A25,GPIO1_A1,GPIO1_A1_d,1.8V,RS485_6_TX,uart6_tx_m1,RS485,1.8 V,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,74,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,75,C27,GPIO1_B0,GPIO1_B0_u,1.8V,SE050_RST_L_1V8,gpio,SEC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,76,K34,PCIE20_1_TXN/SATA30_1_TXN,-,-,M2B_PCIE_TXN,fixed,PCIE,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,77,A26,GPIO1_A2,GPIO1_A2_d,1.8V,RS485_6_DE,uart6m1_rtsn,RS485,RTS as DE,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,78,K33,PCIE20_1_TXP/SATA30_1_TXP,-,-,M2B_PCIE_TXP,fixed,PCIE,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,79,A27,GPIO1_A3,GPIO1_A3_d,1.8V,USBC_VBUS_DET_GPIO,gpio,USB,"spare sense, optional",Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,80,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,81,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,82,L33,PCIE20_0_REFCLKN,-,-,M2E_PCIE_REFCLKN,fixed,PCIE,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,83,G31,PCIE20_2_REFCLKP,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,84,L32,PCIE20_0_REFCLKP,-,-,M2E_PCIE_REFCLKP,fixed,PCIE,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,85,G30,PCIE20_2_REFCLKN,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,86,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,87,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,88,M33,PCIE20_0_TXN/SATA30_0_TXN,-,-,M2E_PCIE_TXN,fixed,PCIE,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,89,H30,PCIE20_2_TXP/SATA30_2_TXP,-,-,USBA2_SSTXP,fixed,USB,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,90,M34,PCIE20_0_TXP/SATA30_0_TXP,-,-,M2E_PCIE_TXP,fixed,PCIE,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,91,H29,PCIE20_2_TXN/SATA30_2_TXN,-,-,USBA2_SSTXN,fixed,USB,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,92,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,93,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,94,N34,PCIE20_0_RXN/SATA30_0_RXN,-,-,M2E_PCIE_RXN,fixed,PCIE,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,95,J31,PCIE20_2_RXP/SATA30_2_RXP,-,,USBA2_SSRXP,fixed,USB,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,96,N33,PCIE20_0_RXP/SATA30_0_RXP,-,-,M2E_PCIE_RXP,fixed,PCIE,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,97,J30,PCIE20_2_RXN/SATA30_2_RXN,-,-,USBA2_SSRXN,fixed,USB,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,98,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,99,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P2,100,,RESET_L,-,-,SOM_RESET_L,fixed,REL,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,1,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,2,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,3,AP13,TYPEC0_SSRX1N,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,4,AL9,TYPEC1_OTG_DM,-,-,USBA1_DM,fixed,USB,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,5,AN13,TYPEC0_SSRX1P,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,6,AK9,TYPEC1_OTG_DP,-,-,USBA1_DP,fixed,USB,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,7,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,8,AL10,TYPEC1_SBU1,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,9,AP14,TYPEC0_SSTX1P,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,10,AM10,TYPEC1_SBU2,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,11,AN14,TYPEC0_SSTX1N,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,12,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,13,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,14,AL14,TYPEC0_USB20_OTG_ID,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,15,AP15,TYPEC0_SSRX2N,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,16,AM14,TYPEC0_USB20_VBUSDET,-,-,USBC_VBUSDET,fixed,USB,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,17,AN15,TYPEC0_SSRX2P,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,18,AM12,TYPEC0_OTG_DM,-,-,USBC_DM,fixed,USB,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,19,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,20,AL12,TYPEC0_OTG_DP,-,-,USBC_DP,fixed,USB,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,21,AP16,TYPEC0_SSTX2P,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,22,AL15,TYPEC0_SBU1,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,23,AN16,TYPEC0_SSTX2N,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,24,AM15,TYPEC0_SBU2,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,25,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,26,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,27,AP18,MIPI_DPHY1_TX_D0N,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,28,AK18,MIPI_DPHY1_RX_D0P,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,29,AN18,MIPI_DPHY1_TX_D0P,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,30,AL18,MIPI_DPHY1_RX_D0N,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,31,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,32,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,33,AP19,MIPI_DPHY1_TX_D1N,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,34,AK19,MIPI_DPHY1_RX_D1P,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,35,AN19,MIPI_DPHY1_TX_D1P,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,36,AL19,MIPI_DPHY1_RX_D1N,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,37,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,38,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,39,AP20,MIPI_DPHY1_TX_CLKN,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,40,AK20,MIPI_DPHY1_RX_CLKP,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,41,AN20,MIPI_DPHY1_TX_CLKP,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,42,AL20,MIPI_DPHY1_RX_CLKN,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,43,,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,44,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,45,AP21,MIPI_DPHY1_TX_D2N,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,46,AK21,MIPI_DPHY1_RX_D2P,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,47,AN21,MIPI_DPHY1_TX_D2P,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,48,AL21,MIPI_DPHY1_RX_D2N,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,49,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,50,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,51,AP22,MIPI_DPHY1_TX_D3N,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,52,AK22,MIPI_DPHY1_RX_D3P,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,53,AN22,MIPI_DPHY1_TX_D3P,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,54,AL22,MIPI_DPHY1_RX_D3N,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,55,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,56,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,57,AP24,MIPI_DPHY0_TX_D0N,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,58,AN29,MIPI_DPHY0_RX_D0P,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,59,AN24,MIPI_DPHY0_TX_D0P,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,60,AP29,MIPI_DPHY0_RX_D0N,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,61,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,62,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,63,AP25,MIPI_DPHY0_TX_D1N,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,64,AN30,MIPI_DPHY0_RX_D1P,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,65,AN25,MIPI_DPHY0_TX_D1P,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,66,AP30,MIPI_DPHY0_RX_D1N,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,67,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,68,,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,69,AP26,MIPI_DPHY0_TX_CLKN,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,70,AN32,MIPI_DPHY0_RX_CLKP,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,71,AN26,MIPI_DPHY0_TX_CLKP,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,72,AP31,MIPI_DPHY0_RX_CLKN,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,73,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,74,,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,75,AP27,MIPI_DPHY0_TX_D2N,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,76,AN33,MIPI_DPHY0_RX_D2P,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,77,AN27,MIPI_DPHY0_TX_D2P,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,78,AP32,MIPI_DPHY0_RX_D2N,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,79,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,80,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,81,AP28,MIPI_DPHY0_TX_D3N,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,82,AN34,MIPI_DPHY0_RX_D3P,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,83,AN28,MIPI_DPHY0_TX_D3P,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,84,AP33,MIPI_DPHY0_RX_D3N,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,85,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,86,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,87,,CARRIER_BOARD_EN,-,-,CARRIER_EN,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,88,,PWRON_L,-,-,SOM_PWRON_L,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,89,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,90,P31,GPIO0_A4,GPIO0_A4_u,1.8V,SD_DET_L,gpio,SD,must be low at power-up for SDMMC [FL 3.5.4],Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,91,,VCC_DCIN,-,-,VCC12_SOM,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,92,L30,GPIO0_B0,GPIO0_B0_z,1.8V,ETH0_PHY_RST_L,gpio,ETH,Forlinx default GMAC0_RESET,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,93,,VCC_DCIN,-,-,VCC12_SOM,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,94,L29,GPIO0_B3,GPIO0_B3_z,1.8V,ETH0_PHY_INT_L,gpio,ETH,Forlinx default GMAC0_INT,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,95,,VCC_DCIN,-,-,VCC12_SOM,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,96,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,97,,VCC_DCIN,-,-,VCC12_SOM,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,98,,VCC_DCIN,-,-,VCC12_SOM,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,99,,VCC_DCIN,-,-,VCC12_SOM,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P3,100,,VCC_DCIN,-,-,VCC12_SOM,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,1,Y29,GPIO3_C0,GPIO3_C0_d,3.3V,RS485_7_TX,uart7_tx_m1,RS485,3.3 V,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,2,V31,GPIO0_C7,GPIO0_C7_d,3.3V,WDT_WDI,gpio,REL,"TPS3431 WDI, GPIO0 bank (always-on domain)",Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,3,Y27,GPIO3_C1,GPIO3_C1_d,3.3V,RS485_7_RX,uart7_rx_m1,RS485,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,4,W31,GPIO0_D0,GPIO0_D0_d,3.3V,PWR_FAIL_L,gpio,PWR,"power-good monitor, GPIO0 bank, IRQ for ~100 ms flush",Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,5,Y30,GMAC1_MDIO,GPIO3_C3_d,3.3V,RGMII1_MDIO,gmac1_mdio,ETH,3.3 V RGMII,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,6,U33,GPIO0_D3,GPIO0_D3_u,3.3V,USBA1_VBUS_EN,gpio,USB,Forlinx default TYPEC1_PWREN,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,7,Y31,GMAC1_MDC,GPIO3_C2_d,3.3V,RGMII1_MDC,gmac1_mdc,ETH,3.3 V RGMII,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,8,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,9,AA28,GPIO3_B7,GPIO3_B7_d,3.3V,USBA2_VBUS_EN,gpio,USB,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,10,AC34,GMAC0_TXD3,GPIO2_B2_u,1.8V,RGMII0_TXD3,gmac0_txd3,ETH,1.8 V RGMII,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,11,AH24,GPIO3_D0,GPIO3_D0_u,3.3V,RS485_4_RX,uart4_rx_m1,RS485,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,12,AC33,GMAC0_TXD2,GPIO2_B1_u,1.8V,RGMII0_TXD2,gmac0_txd2,ETH,1.8 V RGMII,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,13,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,14,AD34,GMAC0_TXD1,GPIO2_B7_d,1.8V,RGMII0_TXD1,gmac0_txd1,ETH,1.8 V RGMII,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,15,AG23,GPIO3_D1,GPIO3_D1_d,3.3V,RS485_4_TX,uart4_tx_m1,RS485,3.3 V,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,16,AD33,GMAC0_TXD0,GPIO2_B6_d,1.8V,RGMII0_TXD0,gmac0_txd0,ETH,1.8 V RGMII,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,17,AG24,GPIO3_D3,GPIO3_D3_d,3.3V,RS485_4_DE,gpio,RS485,no RTS on SoM for UART4_M1: GPIO DE,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,18,AE34,GMAC0_TXEN,GPIO2_C0_d,1.8V,RGMII0_TXEN,gmac0_txen,ETH,1.8 V RGMII,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,19,AG25,GPIO3_D2,GPIO3_D2_d,3.3V,RS485_8_DE,uart9m2_rtsn,RS485,RTS as DE,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,20,AE33,GMAC0_TXCLK,GPIO2_B3_d,1.8V,RGMII0_TXCLK,gmac0_txclk,ETH,1.8 V RGMII,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,21,AB28,GPIO3_D5,GPIO3_D5_d,3.3V,RS485_8_TX,uart9_tx_m2,RS485,3.3 V,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,22,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,23,AA27,GPIO3_D4,GPIO3_D4_d,3.3V,RS485_8_RX,uart9_rx_m2,RS485,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,24,AC31,GMAC0_RXD3,GPIO2_A7_u,1.8V,RGMII0_RXD3,gmac0_rxd3,ETH,1.8 V RGMII,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,25,AG26,GPIO3_C6,GPIO3_C6_u,3.3V,RS485_5_DE,gpio,RS485,"uart5m1_rtsn is GPIO2_A3, not on SoM: GPIO DE",Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,26,AC32,GMAC0_RXD2,GPIO2_A6_u,1.8V,RGMII0_RXD2,gmac0_rxd2,ETH,1.8 V RGMII,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,27,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,28,AD31,GMAC0_RXD1,GPIO2_C2_d,1.8V,RGMII0_RXD1,gmac0_rxd1,ETH,1.8 V RGMII,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,29,AH25,GPIO3_C5,GPIO3_C5_u,3.3V,RS485_5_RX,uart5_rx_m1,RS485,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,30,AD32,GMAC0_RXD0,GPIO2_C1_d,1.8V,RGMII0_RXD0,gmac0_rxd0,ETH,1.8 V RGMII,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,31,AH26,GPIO3_C4,GPIO3_C4_u,3.3V,RS485_5_TX,uart5_tx_m1,RS485,3.3 V,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,32,AE31,GMAC0_RXDV_CRS,GPIO4_C2_d,1.8V,RGMII0_RXDV_CRS,gmac0_rxdv_crs,ETH,1.8 V RGMII,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,33,AJ24,GPIO3_C7,GPIO3_C7_u,3.3V,RS485_7_DE,gpio,RS485,uart7m1_rtsn is GMAC1_MDC: GPIO DE,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,34,AE32,GMAC0_RXCLK,GPIO2_B0_u,1.8V,RGMII0_RXCLK,gmac0_rxclk,ETH,1.8 V RGMII,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,35,AH27,ETH1_REFCLKO_25M,GPIO3_A6_d,3.3V,NC,spare,NC,ETH1_REFCLKO_25M not used: PHYs run from their own 25 MHz crystals,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,36,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,37,AE29,GMAC1_MCLKINOUT,GPIO3_B6_d,3.3V,RGMII1_MCLKINOUT,gmac1_mclkinout,ETH,3.3 V RGMII,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,38,AA30,GMAC1_TXD3,GPIO3_A1_u,3.3V,RGMII1_TXD3,gmac1_txd3,ETH,3.3 V RGMII,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,39,AE28,GPIO3_B2,GPIO3_B2_d,3.3V,DO_OUT_EN,gpio,DIO,"global DO enable, also cut by watchdog reset",Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,40,AA29,GMAC1_TXD2,GPIO3_A0_u,3.3V,RGMII1_TXD2,gmac1_txd2,ETH,3.3 V RGMII,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,41,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,42,AC29,GMAC1_TXD1,GPIO3_B4_u,3.3V,RGMII1_TXD1,gmac1_txd1,ETH,3.3 V RGMII,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,43,AB31,GPIO2_B4,GPIO2_B4_u,1.8V,NC,spare,NC,I2C4_M1 1.8 V spare,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,44,AC28,GMAC1_TXD0,GPIO3_B3_u,3.3V,RGMII1_TXD0,gmac1_txd0,ETH,3.3 V RGMII,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,45,AB30,GPIO2_B5,GPIO2_B5_u,1.8V,NC,spare,NC,I2C4_M1 1.8 V spare,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,46,AD29,GMAC1_TXEN,GPIO3_B5_u,3.3V,RGMII1_TXEN,gmac1_txen,ETH,3.3 V RGMII,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,47,AB33,GMAC0_MDIO,GPIO4_C5_d,1.8V,RGMII0_MDIO,gmac0_mdio,ETH,1.8 V RGMII,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,48,AD28,GMAC1_TXCLK,GPIO3_A4_d,3.3V,RGMII1_TXCLK,gmac1_txclk,ETH,3.3 V RGMII,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,49,AB34,GMAC0_MDC,GMAC0_MDC,1.8V,RGMII0_MDC,fixed,ETH,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,50,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,51,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,52,AE27,GMAC1_RXD3,GPIO3_A3_u,3.3V,RGMII1_RXD3,gmac1_rxd3,ETH,3.3 V RGMII,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,53,AC30,GPIO2_C4,GPIO2_C4_d,1.8V,NC,spare,NC,spare 1.8 V,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,54,AD27,GMAC1_RXD2,GPIO3_A2_u,3.3V,RGMII1_RXD2,gmac1_rxd2,ETH,3.3 V RGMII,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,55,AE30,GPIO2_C5,GPIO2_C5_d,1.8V,NC,spare,NC,spare 1.8 V,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,56,AG28,GMAC1_RXD1,GPIO3_A2_u,3.3V,RGMII1_RXD1,gmac1_rxd1,ETH,3.3 V RGMII,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,57,AD30,ETH0_REFCLKO_25M,GPIO2_C3_d,1.8V,NC,spare,NC,ETH0_REFCLKO_25M not used: PHYs run from their own 25 MHz crystals,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,58,AG29,GMAC1_RXD0,GPIO3_A7_u,3.3V,RGMII1_RXD0,gmac1_rxd0,ETH,3.3 V RGMII,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,59,AF33,GPIO4_C6,GPIO4_C6_d,1.8V,NC,spare,NC,spare 1.8 V,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,60,AH29,GMAC1_RXDV_CRS,GPIO3_B1_d,3.3V,RGMII1_RXDV_CRS,gmac1_rxdv_crs,ETH,3.3 V RGMII,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,61,AF34,GMAC0_MCLKINOUT,GPIO4_C3_d,1.8V,RGMII0_MCLKINOUT,gmac0_mclkinout,ETH,1.8 V RGMII,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,62,AH30,GMAC1_RXCLK,GPIO3_A5_d,3.3V,RGMII1_RXCLK,gmac1_rxclk,ETH,3.3 V RGMII,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,63,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,64,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,65,AG32,MIPI_CSI1_RX_D0N,-,-,CSI_FPC_CSI1_RX_D0N,fixed,CSI,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,66,AG33,MIPI_CSI0_RX_D0P,-,-,CSI_FPC_CSI0_RX_D0P,fixed,CSI,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,67,AG31,MIPI_CSI1_RX_D0P,-,-,CSI_FPC_CSI1_RX_D0P,fixed,CSI,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,68,AG34,MIPI_CSI0_RX_D0N,-,-,CSI_FPC_CSI0_RX_D0N,fixed,CSI,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,69,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,70,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,71,AH32,MIPI_CSI1_RX_D1N,-,-,CSI_FPC_CSI1_RX_D1N,fixed,CSI,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,72,AH33,MIPI_CSI0_RX_D1P,-,-,CSI_FPC_CSI0_RX_D1P,fixed,CSI,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,73,AH31,MIPI_CSI1_RX_D1P,-,-,CSI_FPC_CSI1_RX_D1P,fixed,CSI,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,74,AH34,MIPI_CSI0_RX_D1N,-,-,CSI_FPC_CSI0_RX_D1N,fixed,CSI,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,75,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,76,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,77,AJ32,MIPI_CSI1_RX_CLK0N,,-,CSI_FPC_CSI1_RX_CLK0N,fixed,CSI,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,78,AJ33,MIPI_CSI0_RX_CLK0P,-,-,CSI_FPC_CSI0_RX_CLK0P,fixed,CSI,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,79,AJ31,MIPI_CSI1_RX_CLK0P,-,-,CSI_FPC_CSI1_RX_CLK0P,fixed,CSI,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,80,AJ34,MIPI_CSI0_RX_CLK0N,-,-,CSI_FPC_CSI0_RX_CLK0N,fixed,CSI,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,81,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,82,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,83,AK32,MIPI_CSI1_RX_D2N,-,-,CSI_FPC_CSI1_RX_D2N,fixed,CSI,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,84,AK33,MIPI_CSI0_RX_D2P,-,-,CSI_FPC_CSI0_RX_D2P,fixed,CSI,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,85,AK31,MIPI_CSI1_RX_D2P,-,-,CSI_FPC_CSI1_RX_D2P,fixed,CSI,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,86,AK34,MIPI_CSI0_RX_D2N,-,-,CSI_FPC_CSI0_RX_D2N,fixed,CSI,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,87,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,88,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,89,AL32,MIPI_CSI1_RX_D3N,-,-,CSI_FPC_CSI1_RX_D3N,fixed,CSI,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,90,AL33,MIPI_CSI0_RX_D3P,-,-,CSI_FPC_CSI0_RX_D3P,fixed,CSI,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,91,AL31,MIPI_CSI1_RX_D3P,-,-,CSI_FPC_CSI1_RX_D3P,fixed,CSI,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,92,AL34,MIPI_CSI0_RX_D3N,-,-,CSI_FPC_CSI0_RX_D3N,fixed,CSI,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,93,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,94,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,95,AM32,MIPI_CSI1_RX_CLK1N,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,96,AM33,MIPI_CSI0_RX_CLK1P,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,97,AM31,MIPI_CSI1_RX_CLK1P,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,98,AM34,MIPI_CSI0_RX_CLK1N,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,99,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P4,100,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2

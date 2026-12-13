@@ -1,0 +1,33 @@
+Vayu Axis Rev A0 power budget (tools/power_budget.py)
+
+Load                                                       Rail      W@25C  Source
+SoM (RK3588J, 16 GB, eMMC)                                 12V       12.00  [FL] 9.00 W peak measured; 12 W spec allowance; +25 % leakage at +85 C [ALW]
+M.2 AI: Hailo-8                                            3V3_M2     8.25  [HL] max at full utilisation  (shed on PWR_FAIL)
+M.2 NVMe 2242 industrial SSD                               3V3_M2     5.00  [ALW] 1.5 A at 3.3 V: CONFIRM SSD datasheet
+M.2 Key-B 4G/5G (average)                                  3V3_M2     5.00  [ALW] peaks to ~8 W carried by local bulk caps: CONFIRM module  (shed on PWR_FAIL)
+M.2 Key-E Wi-Fi (option)                                   3V3_M2     3.00  [ALW]  (shed on PWR_FAIL)
+USB-A x2 at 0.9 A                                          5V         9.00  [USB]  (shed on PWR_FAIL)
+HDMI +5 V                                                  5V         0.28  [ALW] 55 mA HDMI source supply  (shed on PWR_FAIL)
+2x RTL8211FI PHY                                           3V3_SYS    1.00  [ALW] CONFIRM RTL8211FI datasheet
+PCIe clock generator                                       3V3_SYS    0.40  [ALW]
+4x SPI CAN FD controllers                                  3V3_SYS    0.40  [ALW]
+TPM, SE050, RTC, expanders, watchdog, UART expander        3V3_SYS    0.50  [ALW]
+Isolated I/O logic sides (CAN, RS485, DI, DO, AI)          3V3_SYS    0.60  [ALW]
+Isolated field supplies (2 CAN + 2 RS485 + RS232 + AI groups) 5V         4.50  [ALW] 2.7 W out at ~60 % isolated DC/DC efficiency
+
+Case                          3V3_M2  3V3_SYS     5V  12V out   P_in  I_in@9V  I_in@36V
+all loads max, -40 C            21.8      2.9   13.8     54.4   61.2     6.80      1.70
+all loads max, 25 C             21.2      2.9   13.8     53.9   59.9     6.65      1.66
+all loads max, 85 C             21.2      3.0   13.8     57.0   64.8     7.20      1.80
+after load shed, -40 C           5.0      2.9    4.5     25.7   28.9     3.21      0.80
+after load shed, 25 C            5.0      2.9    4.5     25.7   28.6     3.18      0.79
+after load shed, 85 C            5.0      3.0    4.5     28.9   32.8     3.64      0.91
+
+Rail currents at +85 C, all loads: 3V3_M2 6.44 A, 3V3_SYS 0.91 A, 5V 2.76 A, 12V 4.75 A
+
+Hold-up: 32.8 W input after shedding x 100 ms = 3.28 J at the buck-boost input
+  bulk caps at 9 V input (min)        : C >=  145.7 mF at 25 C,  208.2 mF allowing for -40 C
+  bulk caps at 24 V input (nominal)   : C >=   12.1 mF at 25 C,   17.3 mF allowing for -40 C
+  dedicated bank charged to 33 V      : C >=    6.3 mF at 25 C,    9.0 mF allowing for -40 C
+
+warning  budget    worst-case input 64.8 W vs 40 W design point in spec Rev A0
