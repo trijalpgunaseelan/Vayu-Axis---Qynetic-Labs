@@ -1,0 +1,11 @@
+# KiCad
+*.kicad_prl
+*-backups/
+fp-info-cache
+*.lck
+_autosave-*
+gerbers/
+*.pdf
+!hardware/datasheets/**/*.pdf
+__pycache__/
+logs/

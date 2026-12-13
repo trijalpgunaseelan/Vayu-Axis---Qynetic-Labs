@@ -1,0 +1,273 @@
+Current position：
+Home
+Product Center
+System on Module
+FET3588-C System On Module
+CPU: Rockchip RK3588/RK3588J
+Architecture: 4x Cortex-A76+4x Cortex-A55
+Frequency:  [email protected] /1.6GHz,  [email protected] /1.3GHz
+RAM: 4GB/8GB/16GB LPDDR4x
+ROM: 32GB/64GB/128GB eMMC
+System: Linux 6.1，Linux5.10, Android12/14, Forlinx Desktop 20.04/22.04，Yocto Project
+Brief
+Message
+Compare
+Overview
+Specification
+Documentation
+Order
+Filter
+FET3588-C
+System on Module  based on Rockchip
+RK3588
+FET3588-C System on Module (SoM) / computer on module carries Rockchip’s advanced hybrid processor
+RK3588  contains quad-core Cortex-A76 and Cortex-A55 cores, A76 core runs up to 2.4GHz, and A55 core clock up to 1.8GHz. It has a super advanced engine can support up to 8K output, quad-screen with different content output; The SoM has been subjected to rigorous ambient temperature testing, which approve that it could be a trusted and best option for your high-end applications and products.
+Feature of Rockchip RK3588
+8K video codec, can support various codec forms;
+ISP3.0 up to 48MP;
+Various video outputs up to 8K@60Hz;
+4 PCIe3.0 and 3 PCIe2.1, up to 8Gbps;
+Multiple USB3.1 Type-C, can support SATA3.1;
+The SoM designed with 4x100-pin ultra thin connectors, combined connector height is only 1.5mm;
+Get A Quote
+Product Brief
+Sample Request
+FET3588-C SoM
+New Generation Advanced AIoT Processor RK3588
+As a universal 8K supported SoC, RK3588 is outstanding in integer operations, floating-point arithmetic, RAM, low-power and even the outline.
+Advanced 8nm processing, Big & Little core structure and L3 cache, which are all have been greatly improved its computing capability.
+NPU With Processing Performance Up To 6 TOPS
+RK3588 processor contains a triple-core NPU, supports co-work and work independently;
+Supports INT4/INT8/INT16/FP16 hybrid operation and computing power is up to 6TOPs.
+MAC utilization improved by more than 28% together with 2.0 RKNN TOOLkit2 can meet most demand for edge computing.
+8K Encoder/ Decoders Exploring
+The RK3588 supports 8K display output and features high-performance video decoding for H.265/VP9 at 8K@60fps, H.264 at 8K@30fps, and AV1 at 4K@60fps.
+It serves as a powerful platform for intensive video applications, offering full compatibility with OpenGL ES 1.1/2.0/3.2, OpenCL up to 2.2, and Vulkan 1.2.
+A dedicated 2D hardware engine with MMU maximizes display performance to ensure ultra-smooth operation.
+Various Display Interfaces: Quad-Screen Playback with Diverse Content
+Various display interfaces such as 2x HDMI 2.1, 2x eDP 1.3, 2x DP 1.4, 2x MIPI-DSI and BT.1120 are available.
+Can support quad-screen playing together but with different content, up to 7680x4320@60Hz output, will take users fantastic visual experience.
+New Generation ISP Substantially Boosts Image Quality
+RK3588 introduces a new generation totally hardware-based maximum 48-Megapixel ISP3.0.
+It implements a lot of algorithm accelerators, such as HDR, 3A, LSC, 3DNR, 2DNR, sharpening, dehaze, fisheye correction, gamma correction and so on.
+Rich Ready-to-use Peripheral Source
+User-Friendly Reference Files and Efficient After-Sale Technical Support
+Multiplied Isolation Circuits: Trusting the Board as a Secure Platform
+Diverse Application Scenarios Empower Multiple Industrial Sectors
+RK3588 SoM & SBC Video
+FET3588-C System on Module based on Rockchip RK3588
+▊ Specifications
+FET3588-C SoM Basic Parameters
+Processor
+Rockchip RK3588 / RK3588J
+CPU:
+RK3588: 4x Cortex-A76 @ 2.4 GHz + 4x Cortex-A55 @ 1.8 GHz;
+RK3588J: 4x Cortex-A76 @ 1.6 GHz + 4x Cortex-A55 @ 1.3 GHz;
+NPU:  6 TOPS, supports INT4 / INT8 / INT16 / FP16 mixed operations;
+GPU:
+• ARM Mali-G610 MP4
+• OpenGL ES 1.1, 2.0, 3.2, OpenCL 2.2, Vulkan 1.2
+VPU:
+Decoding:
+• H.265, VP9: Up to 8K @ 60 fps
+• H.264: Up to 8K @ 30 fps
+• AV1: Up to 4K @ 60 fps
+Encoding:
+• H.265 (HEVC), H.264 (AVC): Up to 8K @ 30 fps
+RAM
+4 GB / 8 GB / 16 GB LPDDR4x
+ROM
+32 GB / 64 GB / 128 GB eMMC 5.1
+Power Input
+12 V DC
+Operating Temp.
+0 °C to +80 °C (Commercial) / -40 °C to +85 °C (Industrial)
+Package
+Board-to-board connectors (4x 100-pin, 0.4 mm pitch, 1.5 mm mating height)
+OS Support
+Linux6.1.118, Linux 5.10, Android 12/14, Forlinx Desktop 20.04 / 22.04, Yocto Project
+Dimensions
+50 mm x 68 mm
+▊ RK3588 SoM Features
+FET3588-C SoM Interface Parameters
+Interface
+Type
+QTY
+Specifications
+Video Input
+MIPI DCPHY
+(DPHY/CPHY)
+2
+• Supports
+DPHY  or
+CPHY ;
+•
+4-lane MIPI DPHY v1.2 : Up to 2.5 Gbps per lane;
+•
+3-lane MIPI CPHY v1.1 : Up to 2.5 Gsps per lane;
+MIPI CSI Combo Options:
+• 2x MIPI DCPHY + 4x 2-lane MIPI CSI DPHY
+• 2x MIPI DCPHY + 1x 4-lane MIPI CSI DPHY
+• 2x MIPI DCPHY + 2x 4-lane MIPI CSI DPHY
+MIPI CSI DPHY
+4
+•
+2-lane MIPI DPHY v1.2 : Up to 2.5 Gbps per lane;
+• 2x 2-lane DPHY can be combined into 1x 4-lane DPHY;
+DVP
+1
+•
+8/10/12/16-bit  Parallel DVP up to 150 MHz;
+• Supports
+BT.601, BT.656  and
+BT.1120  standards;
+HDMI RX
+1
+•
+HDMI 2.0 : 3.4 Gbps to 6.0 Gbps;
+•
+HDMI 1.4b : 250 Mbps to 3.4 Gbps;
+• Supports
+HDCP 2.3  and
+HDCP 1.4 ;
+Video Output
+HDMI / eDP TX
+Up to 2
+•
+Multiplexed : HDMI and eDP shared, supports x1, x2, x4 modes;
+•
+HDMI 2.1 : Up to 7680 x 4320 @ 60 Hz, HDCP 2.3;
+•
+eDP v1.3 : Up to 4K @ 60 Hz, 1.62 / 2.7 / 5.4 Gbps;
+DP TX
+2
+• 2x
+DP TX 1.4a  (Alt Mode with USB 3.1 Gen1), supports 1/2/4 lanes;
+• Up to
+8192 x 4320 @ 30 Hz ;
+• Supports
+HDCP 2.3  and
+HDCP 1.3 ;
+MIPI DSI
+2
+• 2x
+MIPI DPHY v2.0  or
+CPHY v1.1 , up to 4K @ 60 Hz;
+• Supports
+Left/Right mode  dual-MIPI DSI, RGB/YUV up to 10-bit;
+BT.1120
+1
+• Supports
+8-bit RGB , clock rate up to 150 MHz;
+• Resolution up to
+1920 x 1080 @ 60 Hz ;
+Audio
+I2S
+Up to 4
+•
+I2S0/I2S1 (8-lane) : TX & RX, 16 to 32-bit, up to 192 kHz;
+•
+I2S2/I2S3 (2-lane) : TX & RX, 16 to 32-bit, up to 192 kHz;
+SPDIF
+2
+• Supports 2x 16-bit data storage;
+• Supports
+Biphase Stereo Output ;
+PDM
+2
+• Up to
+8 channels , 16 to 24-bit, up to 192 kHz;
+• Supports
+PDM Primary Receive Mode ;
+DSM PWM
+1
+Converts
+PCM data to bitstream digital  (1-bit output), filtered to analog audio signal.
+Network
+Ethernet
+2
+2x
+GMAC  (RGMII / RMII), 10 / 100 / 1000 Mbps.
+Others
+USB 3.1 Gen1
+3
+•
+USB 3.1 Gen1 : Up to 5 Gbps;
+•
+2x USB 3.1 OTG : Multiplexed with DP TX, supports Type-C and DP Alt Mode;
+•
+1x USB 3.1 Host : Multiplexed with PIPE PHY2;
+USB 2.0 Host
+2
+2x USB 2.0 Host
+PCIe 2.1
+Up to 3
+3x
+PCIe 2.1  lanes (1 lane per controller), up to 5 Gbps;
+PCIe 3.0
+2
+• Supports
+RC and EP  modes, up to 8 Gbps;
+•
+Flexible Config:  1x4, 2x2, 4x1, or 1x2 + 2x1 lanes;
+SPI
+Up to 5
+• Each controller supports
+two Chip Select (CS)  outputs;
+• Configurable Master and Slave modes;
+I2C
+Up to 9
+• Supports
+7-bit and 10-bit  addressing;
+• Standard (100 kbps) and Fast (400 kbps) modes;
+UART
+Up to 10
+• Built-in
+64-byte FIFO  for TX and RX;
+• 5/6/7/8-bit data, baud rate up to
+4 Mbps ;
+• Supports
+Hardware Auto Flow Control ;
+SATA
+Up to 3
+• 3x
+SATA 3.0  (Multiplexed with PCIe and USB Host 2.0);
+• Supports
+eSATA  up to 6 Gbps;
+PWM
+Up to 16
+Up to 16-channel on-chip
+PWM , supports Capture Mode.
+ADC
+Up to 8
+8x
+12-bit  single-ended input SAR-ADC, up to 1 MS/s sampling rate.
+▊ Carrier Board
+OK3588-C Single Board Computer
+Forlinx provides OK3588-C development board for evaluating the FET3588-C system on modules. Its carrier board has developed a wealth of peripheral devices and interfaces, such as serial ports, 2*USB3.1, 1*PCIe3.0, 2*10/100/1000 Mbps Ethernet, 1*TF card slot, 1*M.2 for 4G/5G Module, 5*MIPI CSI, WI-FI 6&Bluetooth 5.3, 9*GPIO...with 48 million pixel ISP3.0, support a variety of display interfaces, 1*HDMI 2.1, 1*eDP 1.3, 2*DP 1.4, 2*MIPI-DSI, and four different displays, up to 7680x4320@60Hz, which can provide ultimate visual experience.
+Forlinx provides RK3588 development kit together with related accessories, optional for
+OV13850 camera module ,
+OV5645 camera module ,
+7 '' MIPI display ,
+10.1-inch LVDS screen ,
+4G module, and 5G module   to help users develop quickly. Of course, development resources, like kernel and driver source code, user manual, schematic...
+Get a Quote
+Carrier Board Specs
+▊ Order Options
+Model
+RAM
+Flash
+Status
+FET3588-C+244GSE32GCC11
+4GB
+32GB
+Mass Production
+FET3588-C+248GSE64GCD11
+8GB
+64GB
+Mass Production
+FET3588-C+2416GSE128GCE11
+16GB
+128GB
+Mass Production
+▊ Accessories
