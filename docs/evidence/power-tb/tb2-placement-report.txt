@@ -1,0 +1,29 @@
+HO1      span  17.9 mm  U3.34 Q10.4
+LO1      span  16.3 mm  Q11.4 U3.32
+HO2      span  15.9 mm  U3.27 Q12.4
+LO2      span  18.5 mm  Q13.4 U3.29
+HB1      span   4.3 mm  U3.35 C46.1
+HB2      span   6.1 mm  C47.1 U3.26
+CSA      span  13.0 mm  R51.1 R50.2
+CSB      span   5.9 mm  R52.1 R50.3
+FB_BB    span  10.5 mm  R48.1 U3.19 R47.2
+GATE_CH  span   9.8 mm  TP16.1 U6.3 Q20.4
+G_DMP    span  14.9 mm  TP21.1 Q31.4 Q30.4 R93.1 R92.2 U5.14
+HG_A     span  13.8 mm  U1.8 Q1.4 TP5.1
+DG_A     span   8.9 mm  U1.1 Q2.4 TP6.1
+HG_B     span  13.8 mm  U2.8 Q3.4
+DG_B     span   8.9 mm  U2.1 Q4.4
+SW_3V3   span   9.2 mm  L3.1 U7.1 U7.2 U7.3
+buck hot loop C33..C36 to Q10/Q11 centre: 10.6 8.4
+boost hot loop C50..C53 to Q12/Q13 centre: 9.1 9.8
+Q1 drain left /VIN_A_F | source right /MID_A | gate rightup
+Q2 drain right VIN_OR | source left /MID_A | gate leftdown
+Q3 drain left /VIN_B_F | source right /MID_B | gate rightup
+Q4 drain right VIN_OR | source left /MID_B | gate leftdown
+Q10 drain left VIN_OR | source right /SW1 | gate rightup
+Q11 drain right /SW1 | source left GND | gate leftdown
+Q12 drain right 12V_SOM | source left /SW2 | gate leftdown
+Q13 drain left /SW2 | source right GND | gate rightup
+Q20 drain right /SW_CH | source left /CS_CH | gate leftdown
+Q30 drain right /BANK | source left /SRC_DMP | gate leftdown
+Q31 drain right VIN_OR | source left /SRC_DMP | gate leftdown

@@ -1,0 +1,33 @@
+(version 1)
+
+# =============================================================================
+#  Vayu Axis power test board - design rules (TB-2)
+#
+#  Fab: JLCPCB, 4 layers, 1.6 mm, outer 2 oz (70 um), inner 1 oz. Decision O31, 14 December 2026.
+#  Sources:
+#   - JLCPCB help, copper weight: "For 2 oz board, please make sure the trace width/space of larger than 8mil
+#     for 2/4/6 layer board" (https://jlcpcb.com/help/article/jlcpcb-copper-weight).
+#   - The TI land patterns of LM5177 (DCP), TPS48110 (DGX) and LM5156 (DSS) have 0.20 mm pad-to-pad gaps,
+#     just under 8 mil (0.2032 mm). Clearance is set to 0.20 mm so those pads pass; JLC must confirm it
+#     etches 0.20 mm gaps in 2 oz before TB-4 (open item O35). Tracks and zones are held to 0.21 mm.
+#   - Via 0.6 / 0.3 mm and copper-to-edge 0.5 mm: conservative for 2 oz [CONFIRM against JLC 2 oz via rules].
+#  Creepage between the 46 V BANK / 9-36 V input nets and the rest is checked at TB-3 (routing gate).
+#  KiCad resolves clearance from the LAST matching rule.
+# =============================================================================
+
+(rule "minimum clearance (pads of TI 0.5 mm pitch land patterns)"
+	(constraint clearance (min 0.20mm)))
+
+(rule "track and zone clearance, 2 oz"
+	(condition "A.Type == 'Track' || A.Type == 'Zone' || A.Type == 'Via'")
+	(constraint clearance (min 0.21mm)))
+
+(rule "track width, 2 oz"
+	(constraint track_width (min 0.21mm)))
+
+(rule "via"
+	(constraint via_diameter (min 0.6mm))
+	(constraint hole_size (min 0.3mm)))
+
+(rule "copper to edge"
+	(constraint edge_clearance (min 0.5mm)))

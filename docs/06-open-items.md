@@ -2,7 +2,7 @@ OPEN ITEMS · VAYU AXIS REV A0 · CONFIDENTIAL
 
 # Vayu Axis: decisions, risks and open items
 
-Last updated: 14 December 2026 (Stage 3, D14; power test board TB-1). Each item names who must answer it.
+Last updated: 14 December 2026 (Stage 3, D14; power test board TB-2). Each item names who must answer it.
 
 ## 1. Decisions
 
@@ -22,6 +22,7 @@ Last updated: 14 December 2026 (Stage 3, D14; power test board TB-1). Each item 
 | D12 | Built-in surge level ±0.5 kV line to line (2 Ω) on DC inputs; 1 kV needs an external DIN-rail protector stated in the installation manual | **Decided** 13 December 2026; cert lab still to confirm the level (O23) | Trijal + cert lab |
 | D13 | Derating policy for steady state, transient and temperature as written in docs/02-power-front-end.md sec. 7 | **Decided** 13 December 2026 | Trijal |
 | D14 | No active part rated below +105 °C. Six +85 °C parts replaced: TPS25940-Q1, TRS3232E-Q1, TCA9539-Q1, MCP7940N-E, LMKDB1104 with a 105 °C HCSL oscillator, and PCA9306-Q1 + TPS2553-Q1 + TPD4E05U06 for HDMI (docs/03-library.md sec. 4). Exception: MSD1278 inductor at derated current | **Decided** 14 December 2026 | Trijal |
+| D15 | Power test board: 2 oz outer copper; the Eaton CP6125L20A runs outside its 100 µm land condition and is tested on the bench only (temperature rise at 8 A and 20 A). Heavy copper is not possible with the 0.20 mm pad gaps of the LM5177, TPS48110 and LM5156 land patterns (docs/02b-power-test-board.md sec. 8) | **Decided** 14 December 2026 | Trijal |
 | DEV-01 | LM74800-Q1 C-to-A at 85 % (72 V of 85 V abs max) when one input is reversed at −36 V and the other is live at +36 V; fault case only | **Accepted** 13 December 2026 as a miswiring-fault exception (option a) | Trijal |
 
 ## 2. Open items
@@ -47,7 +48,7 @@ Last updated: 14 December 2026 (Stage 3, D14; power test board TB-1). Each item 
 | O17 | USB-A on a Type-C combo PHY: which SS lane pair, lane swap setting | Rockchip HDG / SoM vendor | USB-A #1 layout |
 | O18 | RK3588J junction limit and θJC; whether the SoM's −40 to +85 °C is ambient or case | Rockchip / SoM vendor | Thermal (Stage 9) |
 | O19 | TPM SLB9672 1.8 V supply option and SE050 supply range | Infineon / NXP | Stage 4 |
-| O20 | Fuse datasheet: Littelfuse 456 series 20 A (0456020.ER) DC rating, temperature rerating, I²t (littelfuse.com refuses automated download) | Trijal: download the PDF | BOM gate. The test board uses Eaton CP6125L20A instead (docs/02b-power-test-board.md sec. 3); if that is adopted for the main board, O20 closes into O32 |
+| O20 | Fuse datasheet: Littelfuse 456 series 20 A (0456020.ER) DC rating, temperature rerating, I²t (littelfuse.com refuses automated download) | Trijal: download the PDF | BOM gate. **Reopened by D15:** the main-board fuse must be rated on 70 µm copper, at least 60 V DC and at least 500 A DC interrupting. Eaton CP6125L20A needs 100 µm, and CP6125L15A breaks only 50 A. The Littelfuse product page lists 0456020.ER at 65 V DC max, not 125 V DC as Stage 2 recorded [CONFIRM from the datasheet] |
 | O21 | Capacitor datasheets. **Bank: named** on 14 December 2026: Vishay MAL215058102E3 (150 RMI, 1000 µF 63 V, −55 to +105 °C, Z 0.295 Ω at −40 °C), datasheet in `hardware/datasheets/vishay/150RMI.pdf`; cold capacitance loss is not tabulated, so the 30 % allowance stays until the test board measures it. **Hybrid:** candidate KEMET A780MS107M1JLAS030, datasheet needed (O33) | Trijal (O33); Qynetic (bench, TB-5) | Hold-up margin, BOM gate |
 | O22 | Murata 100 V / 50 V / 25 V X7R DC-bias curves for VIN_OR, SEPIC and 12V_SOM ceramics | Trijal or Stage 4 | Stage 4 |
 | O23 | Is ±0.5 kV line-to-line surge (2 Ω) the required DC-port level under IEC 61000-6-2 and IEC 61131-2, or 1 kV? (D12) | Cert lab | D12, enclosure manual |
@@ -58,10 +59,11 @@ Last updated: 14 December 2026 (Stage 3, D14; power test board TB-1). Each item 
 | O28 | Microchip DSC1124 100 MHz HCSL MEMS oscillator datasheet (DS20005625) and the −40 to +105 °C order code; confirm PCIe Gen3 jitter with the LMKDB1104 buffer. ww1.microchip.com refuses this file here. (The LMK3H0102 RER drawing is no longer needed) | Trijal: download | Stage 3 gate (clock reference) |
 | O29 | Connector drawings and MPNs: Phoenix Contact pluggable headers (3.5 mm and 5.08 mm), industrial RJ45 with magnetics, USB-A 3.0 stacked, USB-C 2.0, HDMI A, microSD, nano-SIM, TE M.2 Key-M / Key-B / Key-E (TE C-2199230 for Key-M). The makers' sites return 403 here | Trijal: download | Stage 3 gate, Stage 5 |
 | O30 | Crystals (40 MHz MCP2518FD, 25 MHz PHY, 32.768 kHz RTC) and RTC supercap: −40 °C parts and datasheets | Qynetic (Stage 4), Trijal downloads | Stage 3 gate |
-| O31 | Copper weight: Eaton CP6125L (sec. 8.1) needs at least 100 µm copper for the 20–40 A ratings. Test board: (a) heavy copper, (b) 2 oz, bench only, or (c) another fuse. Recommended (a). Same rule for the main board stack-up | Trijal decides; Qynetic confirms JLC capability | Test board TB-2, main board Stage 5 |
+| O31 | ~~Copper weight for the test board~~: closed by D15 (2 oz outer, fuse on the bench only). Main board: 2 oz outer as Stage 2 already needs; the fuse choice is O20 | — | — |
 | O32 | Eaton CP6125L public datasheet (only the Eaton engineering specification, marked confidential, was found; it is cited but not committed). eaton.com refuses this session. Confirms land pattern, ratings and temperature correction | Trijal: download into `hardware/datasheets/eaton/` | Test board TB-4 BOM; fuse footprint into the Stage 3 library |
 | O33 | KEMET A780MS107M1JLAS030 datasheet: case size and footprint, ESR and ripple, −40 °C figures (search.kemet.com refuses this session) | Trijal: download into `hardware/datasheets/kemet/` | Test board TB-2 placement |
 | O34 | Fuse interrupting rating 500 A at 72 V DC: acceptable with an installation rule (supply prospective short-circuit current ≤ 500 A, or an upstream breaker)? | Cert lab; Trijal for the manual | Main board fuse choice, installation manual |
+| O35 | JLC, for the power test board quote: (a) 0.20 mm pad gaps in 2 oz outer copper (TI LM5177, TPS48110, LM5156 land patterns; JLC's 2 oz note says more than 8 mil); (b) the 4-layer 1.6 mm stack-up with 2 oz outer, 1 oz inner; (c) via and annular-ring minimums for 2 oz | Trijal: ask JLC with the quote | Test board TB-4 fab package; same answer applies to the main board |
 
 ## 3. Top risks
 

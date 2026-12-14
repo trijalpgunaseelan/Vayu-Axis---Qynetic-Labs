@@ -1,0 +1,65 @@
+TB-2 checks, 2026-12-14, kicad/kicad:9.0.9 (D = docker run --rm -u root -v $PWD:/work -w /work kicad/kicad:9.0.9)
+
+$ D python3 tools/kicad/gen_power_tb.py        (schematic regenerated: deterministic UUIDs, lugs/test pads/holes out of the BOM)
+passed   tbgen     152 parts, every footprint resolves to a file
+passed   tbgen     every symbol pin has a pad of the same number and the reverse (NOPIN: LM74800 pad 13)
+passed   tbgen     160 symbols, 72 nets written to hardware/kicad/vayu-axis-power-tb/vayu-axis-power-tb.kicad_sch
+passed   tbgen     every local net has two or more pins
+exit 0
+
+$ D kicad-cli sch erc --severity-all ... vayu-axis-power-tb.kicad_sch
+Saved ERC Report to docs/evidence/power-tb/tb-erc-report.txt
+ ** ERC messages: 0  Errors 0  Warnings 0
+
+$ D kicad-cli sch export netlist -o docs/evidence/power-tb/tb-kicad-netlist.net ...; D kicad-cli sch export pdf ...
+Plotted to 'docs/evidence/power-tb/vayu-axis-power-tb-schematic.pdf'.
+Done.
+
+$ python3 tools/kicad/net_parity.py docs/evidence/power-tb/tb-netlist.txt docs/evidence/power-tb/tb-kicad-netlist.net
+passed   parity    72 nets, 426 pin connections match KiCad's netlist exactly
+
+$ D python3 tools/kicad/gen_power_tb_pcb.py
+warning  tbpcb     3 reference labels had no clear silk spot and are on F.Fab only: R43 R47 R71
+passed   tbpcb     152 of 152 footprints placed on 165 x 112 mm, 4 layers, written to hardware/kicad/vayu-axis-power-tb/vayu-axis-power-tb.kicad_pcb
+exit 0
+
+$ D kicad-cli pcb drc --schematic-parity --severity-all --format report -o docs/evidence/power-tb/tb2-drc-report.txt hardware/kicad/vayu-axis-power-tb/vayu-axis-power-tb.kicad_pcb
+Found 0 violations
+Found 365 unconnected items
+Found 0 schematic parity issues
+Saved DRC Report to docs/evidence/power-tb/tb2-drc-report.txt
+Violation types in the report:
+    365 [unconnected_items]
+
+Placement measurements: $ D python3 tools/kicad/tb_place_report.py  (also in tb2-placement-report.txt)
+HO1      span  17.9 mm  U3.34 Q10.4
+LO1      span  16.3 mm  Q11.4 U3.32
+HO2      span  15.9 mm  U3.27 Q12.4
+LO2      span  18.5 mm  Q13.4 U3.29
+HB1      span   4.3 mm  U3.35 C46.1
+HB2      span   6.1 mm  C47.1 U3.26
+CSA      span  13.0 mm  R51.1 R50.2
+CSB      span   5.9 mm  R52.1 R50.3
+FB_BB    span  10.5 mm  R48.1 U3.19 R47.2
+GATE_CH  span   9.8 mm  TP16.1 U6.3 Q20.4
+G_DMP    span  14.9 mm  TP21.1 Q31.4 Q30.4 R93.1 R92.2 U5.14
+HG_A     span  13.8 mm  U1.8 Q1.4 TP5.1
+DG_A     span   8.9 mm  U1.1 Q2.4 TP6.1
+HG_B     span  13.8 mm  U2.8 Q3.4
+DG_B     span   8.9 mm  U2.1 Q4.4
+SW_3V3   span   9.2 mm  L3.1 U7.1 U7.2 U7.3
+buck hot loop C33..C36 to Q10/Q11 centre: 10.6 8.4
+boost hot loop C50..C53 to Q12/Q13 centre: 9.1 9.8
+Q1 drain left /VIN_A_F | source right /MID_A | gate rightup
+Q2 drain right VIN_OR | source left /MID_A | gate leftdown
+Q3 drain left /VIN_B_F | source right /MID_B | gate rightup
+Q4 drain right VIN_OR | source left /MID_B | gate leftdown
+Q10 drain left VIN_OR | source right /SW1 | gate rightup
+Q11 drain right /SW1 | source left GND | gate leftdown
+Q12 drain right 12V_SOM | source left /SW2 | gate leftdown
+Q13 drain left /SW2 | source right GND | gate rightup
+Q20 drain right /SW_CH | source left /CS_CH | gate leftdown
+Q30 drain right /BANK | source left /SRC_DMP | gate leftdown
+Q31 drain right VIN_OR | source left /SRC_DMP | gate leftdown
+
+Stage 2 sheet regenerated with the edited schlib.py: netlist identical to the committed one (sheet restored afterwards).

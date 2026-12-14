@@ -164,7 +164,7 @@ class Sheet:
         self.uuid = uid()
         self.texts = []
 
-    def add(self, ref, sym, x, y, nets, value=None, fp="", mpn="", dnp=False, extra=None):
+    def add(self, ref, sym, x, y, nets, value=None, fp="", mpn="", dnp=False, extra=None, in_bom=True):
         if isinstance(sym, tuple):
             libid, node = sym
             pins = collect_pins(node)
@@ -189,7 +189,7 @@ class Sheet:
                      for k, v in (extra or {}).items())
         self.items.append(
             f'  (symbol (lib_id {q(libid)}) (at {x:.2f} {y:.2f} 0) (unit 1)\n'
-            f'    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp {"yes" if dnp else "no"}) (uuid {uid()})\n'
+            f'    (exclude_from_sim no) (in_bom {"yes" if in_bom else "no"}) (on_board yes) (dnp {"yes" if dnp else "no"}) (uuid {uid()})\n'
             f'    (property "Reference" {q(ref)} (at {x:.2f} {y - 1.27:.2f} 0) (effects (font (size 1.27 1.27))))\n'
             f'    (property "Value" {q(value)} (at {x:.2f} {y + 1.27:.2f} 0) (effects (font (size 1.27 1.27))))\n'
             f'    (property "Footprint" {q(fp)} (at {x:.2f} {y:.2f} 0) (effects (font (size 1.27 1.27)) (hide yes)))\n'
