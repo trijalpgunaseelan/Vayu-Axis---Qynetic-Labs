@@ -1,3 +1,6 @@
+run 2026-12-14T17:41Z
+passed  som_mux  119 SoM GPIO pins crossed with 149 mux entries
+passed   som_mux  GPIOs with no mux entry: none
 passed   coverage   400 of 400 B2B pins assigned
 passed   checks     0 errors
 warning  forlinx    Forlinx table lists GPIO3_A2 on ['P4.54', 'P4.56']: one entry is a typo [CONFIRM: Forlinx]
@@ -6,3 +9,4 @@ passed   count      SPI CAN FD controllers (CS+INT): 4 of 4
 passed   count      RS232 ports: 2 of 2 on the STM32G071 UART bridge (I2C2, D23), not SoM pins
 passed   count      debug UART: UART2_M0 P2.7/P2.9
 info     blocks     CANFD=14, CSI=20, DEBUG=2, DIO=3, ETH=34, HDMI=14, NC=93, PCIE=40, PWR=111, REL=2, RS232=1, RS485=24, SD=7, SEC=7, SYS=7, USB=21
+passed   map_md     400 rows written to docs/01a-som-connector-map.md
