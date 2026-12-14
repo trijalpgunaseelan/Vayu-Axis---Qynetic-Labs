@@ -54,7 +54,7 @@ P1,52,AK24,GPIO4_C1,GPIO4_C1_d,3.3V,HDMI_CEC,hdmim0_tx0_cec,HDMI,,Forlinx OK3588
 P1,53,AN3,HDMI1_TX3N_PORT/EDP1_TX_D3N,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
 P1,54,AK25,GPIO4_B2,GPIO4_B2_u,3.3V,CANFD1_CS_L,spi0_cs0_m1,CANFD,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
 P1,55,AM3,HDMI1_TX3P_PORT/EDP1_TX_D3P,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
-P1,56,AJ26,GPIO4_B5,GPIO4_B5_d,3.3V,UARTX_IRQ_L,gpio,RS232,SC16IS752 IRQ,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
+P1,56,AJ26,GPIO4_B5,GPIO4_B5_d,3.3V,UARTX_IRQ_L,gpio,RS232,STM32G071 UART bridge IRQ (D23),Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
 P1,57,-,GND,-,-,GND,fixed,PWR,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
 P1,58,AJ25,GPIO4_C0,GPIO4_C0_u,3.3V,HDMI_DDC_SDA,hdmim0_tx0_sda,HDMI,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2
 P1,59,AP4,HDMI1_TX0N_PORT/EDP1_TX_D0N,-,-,NC,fixed,NC,,Forlinx OK3588-C User's Hardware Manual V1.6 sec 2.5.2

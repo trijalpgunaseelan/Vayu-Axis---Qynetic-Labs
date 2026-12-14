@@ -4,13 +4,13 @@ STAGE 3 · VAYU AXIS REV A0 · CONFIDENTIAL
 
 Symbols and footprints for every Vayu Axis part whose manufacturer drawing is in hand, built from those drawings and checked by script. 13 December 2026, revised 14 December 2026 for D14 and for D22 (no active part below +105 °C), Rev A0.
 
-**Gate status: not passed.** 44 parts are built, plus the SE050 symbol, and every check on them passes, including the D14 temperature rule. But 12 parts are still blocked, the SoM board-to-board connectors among them, so the library is not complete:
+**Gate status: not passed.** 45 parts are built, plus the SE050 symbol, and every check on them passes, including the D14 temperature rule. But 11 parts are still blocked, the SoM board-to-board connectors among them, so the library is not complete:
 
 ```
-passed   E-load    kicad-cli fp export svg: 41 of 41 footprints rendered (exit 0)
-passed   E-load    kicad-cli sym export svg: 35 files for 35 symbols (exit 0)
+passed   E-load    kicad-cli fp export svg: 42 of 42 footprints rendered (exit 0)
+passed   E-load    kicad-cli sym export svg: 36 files for 36 symbols (exit 0)
 passed   E-load    kicad-cli sym upgrade parses the library (exit 0)
-warning  stage3    260 checks passed, 0 failed; 41 footprints, 35 symbols built; 12 parts blocked on vendor drawings or datasheets
+warning  stage3    266 checks passed, 0 failed; 42 footprints, 36 symbols built; 11 parts blocked on vendor drawings or datasheets
 ```
 
 The blocked parts need vendor drawings or datasheets that this session cannot download (section 5). The gate cannot pass until they are built and pass the same checks.
@@ -28,8 +28,8 @@ Full outputs are in `docs/evidence/stage3/`:
 
 | Path | Contents |
 |---|---|
-| `hardware/kicad/lib/vayu-axis.kicad_sym` | 35 symbols, library nickname `VayuAxis` |
-| `hardware/kicad/lib/vayu-axis.pretty/` | 41 footprints |
+| `hardware/kicad/lib/vayu-axis.kicad_sym` | 36 symbols, library nickname `VayuAxis` |
+| `hardware/kicad/lib/vayu-axis.pretty/` | 42 footprints |
 | `hardware/kicad/lib/sym-lib-table`, `fp-lib-table` | Tables for a project that includes the library |
 | `tools/data/parts_register.csv` | One row per part: MPN, maker, function, symbol, footprint, temperature range and basis, datasheet, pin-table and land-pattern source, alternate, status, blocker, owner |
 | `tools/kicad/parts_lib.py` | Part definitions: pin tables, land-pattern numbers, temperature claims, each with its source |
@@ -149,18 +149,19 @@ TPS62132 SW (pins 1–3), TPS25940-Q1 OUT (pins 4–8) and TPS27S100A OUT (pins 
 
 ## 4a. Main-board ICs added on 14 December 2026
 
-Four data sheets were found on distributor and maker hosts this session can reach. Three parts are fully built; the SE050 has its symbol only.
+Five data sheets were found on distributor and maker hosts this session can reach. Four parts are fully built; the SE050 has its symbol only.
 
 | Part | Footprint | Land pattern source | Temperature | Notes |
 |---|---|---|---|---|
 | SLB 9672AU2.0 FW16 TPM | `Infineon_PG-UQFN-32-1_5x5mm_P0.5mm_EP3.6x3.6mm` | Data sheet Rev 1.1 Figure 6, p. 16. The 4.1 mm dimension runs between inner pad edges, so the pad centres are 4.8 mm apart; exposed pad 3.6 mm to GND | −40 to +105 °C (Table 1, AU variant) | The XU variant is +85 °C and is not allowed. Order code [CONFIRM] (O41). Pin 8 NCI/VDD and pin 16 NCI/GND tie to VDD and GND for TCG compliance |
 | DP83867ERGZR Gigabit PHY ×2 | `TI_RGZ0048B_VQFN-48_7x7mm_P0.5mm_EP4.1mm` | RGZ0048B example board layout 4218795/B, p. 127 | −40 to +105 °C (p. 1, orderable table) | **D22**: replaces RTL8211FI, which is rated −40 to +85 °C (Realtek rev 1.4, Table 55) |
 | DSC1124CL2-100.0000T HCSL oscillator | `Microchip_H5A_VDFN-6_3.2x2.5mm_P1.05mm` | Drawing C04-3007A, p. 16. Pads 1, 3, 4, 6 are 1.00 mm wide; pads 2 and 5 are 0.60 mm | −40 to +105 °C (ordering option L) | The ordering page names package C "CDFN" while the land-pattern page says VDFN for the same 3.2 × 2.5 mm body [CONFIRM with Microchip]. Pin 1 is bottom-left as drawn; checked on the render |
+| STM32G071KBT3 RS232 UART bridge (D23) | `ST_LQFP32_7x7mm_P0.8mm` | DS12232 Rev 5 Figure 40, p. 120: pads 1.2 × 0.45 mm, pitch 0.8 mm, 7.4 mm inner and 9.8 mm outer, so 8.6 mm centre to centre | −40 to +125 °C (code 3, p. 139) | Pins from the GP-version LQFP32 pinout, Figure 5, p. 38 only (the check searches only that page, so another package's numbering cannot pass). The 16 top- and bottom-row names are rotated in the figure and were read on the rendered page |
 | SE050C2HQ1/Z01SDZ secure element | not built | SOT1969-1, not in the data sheet (O40) | −40 to +105 °C (grade 2) | Order code confirmed in Table 3. Pins 9 and 10 are the I²C target to the SoM; pins 3 and 16 are the I²C controller for sensors and stay unconnected |
 
-Pins read by hand for these parts: SLB 9672 NCI pins (Table 5, p. 8, two-line row with spaced ranges) and SE050 I2C_SDA/I2C_SCL (Table 5, p. 11, superscript 2 split off by the text layer). Both are in `MANUAL` with the reason.
+Pins read by hand for these parts: STM32G071 top and bottom rows (Figure 5, p. 38, rotated labels), SLB 9672 NCI pins (Table 5, p. 8, two-line row with spaced ranges) and SE050 I2C_SDA/I2C_SCL (Table 5, p. 11, superscript 2 split off by the text layer). Both are in `MANUAL` with the reason.
 
-**RS232 bridge (D23).** The SC16IS752 and the MAX14830 are both −40 to +85 °C, and no I²C/SPI UART bridge rated to +105 °C turned up. The part stays blocked until you choose an option in D23 (docs/06-open-items.md).
+**RS232 bridge (D23, decided 14 December 2026).** The SC16IS752 and the MAX14830 are both −40 to +85 °C and no I²C/SPI UART bridge rated to +105 °C turned up, so an STM32G071KBT3 does the job with Qynetic firmware (O42). Pin allocation and update path are in D23.
 
 ## 5. Parts blocked
 
@@ -170,7 +171,6 @@ None of these has a footprint yet (the SE050 has its symbol). Each needs a docum
 |---|---|---|
 | SoM board-to-board receptacles ×4 (FET3588J-C) | Connector MPN, drawing, and the SoM DXF with connector positions and pin 1 (O4) | Forlinx, via Trijal |
 | SE050 footprint | NXP package drawing SOT1969-1 (O40) | Trijal: download |
-| RS232 UART bridge | Decision D23: no +105 °C part exists as specified | Trijal: decide |
 | Littelfuse 0456020.ER fuse | Datasheet (O20) | Trijal: download |
 | 63 V 100 µF hybrid and 63 V 1000 µF hold-up capacitors | Part choice and datasheets (O21) | Trijal |
 | Pluggable terminal headers (3.5 mm I/O, 5.08 mm power) | MPN and drawing (Phoenix Contact) | Trijal: download |
@@ -193,7 +193,7 @@ All in `hardware/datasheets/`:
 - **Coilcraft:** ZA9368, XFL4020.
 - **Vishay:** WSL, WSK2512, CRCW.
 
-Added on 14 December 2026 for the main board: Infineon SLB9672, TI DP83867, Microchip DSC1104-24 and NXP SE050 (Rev 3.8). The Realtek RTL8211F data sheet was read but is not committed: the copy is marked confidential to development partners. MAX14830 and SLB9670 are in `archive/datasheets-unused/` as evidence for D23 and the TPM choice.
+Added on 14 December 2026 for the main board: Infineon SLB9672, TI DP83867, Microchip DSC1104-24, NXP SE050 (Rev 3.8), ST STM32G071 (DS12232 Rev 5) and ST AN2606 (bootloader). The Realtek RTL8211F data sheet was read but is not committed: the copy is marked confidential to development partners. MAX14830 and SLB9670 are in `archive/datasheets-unused/` as evidence for D23 and the TPM choice.
 
 TPS2116, TPD1E10B06, ESD351 and TPS7A20 were fetched as candidates and are not used. They are in `archive/datasheets-unused/`.
 

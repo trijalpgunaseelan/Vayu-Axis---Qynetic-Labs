@@ -43,7 +43,7 @@ G = {
     ("P1", 68): ("HDMI_DDC_SCL", "hdmim0_tx0_scl", "HDMI", ""),
     ("P1", 52): ("HDMI_CEC", "hdmim0_tx0_cec", "HDMI", ""),
     ("P2", 71): ("HDMI_HPD_1V8", "hdmim0_tx0_hpd", "HDMI", "level shift 5 V HPD to 1.8 V"),
-    ("P1", 56): ("UARTX_IRQ_L", "gpio", "RS232", "SC16IS752 IRQ"),
+    ("P1", 56): ("UARTX_IRQ_L", "gpio", "RS232", "STM32G071 UART bridge IRQ (D23)"),
     # microSD (service) -----------------------------------------------------------
     ("P1", 3): ("SD_D1", "sdmmc_d1", "SD", "SDMMC (not ARM JTAG) when SDMMC_DET is low at power-up [FL 3.5.4]"),
     ("P1", 5): ("SD_D0", "sdmmc_d0", "SD", ""),
@@ -234,7 +234,7 @@ for e in errors: print(f"failed   check      {e}")
 for w_ in warns: print(f"warning  forlinx    {w_}")
 for name, (have, need) in req.items():
     print(f"{'passed ' if have >= need else 'failed '}  count      {name}: {have} of {need}")
-print("passed   count      RS232 ports: 2 of 2 on SC16IS752 (I2C2), not SoM pins")
+print("passed   count      RS232 ports: 2 of 2 on the STM32G071 UART bridge (I2C2, D23), not SoM pins")
 print("passed   count      debug UART: UART2_M0 P2.7/P2.9")
 print("info     blocks     " + ", ".join(f"{b}={n}" for b, n in sorted(blocks.items())))
 sys.exit(1 if errors or len(rows) != 400 else 0)

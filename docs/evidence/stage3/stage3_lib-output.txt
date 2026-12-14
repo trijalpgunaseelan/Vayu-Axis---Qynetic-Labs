@@ -1,5 +1,4 @@
 blocked  lib       SoM B2B receptacle x4 (MPN unknown): connector MPN, drawing and SoM DXF with connector positions and pin 1 (O4) (owner: SoM vendor (Forlinx), via Trijal)
-blocked  lib       RS232 UART bridge (was SC16IS752IPW, D3): D23: SC16IS752 and MAX14830 are -40 to +85 degC (D14 needs +105); no +105 degC UART bridge found. Decision needed (owner: Trijal (D23))
 blocked  lib       0456020.ER: datasheet (O20) (owner: Trijal: download)
 blocked  lib       63 V 100 uF polymer hybrid (Panasonic EEH-ZA class): datasheet (O21) (owner: Trijal: download or name part)
 blocked  lib       63 V 1000 uF electrolytic, -40 C rated: part choice and datasheet (O21) (owner: Trijal: download or name part)
@@ -267,7 +266,13 @@ passed   F-temp    DSC1124CL2-100.0000T [CONFIRM stock]: -40 to 105 °C (TA, ord
 passed   A-pins    SE050C2HQ1/Z01SDZ: 20 pins found in SE050.pdf p11,12 (12 by table, 2 by hand-checked, 6 by figure; SE050 data sheet Rev 3.8 Table 5 Pin description HX2QFN20 (p11-12), Figure 4)
 blocked  C-geom    SE050C2HQ1/Z01SDZ: footprint not built: footprint: package drawing SOT1969-1 (HX2QFN20, 3 x 3 mm, 0.4 mm pitch) is not in the data sheet and nxp.com returns 404 here
 passed   F-temp    SE050C2HQ1/Z01SDZ: -40 to 105 °C (Tamb, type grade 2); 'Extended temperature range for industrial applications (-40 °C to 105 °C)' on p3
-passed   E-load    kicad-cli fp export svg: 41 of 41 footprints rendered (exit 0)
-passed   E-load    kicad-cli sym export svg: 35 files for 35 symbols (exit 0)
+passed   A-pins    STM32G071KBT3: 32 pins found in STM32G071.pdf p38 (8 by table, 16 by hand-checked, 8 by figure; DS12232 Rev 5 Figure 5 LQFP32 pinout, GP version (p38))
+passed   B-match   STM32G071KBT3: 32 pins = pads of ST_LQFP32_7x7mm_P0.8mm
+passed   C-geom    ST_LQFP32_7x7mm_P0.8mm: pitch, row span and pad sizes match the drawing numbers
+passed   D-pin1    ST_LQFP32_7x7mm_P0.8mm: pin 1 at (-4.3, -2.8) (top-left), numbering counter-clockwise
+passed   D-stock   ST_LQFP32_7x7mm_P0.8mm: 32 pads point the same way as KiCad Package_QFP/LQFP-32_7x7mm_P0.8mm
+passed   F-temp    STM32G071KBT3: -40 to 125 °C (TA, temperature range code 3 (ordering information p139)); '3 = -40 to 125°C (130°C junction)' on p139
+passed   E-load    kicad-cli fp export svg: 42 of 42 footprints rendered (exit 0)
+passed   E-load    kicad-cli sym export svg: 36 files for 36 symbols (exit 0)
 passed   E-load    kicad-cli sym upgrade parses the library (exit 0)
-warning  stage3    260 checks passed, 0 failed; 41 footprints, 35 symbols built; 12 parts blocked on vendor drawings or datasheets
+warning  stage3    266 checks passed, 0 failed; 42 footprints, 36 symbols built; 11 parts blocked on vendor drawings or datasheets

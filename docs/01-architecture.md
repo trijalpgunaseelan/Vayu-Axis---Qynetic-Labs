@@ -31,7 +31,7 @@ passed   checks     0 errors
 warning  forlinx    Forlinx table lists GPIO3_A2 on ['P4.54', 'P4.56']: one entry is a typo [CONFIRM: Forlinx]
 passed   count      RS485 ports (TX+RX+DE): 8 of 8
 passed   count      SPI CAN FD controllers (CS+INT): 4 of 4
-passed   count      RS232 ports: 2 of 2 on SC16IS752 (I2C2), not SoM pins
+passed   count      RS232 ports: 2 of 2 on the STM32G071 UART bridge (I2C2, D23), not SoM pins
 passed   count      debug UART: UART2_M0 P2.7/P2.9
 passed   map_md     400 rows written to docs/01a-som-connector-map.md
 warning  budget    worst-case input 64.8 W vs 40 W design point in spec Rev A0
@@ -78,16 +78,16 @@ The RK3588 has 10 UARTs [FB]. UART2 is the console, which leaves 9. The 8 RS485 
 | RS485-6 | UART6_M1 | P2.73, P2.69, P2.77 (RTS) | 1.8 | |
 | RS485-7 | UART7_M1 | P4.1, P4.3, P4.33 (GPIO) | 3.3 | `uart7m1_rtsn` is GMAC1_MDC |
 | RS485-8 | UART9_M2 | P4.21, P4.23, P4.19 (RTS) | 3.3 | |
-| RS232-1, -2 | SC16IS752 dual UART on I2C2 | via I2C2, IRQ P1.56 | 3.3 | Legacy rates. Part grade [CONFIRM at Stage 3] |
+| RS232-1, -2 | STM32G071KBT3 UART bridge on I2C2 (D23; was SC16IS752, +85 °C only) | via I2C2, IRQ P1.56 | 3.3 | USART1 and USART2 with RTS/CTS; USART3 spare. Firmware O42 |
 | CAN FD 1, 2 | SPI0_M1, CS0 / CS1 | CLK P1.76, MOSI P1.80, MISO P1.82, CS P1.54 / P1.46, IRQ P1.60 / P1.66 | 3.3 | MCP2518FD class |
 | CAN FD 3, 4 | SPI2_M1, CS0 / CS1 | CLK P1.70, MOSI P1.64, MISO P1.74, CS P1.72 / P1.48, IRQ P1.78 / P1.50 | 3.3 | MCP2518FD class |
 | TPM 2.0 | SPI1_M2 CS0 | CLK P2.39, MOSI P2.33, MISO P2.31, CS P2.61, PIRQ P2.17, RST P2.23 | 1.8 | SLB9672 1.8 V supply option [CONFIRM: Infineon] |
 | 8 DI (ISO1228, SPI mode) | SPI1_M2 CS1 | CS P2.57, FAULT P2.59 | 1.8 | ISO1228 VCC1 1.71–5.5 V, SPI and parallel modes [TI-ISO1228 p1] |
-| System I2C | I2C2_M0 | SDA P2.1, SCL P2.11 | 3.3 | RTC, SE050, SC16IS752, IO expanders (DO drive, M.2 power enables, LEDs), power monitor, temperature sensor |
+| System I2C | I2C2_M0 | SDA P2.1, SCL P2.11 | 3.3 | RTC, SE050, UART bridge (STM32G071, D23), IO expanders (DO drive, M.2 power enables, LEDs), power monitor, temperature sensor |
 | HDMI DDC / CEC / HPD | HDMIM0_TX0 | P1.58, P1.68, P1.52, P2.71 | 3.3 / 1.8 | HPD shifted from 5 V to 1.8 V |
 
 Why it works:
-- **9 of 10 UARTs used, 1 spare.** UART8 has no free pins because its M0 pins carry SPI chip selects. If a third RS232 port is ever needed, the SC16IS752 has no channel left, so a second expander would be required.
+- **9 of 10 UARTs used, 1 spare.** UART8 has no free pins because its M0 pins carry SPI chip selects. If a third RS232 port is ever needed, the STM32G071 bridge has USART3 spare on test pads (D23).
 - **DE on GPIO for 4 ports.** RS485-4, -5 and -7 have no RTS pin on the SoM; RS485-1, -2, -3, -6 and -8 use RTS as DE. The GPIO-DE ports need Linux `rs485` with `rts-gpios` on the dw-apb-uart driver in the Forlinx 6.1 BSP [CONFIRM: SoM vendor, O15]. Fallback: drive DE by hardware from TX activity, a one-shot per port.
 - **ISO1430, not ISO1410.** The ISO1410 is the 500 kbit/s member of its family; the ISO1430 is the 12 Mbit/s half-duplex member in the same 16-pin DW package [TI-ISO14xx table 4]. The RK3588 UART runs up to 4 Mbit/s [FB], so the ISO1430 is needed for "RS485 at full rate". Logic supply is 1.71–5.5 V, so the 1.8 V ports need no level shifter [TI-ISO14xx p1].
 - **Mixed 1.8 V / 3.3 V banks.** The SoM exposes no IO supply rail [FL pins]. The carrier makes its own `1V8_SYS` and `3V3_SYS`, both enabled by `CARRIER_BOARD_EN` (3.3 V, 10 kΩ pull-up drive [FL 3.5.1]). That stops the carrier back-feeding SoM IOs before the SoM's rails are up.
@@ -240,7 +240,7 @@ NVMe 2242, Key-B modem (bottom side) ─▶ gap pad ─▶ base plate / DIN side
 | # | Decision | Recommendation |
 |---|---|---|
 | D2 | All 4 CAN FD via SPI controllers | **Done**, approved 13 December 2026 |
-| D3 | RS232 on the SC16IS752 I2C expander | Yes: no native UART left |
+| D3 | RS232 on an I2C UART bridge; part changed by D23 to an STM32G071 | Yes: no native UART left |
 | D5 | CAN FD transceiver for 8 Mbit/s | A: digital isolator + TCAN1462V per port |
 | D6 | RS485 transceiver | ISO1430 (12 Mbit/s) instead of ISO1410 (500 kbit/s) |
 | D7 | Power envelope | 60 W electrical, 25 W sustained thermal, Key-B / Key-E exclusive per SKU |

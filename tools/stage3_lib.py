@@ -109,6 +109,7 @@ D14_EXCEPT = {
 
 # geometry the drawing states, re-measured from the written file (check C): pitch, row span, signal pad size
 GEOM = {
+    "ST_LQFP32_7x7mm_P0.8mm": (0.8, 8.6, (1.2, 0.45), {}),
     "Infineon_PG-UQFN-32-1_5x5mm_P0.5mm_EP3.6x3.6mm": (0.5, 4.8, (0.7, 0.25), {"33": (3.6, 3.6)}),
     "TI_RGZ0048B_VQFN-48_7x7mm_P0.5mm_EP4.1mm": (0.5, 6.8, (0.6, 0.24), {"49": (4.1, 4.1)}),
     "Microchip_H5A_VDFN-6_3.2x2.5mm_P1.05mm": (1.05, 1.6, (1.0, 0.85), {"2": (0.6, 0.85), "5": (0.6, 0.85)}),
@@ -330,6 +331,7 @@ def check_order(fp, pads):
 
 # second, independent pin-1 / order check: the same package in the KiCad 9 stock library (pin 1 top-left there)
 STOCK = {
+    "ST_LQFP32_7x7mm_P0.8mm": "Package_QFP/LQFP-32_7x7mm_P0.8mm",
     "Infineon_PG-UQFN-32-1_5x5mm_P0.5mm_EP3.6x3.6mm": "Package_DFN_QFN/QFN-32-1EP_5x5mm_P0.5mm_EP3.7x3.7mm",
     "TI_RGZ0048B_VQFN-48_7x7mm_P0.5mm_EP4.1mm": "Package_DFN_QFN/VQFN-48-1EP_7x7mm_P0.5mm_EP4.1x4.1mm",
     "TI_DRR0012E_WSON-12_3x3mm_P0.5mm_EP1.3x2.5mm": "Package_SON/WSON-12-1EP_3x3mm_P0.5mm_EP1.5x2.5mm",
@@ -481,6 +483,8 @@ def main():
             say("passed", "A-pins", f"{tag}: stock KiCad {pt['sym']} pins {sorted(n for n, _ in pt['pinlist'])}; mapping per {pt['pin_src']}")
         else:
             pg = pages(pt["ds"])
+            if pt.get("pin_pages"):  # multi-package data sheets: search only the pages for this package
+                pg = [t if i in pt["pin_pages"] else "" for i, t in enumerate(pg, 1)]
             miss, hits, how = [], set(), {}
             for num, name in pt["pinlist"]:
                 if name in MANUAL.get(pt["mpn"], {}):
@@ -603,6 +607,11 @@ MANUAL = {
     # Table 5 (p11) writes I2C with a superscript 2, which the text layer splits onto its own line ("I C_SDA 9",
     # "I C_SCL 10"); Figure 4 on the same page shows l2C_SDA at 9 and l2C_SCL at 10. Read on the page.
     "SE050C2HQ1/Z01SDZ": {"I2C_SDA": 11, "I2C_SCL": 11},
+    # Figure 5 (p38) prints the top-row (25-32) and bottom-row (9-16) names rotated 90 degrees, so the text layer puts
+    # names and numbers in separate blocks. Read on the rendered page: top row left to right 32 PB8, 31 PB7, 30 PB6,
+    # 29 PB5, 28 PB4, 27 PB3, 26 PA15, 25 PA14-BOOT0; bottom row 9 PA2, 10 PA3, 11 PA4, 12 PA5, 13 PA6, 14 PA7, 15 PB0, 16 PB1.
+    "STM32G071KBT3": {n: 38 for n in ("PA14-BOOT0", "PA2", "PA3", "PA4", "PA5", "PA6", "PA7", "PB0", "PB1",
+                                       "PA15", "PB3", "PB4", "PB5", "PB6", "PB7", "PB8")},
     "TPD12S016PWR": {"D2+": 4, "D2-": 4, "D1+": 4, "D1-": 4, "D0+": 4, "D0-": 4, "CLK+": 4, "CLK-": 4},
 }
 

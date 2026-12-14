@@ -65,7 +65,7 @@ Source for pin, ball, signal, GPIO and voltage: Forlinx OK3588-C User's Hardware
 | 53 | AN3 | `HDMI1_TX3N_PORT/EDP1_TX_D3N` | - | - | `NC` | fixed | NC |  |
 | 54 | AK25 | `GPIO4_B2` | GPIO4_B2_u | 3.3V | `CANFD1_CS_L` | spi0_cs0_m1 | CANFD |  |
 | 55 | AM3 | `HDMI1_TX3P_PORT/EDP1_TX_D3P` | - | - | `NC` | fixed | NC |  |
-| 56 | AJ26 | `GPIO4_B5` | GPIO4_B5_d | 3.3V | `UARTX_IRQ_L` | gpio | RS232 | SC16IS752 IRQ |
+| 56 | AJ26 | `GPIO4_B5` | GPIO4_B5_d | 3.3V | `UARTX_IRQ_L` | gpio | RS232 | STM32G071 UART bridge IRQ (D23) |
 | 57 | - | `GND` | - | - | `GND` | fixed | PWR |  |
 | 58 | AJ25 | `GPIO4_C0` | GPIO4_C0_u | 3.3V | `HDMI_DDC_SDA` | hdmim0_tx0_sda | HDMI |  |
 | 59 | AP4 | `HDMI1_TX0N_PORT/EDP1_TX_D0N` | - | - | `NC` | fixed | NC |  |

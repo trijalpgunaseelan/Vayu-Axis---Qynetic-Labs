@@ -417,6 +417,18 @@ part(mpn="SE050C2HQ1/Z01SDZ", sym="SE050", mfr="NXP", func="Secure element, I2C 
      alt="SE050E2HQ1/Z01Z3Z (same package and grade)")
 
 
+part(mpn="STM32G071KBT3", sym="STM32G071KxT", mfr="ST", func="RS232 UART bridge (D23): I2C1 target to the SoM, USART1/2 to the RS232 transceiver", ref="U",
+     ds=DS + "st/STM32G071.pdf", pin_src="DS12232 Rev 5 Figure 5 LQFP32 pinout, GP version (p38)", pin_pages=(38,),
+     fp_name="ST_LQFP32_7x7mm_P0.8mm",
+     pins=[("4", "VDD/VDDA", PW), ("5", "VSS/VSSA", PW), ("6", "PF2-NRST", I), ("25", "PA14-BOOT0", B), ("24", "PA13", B),
+           ("2", "PC14-OSC32_IN", B), ("3", "PC15-OSC32_OUT", B),
+           ("7", "PA0", B), ("8", "PA1", B), ("9", "PA2", B), ("10", "PA3", B), ("11", "PA4", B), ("12", "PA5", B), ("13", "PA6", B), ("14", "PA7", B), ("15", "PB0", B), ("16", "PB1", B), ("17", "PB2", B), ("18", "PA8", B), ("19", "PA9", B), ("20", "PC6", B), ("21", "PA10", B), ("22", "PA11 [PA9]", B), ("23", "PA12 [PA10]", B), ("26", "PA15", B), ("27", "PB3", B), ("28", "PB4", B), ("29", "PB5", B), ("30", "PB6", B), ("31", "PB7", B), ("32", "PB8", B), ("1", "PB9", B)], split=7,
+     pads=quad((8, 8, 8, 8), 0.8, 8.6, 8.6, 1.2, 0.45), body=(7.0, 7.0),
+     land_src="DS12232 Figure 40 LQFP32 footprint example (p120): pads 1.2 x 0.45, pitch 0.8, 7.4 inner / 9.8 outer (8.6 c-c)",
+     temp=(-40, 125, "TA, temperature range code 3 (ordering information p139)", "3 = -40 to 125°C (130°C junction)"),
+     alt="STM32G071K8T3 (64 KB flash, same pinout)")
+
+
 # =============================================================== parts not built yet (no drawing or datasheet in hand)
 def blocked(mpn, mfr, func, need, who, temp_note="[CONFIRM]"):
     part(mpn=mpn, sym="", mfr=mfr, func=func, ref="", ds="", pin_src="", fp_name="", pads=None, body=None, land_src="",
@@ -425,8 +437,6 @@ def blocked(mpn, mfr, func, need, who, temp_note="[CONFIRM]"):
 
 blocked("SoM B2B receptacle x4 (MPN unknown)", "Forlinx", "FET3588J-C board-to-board, 4 x 100 pin, 0.4 mm, 1.5 mm stack",
         "connector MPN, drawing and SoM DXF with connector positions and pin 1 (O4)", "SoM vendor (Forlinx), via Trijal")
-blocked("RS232 UART bridge (was SC16IS752IPW, D3)", "TBD (D23)", "I2C/SPI dual UART for RS232",
-        "D23: SC16IS752 and MAX14830 are -40 to +85 degC (D14 needs +105); no +105 degC UART bridge found. Decision needed", "Trijal (D23)")
 blocked("0456020.ER", "Littelfuse", "Input fuse 20 A (x2)", "datasheet (O20)", "Trijal: download")
 blocked("63 V 100 uF polymer hybrid (Panasonic EEH-ZA class)", "Panasonic", "VIN_OR bulk (x3)", "datasheet (O21)", "Trijal: download or name part")
 blocked("63 V 1000 uF electrolytic, -40 C rated", "TBD", "Hold-up bank (x5)", "part choice and datasheet (O21)", "Trijal: download or name part")
