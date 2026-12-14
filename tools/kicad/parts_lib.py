@@ -7,6 +7,8 @@ For each part:
   fp      footprint builder output (fpgen pads), from the land pattern named in `land_src`
   temp    (min degC, max degC, basis, quoted text that must appear in the datasheet)
   ep_nopin  pad numbers that exist on the footprint but deliberately have no symbol pin (datasheet says leave floating)
+Pins of one function repeated on several numbers (SW, OUT): the first is typed power_out, the rest passive,
+so that tying them together does not read in ERC as several drivers on one net (found by the TB-1 ERC, 2026-12-14).
 Datasheets are in hardware/datasheets/. Page numbers are found by tools/stage3_lib.py and printed in the report.
 """
 from fpgen import dual, ep, two, rotate, Pad
@@ -148,7 +150,7 @@ part(mpn="TPS62133RGTR", sym="TPS62133", mfr="TI", func="12 V to 3V3_SYS buck, 3
      ds=DS + "ti/TPS62133.pdf", pin_src="SLVSAG7F Table 6-1", fp_name="TI_RGT0016C_VQFN-16_3x3mm_P0.5mm_EP1.68mm",
      pins=[("11", "PVIN", PW), ("12", "PVIN", PW), ("10", "AVIN", PW), ("13", "EN", I), ("7", "FSW", I), ("8", "DEF", I),
            ("9", "SS/TR", P), ("6", "AGND", PW), ("15", "PGND", PW), ("16", "PGND", PW), ("17", "PAD", PW),
-           ("1", "SW", PO), ("2", "SW", PO), ("3", "SW", PO), ("14", "VOS", I), ("5", "FB", I), ("4", "PG", OC)], split=11,
+           ("1", "SW", PO), ("2", "SW", P), ("3", "SW", P), ("14", "VOS", I), ("5", "FB", I), ("4", "PG", OC)], split=11,
      pads=quad((4, 4, 4, 4), 0.5, 2.8, 2.8, 0.6, 0.24) + ep("17", 1.68, 1.68), body=(3.0, 3.0),
      land_src="RGT0016C EXAMPLE BOARD LAYOUT (TPS62133 datasheet)",
      temp=(-40, 125, "TA (op temp, orderable TPS62133RGTR)", "TPS62133RGTR"), alt="TPS62133ARGTR [CONFIRM]")
@@ -164,7 +166,7 @@ part(mpn="TPS25940AQRVCRQ1", sym="TPS25940-Q1", mfr="TI", func="eFuse per M.2 sl
      ds=DS + "ti/TPS25940-Q1.pdf", pin_src="SLVSDJ0E Table 6-1", fp_name="TI_RVC0020A_WQFN-20_3x4mm_P0.5mm_EP1.6x2.6mm",
      pins=[("9", "IN", PW), ("10", "IN", PW), ("11", "IN", PW), ("12", "IN", PW), ("13", "IN", PW), ("14", "EN/UVLO", I),
            ("15", "OVP", I), ("1", "DEVSLP", I), ("17", "ILIM", P), ("18", "dVdT", P), ("16", "GND", PW), ("21", "PAD", PW),
-           ("4", "OUT", PO), ("5", "OUT", PO), ("6", "OUT", PO), ("7", "OUT", PO), ("8", "OUT", PO), ("3", "PGTH", I),
+           ("4", "OUT", PO), ("5", "OUT", P), ("6", "OUT", P), ("7", "OUT", P), ("8", "OUT", P), ("3", "PGTH", I),
            ("2", "PGOOD", OC), ("19", "IMON", P), ("20", "FLT", OC)], split=12,
      pads=quad((6, 4, 6, 4), 0.5, 2.8, 3.8, 0.6, 0.2) + ep("21", 1.6, 2.6), body=(3.0, 4.0),
      land_src="RVC0020A LAND PATTERN EXAMPLE, TI 4219150/B (TPS25940-Q1 datasheet): 20X 0.6 x 0.2, pitch 0.5, rows 2.8 and 3.8 c-c, EP 1.6 x 2.6; pin 1 top-left",
@@ -269,7 +271,7 @@ part(mpn="TPS27S100APWPR", sym="TPS27S100A", mfr="TI", func="24 V high-side swit
      ds=DS + "ti/TPS27S100.pdf", pin_src="Pin Functions (TPS27S100A PWP column)", col=1,
      fp_name="TI_PWP0014K_HTSSOP-14_4.4x5mm_P0.65mm_EP2.6x2.59mm",
      pins=[("8", "IN", PW), ("9", "IN", PW), ("10", "IN", PW), ("3", "EN", I), ("12", "DIAG_EN", I), ("13", "ILIM", P),
-           ("2", "GND", PW), None, ("5", "OUT", PO), ("6", "OUT", PO), ("7", "OUT", PO), ("14", "FLT", OC),
+           ("2", "GND", PW), None, ("5", "OUT", PO), ("6", "OUT", P), ("7", "OUT", P), ("14", "FLT", OC),
            ("1", "NC", NCx), ("4", "NC", NCx), ("11", "NC", NCx), ("15", "PAD", P)], split=8,
      pads=dual(14, 0.65, 5.8, 1.5, 0.45) + ep("15", 2.6, 2.59), body=None,
      land_src="PWP0014K EXAMPLE BOARD LAYOUT (TPS27S100 datasheet), solder-mask-defined pad 2.6 x 2.59",

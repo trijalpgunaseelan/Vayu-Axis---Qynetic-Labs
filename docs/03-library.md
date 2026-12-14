@@ -143,6 +143,10 @@ Passives (resistors, shunts, TVS, Schottky diodes, power inductors) are judged o
 
 The superseded datasheets are in `archive/datasheets-superseded/`, and the superseded symbol renders are in `archive/stage3-renders-superseded/`.
 
+### Pin types for repeated pins (14 December 2026, found by the power test board ERC)
+
+TPS62133 SW (pins 1–3), TPS25940-Q1 OUT (pins 4–8) and TPS27S100A OUT (pins 5–7) had every repeated pin typed as a power output. Tied together, KiCad ERC reads that as several drivers on one net. Now the first pin of each group is a power output and the rest are passive. Pin numbers, names and footprints are unchanged. After the fix: `warning  stage3    240 checks passed, 0 failed`. Details: docs/02b-power-test-board.md sec. 4.
+
 ## 5. Parts blocked
 
 None of these has a symbol or footprint yet. Each needs a document that this session's network refuses: the sites return 403, 404 or bot pages to automated download.

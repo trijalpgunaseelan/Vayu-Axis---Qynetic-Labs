@@ -1,0 +1,29 @@
+TB-1 checks, 2026-12-14, kicad/kicad:9.0.9 (D = docker run --rm -u root -v $PWD:/work -w /work kicad/kicad:9.0.9)
+
+$ D python3 tools/kicad/gen_power_tb.py
+passed   tbgen     152 parts, every footprint resolves to a file
+passed   tbgen     every symbol pin has a pad of the same number and the reverse (NOPIN: LM74800 pad 13)
+passed   tbgen     160 symbols, 72 nets written to hardware/kicad/vayu-axis-power-tb/vayu-axis-power-tb.kicad_sch
+passed   tbgen     every local net has two or more pins
+exit 0
+
+$ D kicad-cli sch erc --severity-all --format report -o docs/evidence/power-tb/tb-erc-report.txt hardware/kicad/vayu-axis-power-tb/vayu-axis-power-tb.kicad_sch
+Saved ERC Report to docs/evidence/power-tb/tb-erc-report.txt
+ ** ERC messages: 0  Errors 0  Warnings 0
+
+$ D kicad-cli sch export netlist -o docs/evidence/power-tb/tb-kicad-netlist.net ...; D kicad-cli sch export pdf ...
+Plotted to 'docs/evidence/power-tb/vayu-axis-power-tb-schematic.pdf'.
+Done.
+
+$ python3 tools/kicad/net_parity.py docs/evidence/power-tb/tb-netlist.txt docs/evidence/power-tb/tb-kicad-netlist.net
+passed   parity    72 nets, 426 pin connections match KiCad's netlist exactly
+
+Stage 2 sheet after moving the circuit into tools/kicad/power_circuit.py (run earlier today, same code):
+$ D python3 tools/kicad/gen_power_sch.py  -> diff against the committed docs/evidence/stage2/power-netlist.txt: identical (regenerated sheet then restored to the committed one)
+$ D kicad-cli sch erc on the regenerated Stage 2 sheet:
+ ** ERC messages: 0  Errors 0  Warnings 0
+$ python3 tools/kicad/net_parity.py docs/evidence/stage2/power-netlist.txt docs/evidence/stage2/power.net
+passed   parity    67 nets, 364 pin connections match KiCad's netlist exactly
+
+Stage 3 rerun after the pin-type fix ($ python3 tools/stage3_lib.py), last line (full output: docs/evidence/stage3/stage3_lib-output.txt):
+warning  stage3    240 checks passed, 0 failed; 38 footprints, 31 symbols built; 15 parts blocked on vendor drawings or datasheets

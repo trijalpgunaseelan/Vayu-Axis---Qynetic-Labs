@@ -1,0 +1,19 @@
+{
+  "meta": {
+    "filename": "vayu-axis-power-tb.kicad_pro",
+    "version": 1
+  },
+  "schematic": {
+    "legacy_lib_dir": "",
+    "legacy_lib_list": []
+  },
+  "sheets": [
+    [
+      "3b8a9cb4-6009-4d5b-9530-d5ea3f8b730e",
+      "Root"
+    ]
+  ],
+  "erc": {
+    "rule_severities": {}
+  }
+}

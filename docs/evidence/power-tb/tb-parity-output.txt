@@ -1,0 +1,1 @@
+passed   parity    72 nets, 426 pin connections match KiCad's netlist exactly

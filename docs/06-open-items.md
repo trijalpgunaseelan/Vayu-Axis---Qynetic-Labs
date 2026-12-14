@@ -2,7 +2,7 @@ OPEN ITEMS · VAYU AXIS REV A0 · CONFIDENTIAL
 
 # Vayu Axis: decisions, risks and open items
 
-Last updated: 14 December 2026 (Stage 3, D14). Each item names who must answer it.
+Last updated: 14 December 2026 (Stage 3, D14; power test board TB-1). Each item names who must answer it.
 
 ## 1. Decisions
 
@@ -47,17 +47,21 @@ Last updated: 14 December 2026 (Stage 3, D14). Each item names who must answer i
 | O17 | USB-A on a Type-C combo PHY: which SS lane pair, lane swap setting | Rockchip HDG / SoM vendor | USB-A #1 layout |
 | O18 | RK3588J junction limit and θJC; whether the SoM's −40 to +85 °C is ambient or case | Rockchip / SoM vendor | Thermal (Stage 9) |
 | O19 | TPM SLB9672 1.8 V supply option and SE050 supply range | Infineon / NXP | Stage 4 |
-| O20 | Fuse datasheet: Littelfuse 456 series 20 A (0456020.ER) DC rating, temperature rerating, I²t (littelfuse.com refuses automated download) | Trijal: download the PDF | BOM gate |
-| O21 | Capacitor datasheets: 63 V 100 µF polymer hybrid (Panasonic EEH-ZA class) and 63 V 1000 µF electrolytic with −40 °C capacitance and ESR (industrial.panasonic.com unreachable) | Trijal: download or name parts | Hold-up margin, BOM gate |
+| O20 | Fuse datasheet: Littelfuse 456 series 20 A (0456020.ER) DC rating, temperature rerating, I²t (littelfuse.com refuses automated download) | Trijal: download the PDF | BOM gate. The test board uses Eaton CP6125L20A instead (docs/02b-power-test-board.md sec. 3); if that is adopted for the main board, O20 closes into O32 |
+| O21 | Capacitor datasheets. **Bank: named** on 14 December 2026: Vishay MAL215058102E3 (150 RMI, 1000 µF 63 V, −55 to +105 °C, Z 0.295 Ω at −40 °C), datasheet in `hardware/datasheets/vishay/150RMI.pdf`; cold capacitance loss is not tabulated, so the 30 % allowance stays until the test board measures it. **Hybrid:** candidate KEMET A780MS107M1JLAS030, datasheet needed (O33) | Trijal (O33); Qynetic (bench, TB-5) | Hold-up margin, BOM gate |
 | O22 | Murata 100 V / 50 V / 25 V X7R DC-bias curves for VIN_OR, SEPIC and 12V_SOM ceramics | Trijal or Stage 4 | Stage 4 |
 | O23 | Is ±0.5 kV line-to-line surge (2 Ω) the required DC-port level under IEC 61000-6-2 and IEC 61131-2, or 1 kV? (D12) | Cert lab | D12, enclosure manual |
 | O24 | LM5177 and LM5156 loop compensation: datasheet start values, bench tuning and switch-over gap measurement at −40 °C | Qynetic (Stage 10) | Stage 10 |
-| O25 | Board area and height of the 5 × 16 mm hold-up capacitors (about 1,300 mm², 25 mm tall) | Qynetic (Stage 5/9) | Placement, enclosure |
+| O25 | Board area and height of the 5 × 16 mm hold-up capacitors: about 1,300 mm². **Height is 33.5 mm max, not 25 mm**: the Vishay 150 RMI 1000 µF 63 V is the 16 × 31 case (doc 28323 Table 2). Options: shorter 63 V series in 18 mm diameter, capacitors laid flat, or accept 33.5 mm | Qynetic (Stage 5/9), Trijal decides | Placement, enclosure |
 | O26 | Datasheets to download (sites refuse this session): Infineon SLB9672, NXP SE050 and SC16IS752, Realtek RTL8211FI. Drop into `hardware/datasheets/<maker>/` | Trijal: download | Stage 3 gate |
 | O27 | ~~Six +85 °C parts~~: replaced under D14 on 14 December 2026. Still open: MSD1278 loss figure at the SEPIC operating current (Stage 4) | Qynetic (Stage 4) | D14 exception |
 | O28 | Microchip DSC1124 100 MHz HCSL MEMS oscillator datasheet (DS20005625) and the −40 to +105 °C order code; confirm PCIe Gen3 jitter with the LMKDB1104 buffer. ww1.microchip.com refuses this file here. (The LMK3H0102 RER drawing is no longer needed) | Trijal: download | Stage 3 gate (clock reference) |
 | O29 | Connector drawings and MPNs: Phoenix Contact pluggable headers (3.5 mm and 5.08 mm), industrial RJ45 with magnetics, USB-A 3.0 stacked, USB-C 2.0, HDMI A, microSD, nano-SIM, TE M.2 Key-M / Key-B / Key-E (TE C-2199230 for Key-M). The makers' sites return 403 here | Trijal: download | Stage 3 gate, Stage 5 |
 | O30 | Crystals (40 MHz MCP2518FD, 25 MHz PHY, 32.768 kHz RTC) and RTC supercap: −40 °C parts and datasheets | Qynetic (Stage 4), Trijal downloads | Stage 3 gate |
+| O31 | Copper weight: Eaton CP6125L (sec. 8.1) needs at least 100 µm copper for the 20–40 A ratings. Test board: (a) heavy copper, (b) 2 oz, bench only, or (c) another fuse. Recommended (a). Same rule for the main board stack-up | Trijal decides; Qynetic confirms JLC capability | Test board TB-2, main board Stage 5 |
+| O32 | Eaton CP6125L public datasheet (only the Eaton engineering specification, marked confidential, was found; it is cited but not committed). eaton.com refuses this session. Confirms land pattern, ratings and temperature correction | Trijal: download into `hardware/datasheets/eaton/` | Test board TB-4 BOM; fuse footprint into the Stage 3 library |
+| O33 | KEMET A780MS107M1JLAS030 datasheet: case size and footprint, ESR and ripple, −40 °C figures (search.kemet.com refuses this session) | Trijal: download into `hardware/datasheets/kemet/` | Test board TB-2 placement |
+| O34 | Fuse interrupting rating 500 A at 72 V DC: acceptable with an installation rule (supply prospective short-circuit current ≤ 500 A, or an upstream breaker)? | Cert lab; Trijal for the manual | Main board fuse choice, installation manual |
 
 ## 3. Top risks
 
@@ -70,4 +74,6 @@ Last updated: 14 December 2026 (Stage 3, D14). Each item names who must answer i
 | Hold-up bank size and cold capacitance | 100 ms target missed at −40 °C | 46.3 V bank gives 108 ms with a 30 % cold allowance; a sixth capacitor if the datasheet shows more loss (O21) |
 | Surge level 1 kV demanded by the cert lab | On-board TVS and FETs over-stressed | External protector (D12), or a DO-218AB TVS with more board area |
 | Board air above +105 °C at +85 °C outside | Even D14 parts past rating | Stage 9 thermal model gives board-air temperature; D14 parts give 20 °C margin |
-| Switch-over gap to hold-up has 0.5 V margin above UVLO | Brown-out on input loss at −40 °C | Bench check in Stage 10 (O24); more VIN_OR capacitance if needed |
+| Switch-over gap to hold-up has 0.5 V margin above UVLO | Brown-out on input loss at −40 °C | Measured on the power test board (T4) before main-board layout; more VIN_OR capacitance if needed |
+| 20 A fuse needs 100 µm copper (O31) | Heavier stack-up, cost and lead time on both boards | Decide on the test board first; alternative fuse if heavy copper is not acceptable |
+| Hold-up capacitors 33.5 mm tall (O25) | Enclosure height on that side | Stage 5/9 option choice; the test board does not depend on it |
