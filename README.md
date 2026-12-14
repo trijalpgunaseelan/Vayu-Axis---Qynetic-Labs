@@ -2,7 +2,7 @@
 
 Industrial fanless DIN-rail edge-AI controller from Qynetic Labs: an RK3588J module on a 120 × 90 mm carrier, 9–36 V DC dual input, −40 to +85 °C, isolated CAN FD, RS485, RS232 and 24 V digital I/O.
 
-**Revision:** A0 · **Date:** 13 December 2026 · **Status:** Stage 3 library built for 39 parts; gate waiting on vendor drawings for 15 more. Power front-end schematic only; no PCB yet.
+**Revision:** A0 · **Date:** 14 December 2026 · **Status:** Stage 3 library built for 41 parts (D14: none below +105 °C); gate waiting on vendor drawings for 15 more. Power front-end schematic only; no PCB yet.
 
 ## Where things are
 
@@ -12,7 +12,7 @@ Industrial fanless DIN-rail edge-AI controller from Qynetic Labs: an RK3588J mod
 | [`docs/01-architecture.md`](docs/01-architecture.md) | Stage 1: connector map summary, serial allocation, PCIe/USB lanes, power tree and budget, isolation, thermal |
 | [`docs/01a-som-connector-map.md`](docs/01a-som-connector-map.md) | All 400 SoM B2B pins and their carrier nets (generated) |
 | [`docs/02-power-front-end.md`](docs/02-power-front-end.md) | Stage 2: power front end, surge, stress, hold-up, losses, derating review |
-| [`docs/03-library.md`](docs/03-library.md) | Stage 3: component library, checks A–F, blocked parts, +85 °C risk |
+| [`docs/03-library.md`](docs/03-library.md) | Stage 3: component library, checks A–F, D14 temperature swaps, blocked parts |
 | [`docs/06-open-items.md`](docs/06-open-items.md) | Decisions, open items with owners, risks |
 | [`docs/evidence/`](docs/evidence/) | Source extracts and check outputs (ERC, DRC, scripts) for each stage |
 | [`docs/brand/logos/`](docs/brand/logos/) | Qynetic logo files, copied from the Vayu One repository |
@@ -29,7 +29,7 @@ Industrial fanless DIN-rail edge-AI controller from Qynetic Labs: an RK3588J mod
 | 0 | SoM comparison | Done: Forlinx FET3588J-C chosen |
 | 1 | Architecture pack | Approved 13 December 2026 |
 | 2 | Power front end | Approved 13 December 2026 (DEV-01 accepted) |
-| 3 | Library | 39 parts built, all checks pass; gate blocked on 15 parts (vendor drawings): `docs/03-library.md` |
+| 3 | Library | 41 parts built, all checks pass, D14 applied; gate blocked on 15 parts (vendor drawings): `docs/03-library.md` |
 | 4–10 | Schematic → qualification plan | Not started |
 
 ## Support

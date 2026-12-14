@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "VayuAxis") (type "KiCad") (uri "${KIPRJMOD}/vayu-axis.kicad_sym") (options "") (descr "Vayu Axis symbols"))
+)

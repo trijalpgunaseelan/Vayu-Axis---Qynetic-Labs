@@ -95,7 +95,12 @@ def dqa10():
 
 SPECIAL = dict(son8_q5b=son8_q5b, tdson8=tdson8, msd1278=msd1278, wsl2512_kelvin=wsl2512_kelvin, dqa10=dqa10)
 NET_TIES = {"Vishay_WSL2512_Kelvin": (("1", "2"), ("3", "4"))}
-PIN1 = {"TI_RVC0020A_WQFN-20_3x4mm_P0.5mm_EP1.6x2.6mm": "bottom-left"}  # as TI draws it; all others top-left or left
+PIN1 = {}  # every footprint has pin 1 top-left (or left for two-terminal parts)
+# D14 (approved 14 December 2026): active parts must be rated to +105 degC or more. Listed exceptions only.
+D14_EXCEPT = {
+    "MSD1278-473MLD": "Coilcraft rates -40 to +85 degC ambient at full Irms, +125 degC maximum part temperature; "
+                      "the SEPIC charger runs well below Irms, loss check in Stage 4",
+}
 
 # geometry the drawing states, re-measured from the written file (check C): pitch, row span, signal pad size
 GEOM = {
@@ -106,7 +111,10 @@ GEOM = {
     "TI_DDC0006A_SOT-23-6_THIN": (0.95, 2.7, (1.1, 0.6), {}),
     "TI_RGT0016C_VQFN-16_3x3mm_P0.5mm_EP1.68mm": (0.5, 2.8, (0.6, 0.24), {"17": (1.68, 1.68)}),
     "TI_DBV0005A_SOT-23-5": (0.95, 2.6, (1.1, 0.6), {}),
-    "TI_RVC0020A_WQFN-20_3x4mm_P0.5mm_EP1.6x2.6mm": (0.5, 2.8, (0.2, 0.6), {"21": (2.6, 1.6)}),
+    "TI_RVC0020A_WQFN-20_3x4mm_P0.5mm_EP1.6x2.6mm": (0.5, 2.8, (0.6, 0.2), {"21": (1.6, 2.6)}),
+    "TI_REX0028A_VQFN-28_4x4mm_P0.4mm_EP2.6mm": (0.4, 3.8, (0.6, 0.2), {"29": (2.6, 2.6)}),
+    "TI_DCU0008A_VSSOP-8_2.3x2mm_P0.5mm": (0.5, 3.1, (0.85, 0.3), {}),
+    "Microchip_SN_SOIC-8_3.9x4.9mm_P1.27mm": (1.27, 5.4, (1.55, 0.6), {}),
     "TI_DRB0008A_VSON-8_3x3mm_P0.65mm_EP1.5x1.75mm": (0.65, 2.8, (0.6, 0.31), {"9": (1.5, 1.75)}),
     "TI_D0008A_SOIC-8_3.9x4.9mm_P1.27mm": (1.27, 5.4, (1.55, 0.6), {}),
     "Microchip_SL_SOIC-14_3.9x8.65mm_P1.27mm": (1.27, 5.4, (1.55, 0.6), {}),
@@ -324,6 +332,9 @@ STOCK = {
     "TI_DRB0008A_VSON-8_3x3mm_P0.65mm_EP1.5x1.75mm": "Package_SON/Texas_S-PVSON-N8",
     "TI_D0008A_SOIC-8_3.9x4.9mm_P1.27mm": "Package_SO/SOIC-8_3.9x4.9mm_P1.27mm",
     "Microchip_SL_SOIC-14_3.9x8.65mm_P1.27mm": "Package_SO/SOIC-14_3.9x8.7mm_P1.27mm",
+    "Microchip_SN_SOIC-8_3.9x4.9mm_P1.27mm": "Package_SO/SOIC-8_3.9x4.9mm_P1.27mm",
+    "TI_DCU0008A_VSSOP-8_2.3x2mm_P0.5mm": "Package_SO/VSSOP-8_2.3x2mm_P0.5mm",
+    "TI_REX0028A_VQFN-28_4x4mm_P0.4mm_EP2.6mm": "Package_DFN_QFN/QFN-28-1EP_4x4mm_P0.4mm_EP2.4x2.4mm",
     "TI_DW0016B_SOIC-16W_P1.27mm_HV": "Package_SO/SOIC-16W_7.5x10.3mm_P1.27mm",
     "TI_DVE0016A_SO-MOD-16_P1.27mm_HV": "Package_SO/SOIC-16W_7.5x10.3mm_P1.27mm",
     "TI_PW0016A_TSSOP-16_4.4x5mm_P0.65mm": "Package_SO/TSSOP-16_4.4x5mm_P0.65mm",
@@ -511,8 +522,12 @@ def main():
         pg = pages(pt["ds"])
         found = [i for i, t in enumerate(pg, 1) if norm(snippet) in norm(t)]
         rng = f"{lo} to {hi} °C ({basis})"
-        if found and lo <= -40:
-            say("passed", "F-temp", f"{tag}: {rng}; '{snippet}' on p{found[0]}")
+        hi_ok = hi >= 105 or pt["mpn"] in D14_EXCEPT or pt["sym"] in ("Device:R", "Device:R_Shunt", "Device:D_TVS", "Device:D_Schottky", "Device:L")
+        if found and lo <= -40 and not hi_ok:
+            say("failed", "F-temp", f"{tag}: {rng} is below +105 °C (D14)")
+        elif found and lo <= -40:
+            note = f"; D14 exception: {D14_EXCEPT[pt['mpn']]}" if pt["mpn"] in D14_EXCEPT else ""
+            say("passed", "F-temp", f"{tag}: {rng}; '{snippet}' on p{found[0]}{note}")
         elif not found:
             say("failed", "F-temp", f"{tag}: '{snippet}' not found in {pt['ds']}")
         else:
@@ -520,8 +535,14 @@ def main():
 
     # ---------------- E: kicad-cli loads and renders everything
     svgfp, svgsym = EVID / "footprints", EVID / "symbols"
+    want = {svgfp: {f"{n}.svg" for n in written_fp}, svgsym: {f"{n}_unit1.svg" for n in symbols}}
     for d in (svgfp, svgsym):
         d.mkdir(parents=True, exist_ok=True)  # renders are regenerated output and are overwritten in place
+        for f in d.glob("*.svg"):  # renders of parts no longer in the library go to archive/, never deleted
+            if f.name not in want[d]:
+                dst = ROOT / "archive" / "stage3-renders-superseded" / d.name
+                dst.mkdir(parents=True, exist_ok=True)
+                shutil.move(str(f), str(dst / f.name))
     r1 = docker(["kicad-cli", "fp", "export", "svg", "--output", "/w/" + str(svgfp.relative_to(ROOT)),
                  "--layers", "F.Cu,F.Paste,F.Mask,F.SilkS,F.Fab,F.CrtYd", "/w/" + str(PRETTY.relative_to(ROOT))])
     r2 = docker(["kicad-cli", "sym", "export", "svg", "--output", "/w/" + str(svgsym.relative_to(ROOT)),
@@ -530,7 +551,7 @@ def main():
     nfp, nsym = len(list(svgfp.glob("*.svg"))), len(list(svgsym.glob("*.svg")))
     say("passed" if r1.returncode == 0 and nfp == len(written_fp) else "failed", "E-load",
         f"kicad-cli fp export svg: {nfp} of {len(written_fp)} footprints rendered (exit {r1.returncode})")
-    say("passed" if r2.returncode == 0 and nsym >= len(symbols) else "failed", "E-load",
+    say("passed" if r2.returncode == 0 and nsym == len(symbols) else "failed", "E-load",
         f"kicad-cli sym export svg: {nsym} files for {len(symbols)} symbols (exit {r2.returncode})")
     r3 = docker(["kicad-cli", "sym", "upgrade", "--force", "--output", "/tmp/x.kicad_sym", "/w/" + str((LIB / "vayu-axis.kicad_sym").relative_to(ROOT))])
     say("passed" if r3.returncode == 0 else "failed", "E-load", f"kicad-cli sym upgrade parses the library (exit {r3.returncode})")
@@ -564,6 +585,9 @@ MANUAL = {
     "ZA9368-AED": {"PRI1": 1, "PRICT": 1, "PRI3": 1, "SEC4": 1, "SECCT": 1, "SEC6": 1},
     # Pin Functions lists "D-, D+ 17, 18, 20 to 23" and "CLK+, CLK- 15, 16" without pairing; the PW top-view figure (p4)
     # gives the right side top to bottom: VCCA 24, D2+ 23, D2- 22, D1+ 21, D1- 20, GND 19, D0+ 18, D0- 17, CLK+ 16, CLK- 15.
+    # Table 6-1 (p4) stacks the numbers 4-8 (OUT) and 9-13 (IN) one per line beside a single name cell, so pins away
+    # from the name line are not paired by the text search; the RVC top-view figure on the same page confirms them.
+    "TPS25940AQRVCRQ1": {"IN": 4, "OUT": 4},
     "TPD12S016PWR": {"D2+": 4, "D2-": 4, "D1+": 4, "D1-": 4, "D0+": 4, "D0-": 4, "CLK+": 4, "CLK-": 4},
 }
 

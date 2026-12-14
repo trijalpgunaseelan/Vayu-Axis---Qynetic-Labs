@@ -12,3 +12,4 @@ logs/
 !docs/evidence/**/*.pdf
 build/
 !archive/datasheets-unused/*.pdf
+!archive/datasheets-superseded/*.pdf

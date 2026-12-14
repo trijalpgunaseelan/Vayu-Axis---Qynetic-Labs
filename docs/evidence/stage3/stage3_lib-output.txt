@@ -2,6 +2,7 @@ blocked  lib       SoM B2B receptacle x4 (MPN unknown): connector MPN, drawing a
 blocked  lib       SLB9672AU20FW1613XTMA1 [CONFIRM order code]: datasheet PDF: infineon.com document links return 404 to this session (owner: Trijal: download)
 blocked  lib       SE050C2HQ1/Z01SDZ [CONFIRM order code]: datasheet: nxp.com blocks automated download (owner: Trijal: download)
 blocked  lib       SC16IS752IPW,128 [CONFIRM]: datasheet: nxp.com blocks automated download (owner: Trijal: download)
+blocked  lib       DSC1124xL1-100.0000 [CONFIRM order code]: datasheet DS20005625 (ww1.microchip.com refuses this file); PCIe Gen3 jitter with LMKDB1104 to confirm (owner: Trijal: download)
 blocked  lib       RTL8211FI-CG: datasheet (Realtek host not reachable); Vayu One symbol exists but cannot be re-verified (owner: Trijal: download)
 blocked  lib       0456020.ER: datasheet (O20) (owner: Trijal: download)
 blocked  lib       63 V 100 uF polymer hybrid (Panasonic EEH-ZA class): datasheet (O21) (owner: Trijal: download or name part)
@@ -59,7 +60,7 @@ passed   B-match   MSD1278-473MLD: 4 pins = pads of Coilcraft_MSD1278
 passed   C-geom    Coilcraft_MSD1278: pitch, row span and pad sizes match the drawing numbers
 passed   D-pin1    Coilcraft_MSD1278: pin 1 at (-4.25, -1.75) (top-left), numbering counter-clockwise
 passed   D-stock   Coilcraft_MSD1278: no stock equivalent; pin 1 checked on the render against the drawing (docs/03-library.md)
-passed   F-temp    MSD1278-473MLD: -40 to 85 °C (ambient); 'Ambient temperature –40°C to +85°C' on p3
+passed   F-temp    MSD1278-473MLD: -40 to 85 °C (ambient); 'Ambient temperature –40°C to +85°C' on p3; D14 exception: Coilcraft rates -40 to +85 degC ambient at full Irms, +125 degC maximum part temperature; the SEPIC charger runs well below Irms, loss check in Stage 4
 passed   A-pins    STPS3H100U: stock KiCad Device:D_Schottky pins ['1', '2']; mapping per pad 1 = cathode (band)
 passed   B-match   STPS3H100U: 2 pins = pads of ST_SMB_DO-214AA
 passed   C-geom    ST_SMB_DO-214AA: pitch, row span and pad sizes match the drawing numbers
@@ -114,27 +115,30 @@ passed   C-geom    TI_DBV0005A_SOT-23-5: pitch, row span and pad sizes match the
 passed   D-pin1    TI_DBV0005A_SOT-23-5: pin 1 at (-1.3, -0.95) (top-left), numbering counter-clockwise
 passed   D-stock   TI_DBV0005A_SOT-23-5: 5 pads point the same way as KiCad Package_TO_SOT_SMD/SOT-23-5
 passed   F-temp    TLV75518PDBVR: -40 to 125 °C (TA (op temp, orderable TLV75518PDBVR)); 'TLV75518PDBVR' on p26
-passed   A-pins    TPS25940ARVCR: 21 pins found in TPS25940.pdf p3 (20 by table, 1 by EP; SLVSCF3A Pin Functions)
-passed   B-match   TPS25940ARVCR: 21 pins = pads of TI_RVC0020A_WQFN-20_3x4mm_P0.5mm_EP1.6x2.6mm
+passed   A-pins    TPS25940AQRVCRQ1: 21 pins found in TPS25940-Q1.pdf p4 (10 by hand-checked, 10 by table, 1 by EP; SLVSDJ0E Table 6-1)
+passed   B-match   TPS25940AQRVCRQ1: 21 pins = pads of TI_RVC0020A_WQFN-20_3x4mm_P0.5mm_EP1.6x2.6mm
 passed   C-geom    TI_RVC0020A_WQFN-20_3x4mm_P0.5mm_EP1.6x2.6mm: pitch, row span and pad sizes match the drawing numbers
-passed   D-pin1    TI_RVC0020A_WQFN-20_3x4mm_P0.5mm_EP1.6x2.6mm: pin 1 at (-1.25, 1.4) (bottom-left as drawn), numbering counter-clockwise
+passed   D-pin1    TI_RVC0020A_WQFN-20_3x4mm_P0.5mm_EP1.6x2.6mm: pin 1 at (-1.4, -1.25) (top-left), numbering counter-clockwise
 passed   D-stock   TI_RVC0020A_WQFN-20_3x4mm_P0.5mm_EP1.6x2.6mm: no stock equivalent; pin 1 checked on the render against the drawing (docs/03-library.md)
-passed   F-temp    TPS25940ARVCR: -40 to 85 °C (TA (op temp, orderable TPS25940ARVCR)); 'TPS25940ARVCR' on p43
+passed   F-temp    TPS25940AQRVCRQ1: -40 to 125 °C (TA, AEC-Q100 grade 1 (orderable TPS25940AQRVCRQ1)); 'TPS25940AQRVCRQ1' on p43
 passed   A-pins    TPS3431SDRBR: 9 pins found in TPS3431.pdf p1,3 (8 by table, 1 by EP; Table 5-1)
 passed   B-match   TPS3431SDRBR: 9 pins = pads of TI_DRB0008A_VSON-8_3x3mm_P0.65mm_EP1.5x1.75mm
 passed   C-geom    TI_DRB0008A_VSON-8_3x3mm_P0.65mm_EP1.5x1.75mm: pitch, row span and pad sizes match the drawing numbers
 passed   D-pin1    TI_DRB0008A_VSON-8_3x3mm_P0.65mm_EP1.5x1.75mm: pin 1 at (-1.4, -0.975) (top-left), numbering counter-clockwise
 passed   D-stock   TI_DRB0008A_VSON-8_3x3mm_P0.65mm_EP1.5x1.75mm: 8 pads point the same way as KiCad Package_SON/Texas_S-PVSON-N8
 passed   F-temp    TPS3431SDRBR: -40 to 125 °C (TA (op temp, orderable TPS3431SDRBR)); 'TPS3431SDRBR' on p23
-passed   A-pins    BQ32002DR: 8 pins found in BQ32002.pdf p3 (8 by table; SLUSA96B Pin Functions)
-passed   B-match   BQ32002DR: 8 pins = pads of TI_D0008A_SOIC-8_3.9x4.9mm_P1.27mm
-passed   C-geom    TI_D0008A_SOIC-8_3.9x4.9mm_P1.27mm: pitch, row span and pad sizes match the drawing numbers
-passed   D-pin1    TI_D0008A_SOIC-8_3.9x4.9mm_P1.27mm: pin 1 at (-2.7, -1.905) (top-left), numbering counter-clockwise
-passed   D-stock   TI_D0008A_SOIC-8_3.9x4.9mm_P1.27mm: 8 pads point the same way as KiCad Package_SO/SOIC-8_3.9x4.9mm_P1.27mm
-passed   F-temp    BQ32002DR: -40 to 85 °C (TA (op temp, orderable BQ32002D)); 'BQ32002D' on p23
-passed   A-pins    LMK3H0102V33RERR: 17 pins found in LMK3H0102.pdf p3,4 (17 by table; SNAS847E Table 4-1)
-blocked  C-geom    LMK3H0102V33RERR: footprint not built: RER (TQFN-16) land pattern is not in the datasheet PDF and its TI drawing number is not on the product page
-passed   F-temp    LMK3H0102V33RERR: -40 to 85 °C (TA (op temp, orderable LMK3H0102V33RERR)); 'LMK3H0102V33RERR' on p59
+passed   A-pins    MCP7940N-E/SN: 8 pins found in MCP7940N.pdf p4,8 (8 by table; DS20005010 Table 3-1 (SOIC column))
+passed   B-match   MCP7940N-E/SN: 8 pins = pads of Microchip_SN_SOIC-8_3.9x4.9mm_P1.27mm
+passed   C-geom    Microchip_SN_SOIC-8_3.9x4.9mm_P1.27mm: pitch, row span and pad sizes match the drawing numbers
+passed   D-pin1    Microchip_SN_SOIC-8_3.9x4.9mm_P1.27mm: pin 1 at (-2.7, -1.905) (top-left), numbering counter-clockwise
+passed   D-stock   Microchip_SN_SOIC-8_3.9x4.9mm_P1.27mm: 8 pads point the same way as KiCad Package_SO/SOIC-8_3.9x4.9mm_P1.27mm
+passed   F-temp    MCP7940N-E/SN: -40 to 125 °C (Extended (E) grade); 'Extended (E): -40°C to +125°C' on p1
+passed   A-pins    LMKDB1104Z100REXR: 29 pins found in LMKDB1104.pdf p8,9,12,19,22,23 (28 by table, 1 by EP; SNAS855I Table 5-6)
+passed   B-match   LMKDB1104Z100REXR: 29 pins = pads of TI_REX0028A_VQFN-28_4x4mm_P0.4mm_EP2.6mm
+passed   C-geom    TI_REX0028A_VQFN-28_4x4mm_P0.4mm_EP2.6mm: pitch, row span and pad sizes match the drawing numbers
+passed   D-pin1    TI_REX0028A_VQFN-28_4x4mm_P0.4mm_EP2.6mm: pin 1 at (-1.9, -1.2) (top-left), numbering counter-clockwise
+passed   D-stock   TI_REX0028A_VQFN-28_4x4mm_P0.4mm_EP2.6mm: 28 pads point the same way as KiCad Package_DFN_QFN/QFN-28-1EP_4x4mm_P0.4mm_EP2.4x2.4mm
+passed   F-temp    LMKDB1104Z100REXR: -40 to 105 °C (TA (op temp, orderable LMKDB1104Z100REXR)); 'LMKDB1104Z100REXR' on p153
 passed   A-pins    MCP2518FDT-E/SL: 14 pins found in MCP2518FD.pdf p2,4 (13 by table, 1 by figure; DS20006027B Table 1-1 (SOIC column))
 passed   B-match   MCP2518FDT-E/SL: 14 pins = pads of Microchip_SL_SOIC-14_3.9x8.65mm_P1.27mm
 passed   C-geom    Microchip_SL_SOIC-14_3.9x8.65mm_P1.27mm: pitch, row span and pad sizes match the drawing numbers
@@ -149,6 +153,9 @@ passed   D-stock   TI_DWV0008A_SOIC-8W_P1.27mm: no stock equivalent; pin 1 check
 passed   F-temp    ISO7721DWVR: -55 to 125 °C (TA (op temp, orderable ISO7721DWVR)); 'ISO7721DWVR' on p37
 passed   A-pins    TCAN1462VDRQ1: 8 pins found in TCAN1462-Q1.pdf p2,4 (8 by table; Table 5-1)
 passed   B-match   TCAN1462VDRQ1: 8 pins = pads of TI_D0008A_SOIC-8_3.9x4.9mm_P1.27mm
+passed   C-geom    TI_D0008A_SOIC-8_3.9x4.9mm_P1.27mm: pitch, row span and pad sizes match the drawing numbers
+passed   D-pin1    TI_D0008A_SOIC-8_3.9x4.9mm_P1.27mm: pin 1 at (-2.7, -1.905) (top-left), numbering counter-clockwise
+passed   D-stock   TI_D0008A_SOIC-8_3.9x4.9mm_P1.27mm: 8 pads point the same way as KiCad Package_SO/SOIC-8_3.9x4.9mm_P1.27mm
 passed   F-temp    TCAN1462VDRQ1: -40 to 125 °C (TA (op temp, orderable TCAN1462VDRQ1)); 'TCAN1462VDRQ1' on p31
 passed   A-pins    ISO1430DWR: 16 pins found in ISO1430.pdf p3,4 (12 by table, 4 by figure; SLLSF22 Pin Functions: Half-Duplex Device)
 passed   B-match   ISO1430DWR: 16 pins = pads of TI_DW0016B_SOIC-16W_P1.27mm_HV
@@ -159,12 +166,12 @@ passed   F-temp    ISO1430DWR: -40 to 125 °C (TA (op temp, orderable ISO1430DWR
 passed   A-pins    ISO7742DWR: 16 pins found in ISO7742.pdf p4,5 (14 by table, 2 by figure; Table 4-1 (ISO7742 column))
 passed   B-match   ISO7742DWR: 16 pins = pads of TI_DW0016B_SOIC-16W_P1.27mm_HV
 passed   F-temp    ISO7742DWR: -55 to 125 °C (TA (op temp, orderable ISO7742DWR)); 'ISO7742DWR' on p39
-passed   A-pins    TRS3232EIPWR: 16 pins found in TRS3232E.pdf p3 (16 by table; Table 4-1 (NO. column))
-passed   B-match   TRS3232EIPWR: 16 pins = pads of TI_PW0016A_TSSOP-16_4.4x5mm_P0.65mm
+passed   A-pins    TRS3232EQPWRQ1: 16 pins found in TRS3232E-Q1.pdf p1,3,7 (13 by figure, 3 by table; PW package top-view pinout (p1))
+passed   B-match   TRS3232EQPWRQ1: 16 pins = pads of TI_PW0016A_TSSOP-16_4.4x5mm_P0.65mm
 passed   C-geom    TI_PW0016A_TSSOP-16_4.4x5mm_P0.65mm: pitch, row span and pad sizes match the drawing numbers
 passed   D-pin1    TI_PW0016A_TSSOP-16_4.4x5mm_P0.65mm: pin 1 at (-2.9, -2.275) (top-left), numbering counter-clockwise
 passed   D-stock   TI_PW0016A_TSSOP-16_4.4x5mm_P0.65mm: 16 pads point the same way as KiCad Package_SO/TSSOP-16_4.4x5mm_P0.65mm
-passed   F-temp    TRS3232EIPWR: -40 to 85 °C (TA (op temp, orderable TRS3232EIPWR)); 'TRS3232EIPWR' on p18
+passed   F-temp    TRS3232EQPWRQ1: -40 to 125 °C (TA (op temp, orderable TRS3232EQPWRQ1)); 'TRS3232EQPWRQ1' on p1
 passed   A-pins    ISO1228DFBR: 38 pins found in ISO1228.pdf p2,3,4 (38 by table; SLLSFN5B Table 4-1)
 passed   B-match   ISO1228DFBR: 38 pins = pads of TI_DFB0038A_SSOP-38_P0.5mm_HV
 passed   C-geom    TI_DFB0038A_SSOP-38_P0.5mm_HV: pitch, row span and pad sizes match the drawing numbers
@@ -180,12 +187,12 @@ passed   F-temp    TPS27S100APWPR: -40 to 125 °C (TA (op temp, orderable TPS27S
 passed   A-pins    ISO1640DWR: 16 pins found in ISO1640.pdf p3,4,6 (13 by table, 3 by figure; Table 5-1 (16-DW column))
 passed   B-match   ISO1640DWR: 16 pins = pads of TI_DW0016B_SOIC-16W_P1.27mm_HV
 passed   F-temp    ISO1640DWR: -40 to 125 °C (TA (op temp, orderable ISO1640DWR)); 'ISO1640DWR' on p47
-passed   A-pins    TCA9535PWR: 24 pins found in TCA9535.pdf p3,4,25 (19 by table, 5 by figure; Table 4-1 (DB, PW column))
-passed   B-match   TCA9535PWR: 24 pins = pads of TI_PW0024A_TSSOP-24_4.4x7.8mm_P0.65mm
+passed   A-pins    TCA9539QPWRQ1: 24 pins found in TCA9539-Q1.pdf p3 (24 by table; Table 5-1)
+passed   B-match   TCA9539QPWRQ1: 24 pins = pads of TI_PW0024A_TSSOP-24_4.4x7.8mm_P0.65mm
 passed   C-geom    TI_PW0024A_TSSOP-24_4.4x7.8mm_P0.65mm: pitch, row span and pad sizes match the drawing numbers
 passed   D-pin1    TI_PW0024A_TSSOP-24_4.4x7.8mm_P0.65mm: pin 1 at (-2.9, -3.575) (top-left), numbering counter-clockwise
 passed   D-stock   TI_PW0024A_TSSOP-24_4.4x7.8mm_P0.65mm: 24 pads point the same way as KiCad Package_SO/TSSOP-24_4.4x7.8mm_P0.65mm
-passed   F-temp    TCA9535PWR: -40 to 85 °C (TA (op temp, orderable TCA9535PWR)); 'TCA9535PWR' on p34
+passed   F-temp    TCA9539QPWRQ1: -40 to 125 °C (TA, AEC-Q100 grade 1 (orderable TCA9539QPWRQ1)); 'TCA9539QPWRQ1' on p34
 passed   A-pins    ADS1115IDGSR: 10 pins found in ADS1115.pdf p3 (10 by table; Table 4-1 (ADS1115 column))
 passed   B-match   ADS1115IDGSR: 10 pins = pads of TI_DGS0010A_VSSOP-10_3x3mm_P0.5mm
 passed   C-geom    TI_DGS0010A_VSSOP-10_3x3mm_P0.5mm: pitch, row span and pad sizes match the drawing numbers
@@ -210,9 +217,15 @@ passed   C-geom    Coilcraft_ZA9368: pitch, row span and pad sizes match the dra
 passed   D-pin1    Coilcraft_ZA9368: pin 1 at (-7.625, -2.54) (top-left), numbering counter-clockwise
 passed   D-stock   Coilcraft_ZA9368: no stock equivalent; pin 1 checked on the render against the drawing (docs/03-library.md)
 passed   F-temp    ZA9368-AED: -40 to 125 °C (ambient); 'Ambient temperature –40°C to +125°C' on p1
-passed   A-pins    TPD12S016PWR: 24 pins found in TPD12S016.pdf p1,4 (16 by table, 8 by hand-checked; Pin Functions (PW column) and PW pinout)
-passed   B-match   TPD12S016PWR: 24 pins = pads of TI_PW0024A_TSSOP-24_4.4x7.8mm_P0.65mm
-passed   F-temp    TPD12S016PWR: -40 to 85 °C (TA (op temp, orderable TPD12S016PWR)); 'TPD12S016PWR' on p24
+passed   A-pins    PCA9306IDCURQ1: 8 pins found in PCA9306-Q1.pdf p1,4 (8 by table; Table 6-1)
+passed   B-match   PCA9306IDCURQ1: 8 pins = pads of TI_DCU0008A_VSSOP-8_2.3x2mm_P0.5mm
+passed   C-geom    TI_DCU0008A_VSSOP-8_2.3x2mm_P0.5mm: pitch, row span and pad sizes match the drawing numbers
+passed   D-pin1    TI_DCU0008A_VSSOP-8_2.3x2mm_P0.5mm: pin 1 at (-1.55, -0.75) (top-left), numbering counter-clockwise
+passed   D-stock   TI_DCU0008A_VSSOP-8_2.3x2mm_P0.5mm: 8 pads point the same way as KiCad Package_SO/VSSOP-8_2.3x2mm_P0.5mm
+passed   F-temp    PCA9306IDCURQ1: -40 to 105 °C (TA (op temp, orderable PCA9306IDCURQ1)); 'PCA9306IDCURQ1' on p23
+passed   A-pins    TPS2553QDBVRQ1: 6 pins found in TPS2553-Q1.pdf p3 (6 by table; Pin Functions)
+passed   B-match   TPS2553QDBVRQ1: 6 pins = pads of TI_DBV0006A_SOT-23-6
+passed   F-temp    TPS2553QDBVRQ1: -40 to 125 °C (TA, AEC-Q100 grade 1 (orderable TPS2553QDBVRQ1)); 'TPS2553QDBVRQ1' on p26
 passed   A-pins    TPD4E05U06DQAR: 10 pins found in TPD4E05U06.pdf p4 (10 by table; Table 4-2 Pin Functions TPD4E05U06 DQA)
 passed   B-match   TPD4E05U06DQAR: 10 pins = pads of TI_DQA0010A_USON-10_1x2.5mm_P0.5mm
 passed   C-geom    TI_DQA0010A_USON-10_1x2.5mm_P0.5mm: pitch, row span and pad sizes match the drawing numbers
@@ -237,7 +250,7 @@ passed   C-geom    Coilcraft_XFL4020: pitch, row span and pad sizes match the dr
 passed   D-pin1    Coilcraft_XFL4020: pin 1 at (-1.185, 0.0) (left), numbering counter-clockwise
 passed   D-stock   Coilcraft_XFL4020: no stock equivalent; pin 1 checked on the render against the drawing (docs/03-library.md)
 passed   F-temp    XFL4020-222MEC: -40 to 125 °C (ambient); 'Ambient temperature –40°C to +125°C' on p1
-passed   E-load    kicad-cli fp export svg: 35 of 35 footprints rendered (exit 0)
-passed   E-load    kicad-cli sym export svg: 30 files for 30 symbols (exit 0)
+passed   E-load    kicad-cli fp export svg: 38 of 38 footprints rendered (exit 0)
+passed   E-load    kicad-cli sym export svg: 31 files for 31 symbols (exit 0)
 passed   E-load    kicad-cli sym upgrade parses the library (exit 0)
-warning  stage3    227 checks passed, 0 failed; 35 footprints, 30 symbols built; 15 parts blocked on vendor drawings or datasheets
+warning  stage3    240 checks passed, 0 failed; 38 footprints, 31 symbols built; 15 parts blocked on vendor drawings or datasheets

@@ -160,15 +160,15 @@ part(mpn="TLV75518PDBVR", sym="TLV755P", mfr="TI", func="3V3_SYS to 1V8_SYS LDO,
      land_src="DBV0005A EXAMPLE BOARD LAYOUT (TLV755P datasheet)",
      temp=(-40, 125, "TA (op temp, orderable TLV75518PDBVR)", "TLV75518PDBVR"), alt="TLV75718PDBVR [CONFIRM]")
 
-part(mpn="TPS25940ARVCR", sym="TPS25940", mfr="TI", func="eFuse per M.2 slot and USB VBUS (x6)", ref="U",
-     ds=DS + "ti/TPS25940.pdf", pin_src="SLVSCF3A Pin Functions", fp_name="TI_RVC0020A_WQFN-20_3x4mm_P0.5mm_EP1.6x2.6mm",
+part(mpn="TPS25940AQRVCRQ1", sym="TPS25940-Q1", mfr="TI", func="eFuse per M.2 slot and USB VBUS (x6); D14 replaces TPS25940ARVCR (85 degC)", ref="U",
+     ds=DS + "ti/TPS25940-Q1.pdf", pin_src="SLVSDJ0E Table 6-1", fp_name="TI_RVC0020A_WQFN-20_3x4mm_P0.5mm_EP1.6x2.6mm",
      pins=[("9", "IN", PW), ("10", "IN", PW), ("11", "IN", PW), ("12", "IN", PW), ("13", "IN", PW), ("14", "EN/UVLO", I),
            ("15", "OVP", I), ("1", "DEVSLP", I), ("17", "ILIM", P), ("18", "dVdT", P), ("16", "GND", PW), ("21", "PAD", PW),
            ("4", "OUT", PO), ("5", "OUT", PO), ("6", "OUT", PO), ("7", "OUT", PO), ("8", "OUT", PO), ("3", "PGTH", I),
            ("2", "PGOOD", OC), ("19", "IMON", P), ("20", "FLT", OC)], split=12,
-     pads=quad((4, 6, 4, 6), 0.5, 3.8, 2.8, 0.6, 0.2, start="bottom-left") + ep("21", 2.6, 1.6), body=(4.0, 3.0),
-     land_src="RVC0020A LAND PATTERN EXAMPLE (TPS25940 datasheet); pin 1 is the left end of the bottom row",
-     temp=(-40, 85, "TA (op temp, orderable TPS25940ARVCR)", "TPS25940ARVCR"), alt="TPS25940LRVCR (latch-off)")
+     pads=quad((6, 4, 6, 4), 0.5, 2.8, 3.8, 0.6, 0.2) + ep("21", 1.6, 2.6), body=(3.0, 4.0),
+     land_src="RVC0020A LAND PATTERN EXAMPLE, TI 4219150/B (TPS25940-Q1 datasheet): 20X 0.6 x 0.2, pitch 0.5, rows 2.8 and 3.8 c-c, EP 1.6 x 2.6; pin 1 top-left",
+     temp=(-40, 125, "TA, AEC-Q100 grade 1 (orderable TPS25940AQRVCRQ1)", "TPS25940AQRVCRQ1"), alt="TPS25940LQRVCRQ1 (latch-off)")
 
 # =============================================================== security and support
 part(mpn="TPS3431SDRBR", sym="TPS3431", mfr="TI", func="External watchdog", ref="U",
@@ -179,22 +179,26 @@ part(mpn="TPS3431SDRBR", sym="TPS3431", mfr="TI", func="External watchdog", ref=
      land_src="DRB0008A EXAMPLE BOARD LAYOUT (TPS3431 datasheet); thermal-pad side tabs omitted, core pad 1.5 x 1.75",
      temp=(-40, 125, "TA (op temp, orderable TPS3431SDRBR)", "TPS3431SDRBR"), alt="TPS3430 [CONFIRM]")
 
-part(mpn="BQ32002DR", sym="BQ32002", mfr="TI", func="RTC with trickle charger for supercap backup", ref="U",
-     ds=DS + "ti/BQ32002.pdf", pin_src="SLUSA96B Pin Functions", fp_name="TI_D0008A_SOIC-8_3.9x4.9mm_P1.27mm",
-     pins=[("8", "VCC", PW), ("3", "VBACK", PW), ("4", "GND", PW), ("1", "OSCI", P), ("2", "OSCO", P),
-           ("6", "SCL", I), ("5", "SDA", B), ("7", "IRQ", OC)], split=5,
-     pads=dual(8, 1.27, 5.4, 1.55, 0.6), body=None, land_src="D0008A EXAMPLE BOARD LAYOUT (BQ32002 datasheet)",
-     temp=(-40, 85, "TA (op temp, orderable BQ32002D)", "BQ32002D"), alt="BQ32000DR [CONFIRM]")
+part(mpn="MCP7940N-E/SN", sym="MCP7940N", mfr="Microchip", func="RTC with VBAT backup (supercap charged by external R and diode); D14 replaces BQ32002 (85 degC)", ref="U",
+     ds=DS + "microchip/MCP7940N.pdf", pin_src="DS20005010 Table 3-1 (SOIC column)", col=3, fp_name="Microchip_SN_SOIC-8_3.9x4.9mm_P1.27mm",
+     pins=[("8", "Vcc", PW), ("3", "VBAT", PW), ("4", "Vss", PW), ("1", "X1", I), ("2", "X2", O),
+           ("6", "SCL", I), ("5", "SDA", B), ("7", "MFP", OC)], split=5,
+     pads=dual(8, 1.27, 5.40, 1.55, 0.6), body=None,
+     land_src="Microchip drawing C04-2057-SN Rev F RECOMMENDED LAND PATTERN (MCP7940N datasheet): E 1.27, C 5.40, X1 0.60, Y1 1.55",
+     temp=(-40, 125, "Extended (E) grade", "Extended (E): -40°C to +125°C"), alt="MCP79410-E/SN [CONFIRM] (adds EEPROM)")
 
-part(mpn="LMK3H0102V33RERR", sym="LMK3H0102", mfr="TI", func="PCIe 100 MHz reference clock, 2 outputs (x2)", ref="U",
-     ds=DS + "ti/LMK3H0102.pdf", pin_src="SNAS847E Table 4-1", fp_name="TI_RER0016A_TQFN-16_3x3mm",
-     pins=[("5", "VDD", PW), ("14", "VDD", PW), ("16", "VDD", PW), ("10", "VDDO_0", PW), ("13", "VDDO_1", PW), ("1", "OE", I),
-           ("2", "FMT_ADDR", I), ("3", "OTP_SEL0/SCL", B), ("4", "OTP_SEL1/SDA", B), ("17", "DAP", PW),
-           ("8", "OUT0_P", O), ("7", "OUT0_N", O), ("12", "OUT1_P", O), ("11", "OUT1_N", O), ("15", "REF_CTRL", B),
-           ("6", "NC", NCx), ("9", "NC", NCx)], split=10,
-     pads=None, body=None, status="blocked",
-     blocker="RER (TQFN-16) land pattern is not in the datasheet PDF and its TI drawing number is not on the product page",
-     land_src="none in hand", temp=(-40, 85, "TA (op temp, orderable LMK3H0102V33RERR)", "LMK3H0102V33RERR"), alt="none chosen")
+part(mpn="LMKDB1104Z100REXR", sym="LMKDB1104", mfr="TI", func="PCIe 1:4 LP-HCSL clock buffer, 100 Ohm (SoM ports 0/1, AI and NVMe slots); D14 replaces LMK3H0102 (85 degC)", ref="U",
+     ds=DS + "ti/LMKDB1104.pdf", pin_src="SNAS855I Table 5-6", fp_name="TI_REX0028A_VQFN-28_4x4mm_P0.4mm_EP2.6mm",
+     pins=[("5", "VDDA", PW), ("10", "VDDCLK", PW), ("15", "VDDCLK", PW), ("18", "VDDCLK", PW), ("25", "VDDCLK", PW),
+           ("6", "CLKIN_P", I), ("7", "CLKIN_N", I), ("9", "vPWRGD/PWRDN#", I), ("8", "vSBI_EN", I),
+           ("1", "^vSADR1_tri", I), ("2", "^vSADR0_tri", I), ("3", "SMB_DATA", B), ("4", "SMB_CLK", I), ("27", "^SLEWRATE_SEL", I),
+           ("29", "PAD", PW),
+           ("12", "CLK0_P", O), ("13", "CLK0_N", O), ("16", "CLK1_P", O), ("17", "CLK1_N", O), ("19", "CLK2_P", O), ("20", "CLK2_N", O),
+           ("23", "CLK3_P", O), ("24", "CLK3_N", O), ("11", "^OE0#/vSHFT_LD#", I), ("14", "^OE1#/vSBI_IN", I),
+           ("21", "^OE2#/vSBI_CLK", I), ("22", "^OE3#/vSBI_OUT", B), ("28", "LOS#", OC), ("26", "NC", NCx)], split=15,
+     pads=quad((7, 7, 7, 7), 0.4, 3.8, 3.8, 0.6, 0.2) + ep("29", 2.6, 2.6), body=(4.0, 4.0),
+     land_src="REX0028A EXAMPLE BOARD LAYOUT, TI 4229744/A (LMKDB1104 datasheet p148): 28X 0.6 x 0.2, pitch 0.4, rows 3.8 c-c, EP 2.6 square",
+     temp=(-40, 105, "TA (op temp, orderable LMKDB1104Z100REXR)", "LMKDB1104Z100REXR"), alt="LMKDB1104FS85REXR (85 Ohm, fail-safe outputs)")
 
 # =============================================================== field I/O
 part(mpn="MCP2518FDT-E/SL", sym="MCP2518FD", mfr="Microchip", func="SPI CAN FD controller (x4)", ref="U",
@@ -238,13 +242,14 @@ part(mpn="ISO7742DWR", sym="ISO7742", mfr="TI", func="RS232 group isolator, 2 fo
      pads=dual(16, 1.27, 9.75, 1.65, 0.6), body=None, land_src="DW0016B EXAMPLE BOARD LAYOUT, HV / isolation option",
      temp=(-55, 125, "TA (op temp, orderable ISO7742DWR)", "ISO7742DWR"), alt="ISO7742FDWR (default low)")
 
-part(mpn="TRS3232EIPWR", sym="TRS3232E", mfr="TI", func="RS232 transceiver, field side", ref="U",
-     ds=DS + "ti/TRS3232E.pdf", pin_src="Table 4-1 (NO. column)", col=1, fp_name="TI_PW0016A_TSSOP-16_4.4x5mm_P0.65mm",
+part(mpn="TRS3232EQPWRQ1", sym="TRS3232E", mfr="TI", func="RS232 transceiver, field side; D14 replaces TRS3232EIPWR (85 degC)", ref="U",
+     ds=DS + "ti/TRS3232E-Q1.pdf", pin_src="PW package top-view pinout (p1)", fp_name="TI_PW0016A_TSSOP-16_4.4x5mm_P0.65mm",
      pins=[("16", "VCC", PW), ("11", "DIN1", I), ("10", "DIN2", I), ("12", "ROUT1", O), ("9", "ROUT2", O), ("15", "GND", PW),
            ("1", "C1+", P), ("3", "C1-", P), ("4", "C2+", P), ("5", "C2-", P),
            ("14", "DOUT1", O), ("7", "DOUT2", O), ("13", "RIN1", I), ("8", "RIN2", I), ("2", "V+", PO), ("6", "V-", PO)], split=10,
-     pads=dual(16, 0.65, 5.8, 1.5, 0.45), body=None, land_src="PW0016A EXAMPLE BOARD LAYOUT (TRS3232E datasheet)",
-     temp=(-40, 85, "TA (op temp, orderable TRS3232EIPWR)", "TRS3232EIPWR"), alt="TRS3232EIDR (SOIC)")
+     pads=dual(16, 0.65, 5.8, 1.5, 0.45), body=None,
+     land_src="PW0016A EXAMPLE BOARD LAYOUT, TI 4220204/B (TRS3232E-Q1 datasheet): 16X 1.5 x 0.45, pitch 0.65, rows 5.8 c-c",
+     temp=(-40, 125, "TA (op temp, orderable TRS3232EQPWRQ1)", "TRS3232EQPWRQ1"), alt="none in TI -Q1 family [CONFIRM]")
 
 part(mpn="ISO1228DFBR", sym="ISO1228", mfr="TI", func="8-channel isolated 24 V digital input", ref="U",
      ds=DS + "ti/ISO1228.pdf", pin_src="SLLSFN5B Table 4-1", fp_name="TI_DFB0038A_SSOP-38_P0.5mm_HV",
@@ -278,14 +283,14 @@ part(mpn="ISO1640DWR", sym="ISO1640", mfr="TI", func="Isolated I2C to DO and AI 
      pads=dual(16, 1.27, 9.75, 1.65, 0.6), body=None, land_src="DW0016B EXAMPLE BOARD LAYOUT, HV / isolation option",
      temp=(-40, 125, "TA (op temp, orderable ISO1640DWR)", "ISO1640DWR"), alt="ISO1640BDWR (basic)")
 
-part(mpn="TCA9535PWR", sym="TCA9535", mfr="TI", func="16-bit I2C expander, DO group field side", ref="U",
-     ds=DS + "ti/TCA9535.pdf", pin_src="Table 4-1 (DB, PW column)", col=1, fp_name="TI_PW0024A_TSSOP-24_4.4x7.8mm_P0.65mm",
-     pins=[("24", "VCC", PW), ("22", "SCL", I), ("23", "SDA", B), ("1", "INT", OC), ("21", "A0", I), ("2", "A1", I), ("3", "A2", I),
+part(mpn="TCA9539QPWRQ1", sym="TCA9539", mfr="TI", func="16-bit I2C expander, DO group field side; D14 replaces TCA9535 (85 degC)", ref="U",
+     ds=DS + "ti/TCA9539-Q1.pdf", pin_src="Table 5-1", fp_name="TI_PW0024A_TSSOP-24_4.4x7.8mm_P0.65mm",
+     pins=[("24", "VCC", PW), ("22", "SCL", I), ("23", "SDA", B), ("1", "INT", OC), ("3", "RESET", I), ("21", "A0", I), ("2", "A1", I),
            ("12", "GND", PW), None,
            ("4", "P00", B), ("5", "P01", B), ("6", "P02", B), ("7", "P03", B), ("8", "P04", B), ("9", "P05", B), ("10", "P06", B), ("11", "P07", B),
            ("13", "P10", B), ("14", "P11", B), ("15", "P12", B), ("16", "P13", B), ("17", "P14", B), ("18", "P15", B), ("19", "P16", B), ("20", "P17", B)], split=9,
-     pads=dual(24, 0.65, 5.8, 1.5, 0.45), body=None, land_src="PW0024A EXAMPLE BOARD LAYOUT (TCA9535 datasheet)",
-     temp=(-40, 85, "TA (op temp, orderable TCA9535PWR)", "TCA9535PWR"), alt="TCA9555PWR [CONFIRM]")
+     pads=dual(24, 0.65, 5.8, 1.5, 0.45), body=None, land_src="PW0024A EXAMPLE BOARD LAYOUT (TCA9539-Q1 datasheet)",
+     temp=(-40, 125, "TA, AEC-Q100 grade 1 (orderable TCA9539QPWRQ1)", "TCA9539QPWRQ1"), alt="TCAL9539 [CONFIRM grade]")
 
 part(mpn="ADS1115IDGSR", sym="ADS1115", mfr="TI", func="16-bit ADC, analog input option", ref="U",
      ds=DS + "ti/ADS1115.pdf", pin_src="Table 4-1 (ADS1115 column)", col=3, fp_name="TI_DGS0010A_VSSOP-10_3x3mm_P0.5mm",
@@ -315,17 +320,21 @@ part(mpn="ZA9368-AED", sym="ZA9368", mfr="Coilcraft", func="Isolation transforme
      land_src="ZA9368 Recommended Land Pattern (1.82 x 1.22, 2.54 pitch, 13.43 inner gap); dot = pin 1",
      temp=(-40, 125, "ambient", "Ambient temperature –40°C to +125°C"), alt="none [CONFIRM with Coilcraft]")
 
-part(mpn="TPD12S016PWR", sym="TPD12S016", mfr="TI", func="HDMI companion: ESD, level shift, 5 V switch", ref="U",
-     ds=DS + "ti/TPD12S016.pdf", pin_src="Pin Functions (PW column) and PW pinout", col=2, fp_name="TI_PW0024A_TSSOP-24_4.4x7.8mm_P0.65mm",
-     pins=[("11", "VCC5V", PW), ("24", "VCCA", PW), ("5", "LS_OE", I), ("12", "CT_HPD", I), ("1", "CEC_A", B), ("2", "SCL_A", B),
-           ("3", "SDA_A", B), ("4", "HPD_A", O), ("6", "GND", PW), ("14", "GND", PW), ("19", "GND", PW), ("13", "5V_OUT", PO),
-           ("7", "CEC_B", B), ("8", "SCL_B", B), ("9", "SDA_B", B), ("10", "HPD_B", I),
-           ("23", "D2+", P), ("22", "D2-", P), ("21", "D1+", P), ("20", "D1-", P), ("18", "D0+", P), ("17", "D0-", P),
-           ("16", "CLK+", P), ("15", "CLK-", P)], split=12,
-     pads=dual(24, 0.65, 5.8, 1.5, 0.45), body=None, land_src="PW0024A EXAMPLE BOARD LAYOUT (TPD12S016 datasheet)",
-     temp=(-40, 85, "TA (op temp, orderable TPD12S016PWR)", "TPD12S016PWR"), alt="TPD12S521 [CONFIRM]")
+part(mpn="PCA9306IDCURQ1", sym="PCA9306", mfr="TI", func="HDMI DDC level shifter 3.3 V to 5 V; with TPS2553-Q1 and 3x TPD4E05U06 replaces TPD12S016 (85 degC, D14)", ref="U",
+     ds=DS + "ti/PCA9306-Q1.pdf", pin_src="Table 6-1", fp_name="TI_DCU0008A_VSSOP-8_2.3x2mm_P0.5mm",
+     pins=[("2", "VREF1", PW), ("3", "SCL1", B), ("4", "SDA1", B), ("1", "GND", PW),
+           ("7", "VREF2", PW), ("6", "SCL2", B), ("5", "SDA2", B), ("8", "EN", I)], split=4,
+     pads=dual(8, 0.5, 3.1, 0.85, 0.3), body=None,
+     land_src="DCU0008A EXAMPLE BOARD LAYOUT, TI 4225266/A (PCA9306-Q1 datasheet p28): 8X 0.85 x 0.3, pitch 0.5, rows 3.1 c-c",
+     temp=(-40, 105, "TA (op temp, orderable PCA9306IDCURQ1)", "PCA9306IDCURQ1"), alt="PCA9306TDCURQ1")
 
-part(mpn="TPD4E05U06DQAR", sym="TPD4E05U06", mfr="TI", func="4-channel ESD, USB 3 SuperSpeed pairs", ref="D",
+part(mpn="TPS2553QDBVRQ1", sym="TPS2553-Q1", mfr="TI", func="HDMI 5 V current-limited switch (and spare USB use)", ref="U",
+     ds=DS + "ti/TPS2553-Q1.pdf", pin_src="Pin Functions", fp_name="TI_DBV0006A_SOT-23-6",
+     pins=[("1", "IN", PW), ("3", "EN", I), ("5", "ILIM", P), ("2", "GND", PW), ("6", "OUT", PO), ("4", "FAULT", OC)], split=4,
+     pads=dual(6, 0.95, 2.6, 1.1, 0.6), body=None, land_src="DBV0006A EXAMPLE BOARD LAYOUT (TPS2553-Q1 datasheet)",
+     temp=(-40, 125, "TA, AEC-Q100 grade 1 (orderable TPS2553QDBVRQ1)", "TPS2553QDBVRQ1"), alt="TPS2552-Q1 [CONFIRM]")
+
+part(mpn="TPD4E05U06DQAR", sym="TPD4E05U06", mfr="TI", func="4-channel ESD: USB 3 SuperSpeed pairs, HDMI TMDS (x2) and HDMI DDC/HPD/CEC (x1)", ref="D",
      ds=DS + "ti/TPD4E05U06.pdf", pin_src="Table 4-2 Pin Functions TPD4E05U06 DQA", fp_name="TI_DQA0010A_USON-10_1x2.5mm_P0.5mm",
      pins=[("1", "D1+", P), ("2", "D1-", P), ("4", "D2+", P), ("5", "D2-", P), ("3", "GND", PW), ("8", "GND", PW),
            ("6", "NC", NCx), ("7", "NC", NCx), ("9", "NC", NCx), ("10", "NC", NCx)], split=6,
@@ -362,6 +371,8 @@ blocked("SLB9672AU20FW1613XTMA1 [CONFIRM order code]", "Infineon", "TPM 2.0 (SPI
         "datasheet PDF: infineon.com document links return 404 to this session", "Trijal: download")
 blocked("SE050C2HQ1/Z01SDZ [CONFIRM order code]", "NXP", "Secure element", "datasheet: nxp.com blocks automated download", "Trijal: download")
 blocked("SC16IS752IPW,128 [CONFIRM]", "NXP", "I2C dual UART for RS232 (D3)", "datasheet: nxp.com blocks automated download", "Trijal: download")
+blocked("DSC1124xL1-100.0000 [CONFIRM order code]", "Microchip", "100 MHz HCSL MEMS oscillator, -40 to +105 degC grade, reference for LMKDB1104",
+        "datasheet DS20005625 (ww1.microchip.com refuses this file); PCIe Gen3 jitter with LMKDB1104 to confirm", "Trijal: download")
 blocked("RTL8211FI-CG", "Realtek", "Gigabit Ethernet PHY (x2), spec choice", "datasheet (Realtek host not reachable); Vayu One symbol exists but cannot be re-verified", "Trijal: download")
 blocked("0456020.ER", "Littelfuse", "Input fuse 20 A (x2)", "datasheet (O20)", "Trijal: download")
 blocked("63 V 100 uF polymer hybrid (Panasonic EEH-ZA class)", "Panasonic", "VIN_OR bulk (x3)", "datasheet (O21)", "Trijal: download or name part")
