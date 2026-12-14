@@ -2,7 +2,7 @@ OPEN ITEMS · VAYU AXIS REV A0 · CONFIDENTIAL
 
 # Vayu Axis: decisions, risks and open items
 
-Last updated: 14 December 2026 (Stage 3, D14; power test board TB-3 to TB-5, D16 to D21, O38, O39). Each item names who must answer it.
+Last updated: 14 December 2026 (Stage 3, D14; power test board TB-3 and TB-4 approved with D20 and D21; O38, O39). Each item names who must answer it.
 
 ## 1. Decisions
 
@@ -27,8 +27,8 @@ Last updated: 14 December 2026 (Stage 3, D14; power test board TB-3 to TB-5, D16
 | D17 | Test-board hybrid capacitors: C30–C32 KEMET A780MS107M1JLAV030 (100 µF 63 V polymer, −55 to +125 °C, LCSC C3275652); C54/C55 Panasonic EEH-ZA1E101XP (100 µF 25 V hybrid, 30 mΩ, −55 to +105 °C, LCSC C264047). Stage 2 values unchanged; land patterns [CONFIRM] (O33, O36) | **Decided** 14 December 2026 (autonomous) | Qynetic; Trijal to ratify |
 | D18 | Unrated small-signal capacitors on the test board are X7R 50 V 0603 (−55 to +125 °C); resistors are Vishay CRCW e3 1 % (−55 to +155 °C, doc 20035 page 1) | **Decided** 14 December 2026 (autonomous) | Qynetic |
 | D19 | Test-board spacing: 0.21 mm minimum between tracks, zones and vias of any voltage (0.20 mm between pads inside the TI land patterns; the router works to 0.22 mm), 0.3 mm from pours to other nets. Basis: IPC-2221B Table 6-1 B4 (external, permanent polymer coating: solder mask) 0.13 mm at 31–100 V [CONFIRM: that the fabricator's mask qualifies as B4]. Bench use only. The main board is held to IEC 62368-1 / IEC 61010-1 creepage and clearance, which are larger, and the 0.6 mm HV rule returns there | **Decided** 14 December 2026 (autonomous); the main-board rule is unchanged | Qynetic; cert lab for the main board |
-| D20 | Test board: C41 (LM5177 VCC capacitor) on the bottom side over the U3 pin 31 via, fitted by hand. VCC loop: pin, 2.2 mm, via, C41, its own GND via. Basis: LM5177 datasheet p. 5 (VCC pin) and sec. 10.1.2 p. 49 ("minimize the current loop path from the VCC ... pins through their respective capacitors"); no room on the top side within 3 mm of pins 30/31. Bring-up checks VCC at B3a and B9a | **Decided** 14 December 2026 (autonomous, TB-3); approval with TB-3 | Trijal |
-| D21 | Test board: gate drives 0.25–0.30 mm, HO1/LO1/HO2/LO2 through vias on B.Cu, not paired with their return. Below the TB-2 rule and LM5177 sec. 10.1.2 because the half-bridges sit 15–18 mm from U3. Accepted for the bench board; T3 and B9a measure edges and ringing. Main board (Stage 5): Q10–Q13 within about 10 mm of U3, gates on F.Cu over In1 beside SW or PGND | **Decided** 14 December 2026 (autonomous, TB-3); approval with TB-3 | Trijal |
+| D20 | Test board: C41 (LM5177 VCC capacitor) on the bottom side over the U3 pin 31 via, fitted by hand. VCC loop: pin, 2.2 mm, via, C41, its own GND via. Basis: LM5177 datasheet p. 5 (VCC pin) and sec. 10.1.2 p. 49 ("minimize the current loop path from the VCC ... pins through their respective capacitors"); no room on the top side within 3 mm of pins 30/31. Bring-up checks VCC at B3a and B9a | **Accepted** 14 December 2026 with TB-3 and TB-4 | Trijal |
+| D21 | Test board: gate drives 0.25–0.30 mm, HO1/LO1/HO2/LO2 through vias on B.Cu, not paired with their return. Below the TB-2 rule and LM5177 sec. 10.1.2 because the half-bridges sit 15–18 mm from U3. Accepted for the bench board; T3 and B9a measure edges and ringing. Main board (Stage 5): Q10–Q13 within about 10 mm of U3, gates on F.Cu over In1 beside SW or PGND | **Accepted** 14 December 2026 with TB-3 and TB-4 | Trijal |
 | DEV-01 | LM74800-Q1 C-to-A at 85 % (72 V of 85 V abs max) when one input is reversed at −36 V and the other is live at +36 V; fault case only | **Accepted** 13 December 2026 as a miswiring-fault exception (option a) | Trijal |
 
 ## 2. Open items

@@ -20,7 +20,7 @@ passed   tbbom     temperature gate: 67 of 67 lines rated to -40 C or below
 passed   tbfab     CPL: 115 placements for 115 BOM parts
 ```
 
-Section 10 covers TB-3 and section 11 covers TB-4. Two deviations need your approval: C41 on the bottom side (D20), and gate drives below the TB-2 rule (D21). Section 12 lists everything that needs you. The bring-up and test plan (TB-5) is docs/02c-power-tb-bringup.md.
+Section 10 covers TB-3 and section 11 covers TB-4. TB-3 and TB-4 were approved on 14 December 2026, with both deviations accepted: C41 on the bottom side (D20), and gate drives below the TB-2 rule (D21). Section 12 lists what remains before the order. The bring-up and test plan (TB-5) is docs/02c-power-tb-bringup.md.
 
 TB-2 (approved 14 December 2026, stack-up and placement) passed with DRC 0, parity 0 and 365 unconnected items before routing. Its outputs:
 
@@ -441,7 +441,7 @@ Only 10 lines have an LCSC price so far, so these figures are a floor, not an es
 
 Assembly: order top-side assembly only and fit C41 by hand (D20). Also hand-fit the lugs, the bank capacitors and the fuses if JLC does not stock them.
 
-## 12. Waiting for you at TB-3 and TB-4
+## 12. Waiting for you at TB-3 and TB-4 (approved 14 December 2026, D20 and D21 accepted)
 
 1. **Approval of TB-3 and TB-4,** including two deviations:
    - D20: C41 on the bottom side, fitted by hand.

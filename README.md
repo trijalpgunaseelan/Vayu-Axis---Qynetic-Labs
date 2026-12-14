@@ -2,7 +2,7 @@
 
 Industrial fanless DIN-rail edge-AI controller from Qynetic Labs: an RK3588J module on a 120 × 90 mm carrier, 9–36 V DC dual input, −40 to +85 °C, isolated CAN FD, RS485, RS232 and 24 V digital I/O.
 
-**Revision:** A0 · **Date:** 14 December 2026 · **Status:** Stage 3 library built for 41 parts (D14: none below +105 °C); gate waiting on vendor drawings for 15 more. Power-only test board: routed (TB-3: DRC 0, unconnected 0, parity 0), BOM and JLC fabrication files generated (TB-4), bring-up plan written (TB-5); waiting for approval. Main board Stages 4–10 wait on the Forlinx SoM drawings.
+**Revision:** A0 · **Date:** 14 December 2026 · **Status:** Stage 3 library built for 41 parts (D14: none below +105 °C); gate waiting on vendor drawings for 15 more. Power-only test board: routed (TB-3: DRC 0, unconnected 0, parity 0), BOM and JLC fabrication files generated (TB-4), bring-up plan written (TB-5); TB-3 and TB-4 approved 14 December 2026. Next: close the pre-order items (O32, O33, O35–O38) and order. Main board Stages 4–10 wait on the Forlinx SoM drawings.
 
 ## Where things are
 
@@ -33,7 +33,7 @@ Industrial fanless DIN-rail edge-AI controller from Qynetic Labs: an RK3588J mod
 | 1 | Architecture pack | Approved 13 December 2026 |
 | 2 | Power front end | Approved 13 December 2026 (DEV-01 accepted) |
 | 3 | Library | 41 parts built, all checks pass, D14 applied; gate blocked on 15 parts (vendor drawings): `docs/03-library.md` |
-| TB | Power-only test board | TB-1 and TB-2 approved 14 December 2026. TB-3 routed: DRC 0, unconnected 0, parity 0. TB-4 BOM (temperature gate 67 of 67) and JLC files generated. TB-5 bring-up plan written. Waiting for approval, with deviations D20 and D21: `docs/02b-power-test-board.md` sec. 10–12 |
+| TB | Power-only test board | TB-1 and TB-2 approved 14 December 2026. TB-3 routed: DRC 0, unconnected 0, parity 0. TB-4 BOM (temperature gate 67 of 67) and JLC files generated. TB-5 bring-up plan written. TB-3 and TB-4 approved 14 December 2026 with D20 and D21; pre-order items open: `docs/02b-power-test-board.md` sec. 10–12 |
 | 4–10 | Schematic → qualification plan | Not started |
 
 ## Support
