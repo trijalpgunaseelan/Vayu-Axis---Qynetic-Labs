@@ -100,7 +100,7 @@ def dqa10():
 
 SPECIAL = dict(son8_q5b=son8_q5b, tdson8=tdson8, msd1278=msd1278, wsl2512_kelvin=wsl2512_kelvin, dqa10=dqa10)
 NET_TIES = {"Vishay_WSL2512_Kelvin": (("1", "2"), ("3", "4"))}
-PIN1 = {}  # every footprint has pin 1 top-left (or left for two-terminal parts)
+PIN1 = {"Microchip_H5A_VDFN-6_3.2x2.5mm_P1.05mm": "bottom-left"}  # Microchip C04-3007A draws pin 1 bottom-left; all others top-left
 # D14 (approved 14 December 2026): active parts must be rated to +105 degC or more. Listed exceptions only.
 D14_EXCEPT = {
     "MSD1278-473MLD": "Coilcraft rates -40 to +85 degC ambient at full Irms, +125 degC maximum part temperature; "
@@ -109,6 +109,9 @@ D14_EXCEPT = {
 
 # geometry the drawing states, re-measured from the written file (check C): pitch, row span, signal pad size
 GEOM = {
+    "Infineon_PG-UQFN-32-1_5x5mm_P0.5mm_EP3.6x3.6mm": (0.5, 4.8, (0.7, 0.25), {"33": (3.6, 3.6)}),
+    "TI_RGZ0048B_VQFN-48_7x7mm_P0.5mm_EP4.1mm": (0.5, 6.8, (0.6, 0.24), {"49": (4.1, 4.1)}),
+    "Microchip_H5A_VDFN-6_3.2x2.5mm_P1.05mm": (1.05, 1.6, (1.0, 0.85), {"2": (0.6, 0.85), "5": (0.6, 0.85)}),
     "TI_DRR0012E_WSON-12_3x3mm_P0.5mm_EP1.3x2.5mm": (0.5, 2.78, (0.62, 0.25), {"13": (1.3, 2.5)}),
     "TI_DCP0038A_HTSSOP-38_4.4x9.7mm_P0.5mm_EP2.9x4.7mm": (0.5, 5.8, (1.5, 0.3), {"39": (2.9, 4.7)}),
     "TI_DSS0012B_WSON-12_2x3mm_P0.5mm_EP1.0x2.65mm": (0.5, 1.9, (0.5, 0.25), {"13": (1.0, 2.65)}),
@@ -327,6 +330,8 @@ def check_order(fp, pads):
 
 # second, independent pin-1 / order check: the same package in the KiCad 9 stock library (pin 1 top-left there)
 STOCK = {
+    "Infineon_PG-UQFN-32-1_5x5mm_P0.5mm_EP3.6x3.6mm": "Package_DFN_QFN/QFN-32-1EP_5x5mm_P0.5mm_EP3.7x3.7mm",
+    "TI_RGZ0048B_VQFN-48_7x7mm_P0.5mm_EP4.1mm": "Package_DFN_QFN/VQFN-48-1EP_7x7mm_P0.5mm_EP4.1x4.1mm",
     "TI_DRR0012E_WSON-12_3x3mm_P0.5mm_EP1.3x2.5mm": "Package_SON/WSON-12-1EP_3x3mm_P0.5mm_EP1.5x2.5mm",
     "TI_DCP0038A_HTSSOP-38_4.4x9.7mm_P0.5mm_EP2.9x4.7mm": "Package_SO/HTSSOP-38-1EP_4.4x9.7mm_P0.5mm_EP2.74x4.75mm",
     "TI_DSS0012B_WSON-12_2x3mm_P0.5mm_EP1.0x2.65mm": "Package_SON/WSON-12-1EP_3x2mm_P0.5mm_EP1x2.65",
@@ -593,6 +598,11 @@ MANUAL = {
     # Table 6-1 (p4) stacks the numbers 4-8 (OUT) and 9-13 (IN) one per line beside a single name cell, so pins away
     # from the name line are not paired by the text search; the RVC top-view figure on the same page confirms them.
     "TPS25940AQRVCRQ1": {"IN": 4, "OUT": 4},
+    # Table 5 (p8) prints "5, 10 - 13, 15, / 25 - 28, 31   NCI" over two lines with spaced ranges; read on the page.
+    "SLB9672AU20FW1613XTMA1 [CONFIRM order code]": {"NCI": 8},
+    # Table 5 (p11) writes I2C with a superscript 2, which the text layer splits onto its own line ("I C_SDA 9",
+    # "I C_SCL 10"); Figure 4 on the same page shows l2C_SDA at 9 and l2C_SCL at 10. Read on the page.
+    "SE050C2HQ1/Z01SDZ": {"I2C_SDA": 11, "I2C_SCL": 11},
     "TPD12S016PWR": {"D2+": 4, "D2-": 4, "D1+": 4, "D1-": 4, "D0+": 4, "D0-": 4, "CLK+": 4, "CLK-": 4},
 }
 

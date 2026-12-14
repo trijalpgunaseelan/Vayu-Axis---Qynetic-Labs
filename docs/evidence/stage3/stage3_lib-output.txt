@@ -1,9 +1,5 @@
 blocked  lib       SoM B2B receptacle x4 (MPN unknown): connector MPN, drawing and SoM DXF with connector positions and pin 1 (O4) (owner: SoM vendor (Forlinx), via Trijal)
-blocked  lib       SLB9672AU20FW1613XTMA1 [CONFIRM order code]: datasheet PDF: infineon.com document links return 404 to this session (owner: Trijal: download)
-blocked  lib       SE050C2HQ1/Z01SDZ [CONFIRM order code]: datasheet: nxp.com blocks automated download (owner: Trijal: download)
-blocked  lib       SC16IS752IPW,128 [CONFIRM]: datasheet: nxp.com blocks automated download (owner: Trijal: download)
-blocked  lib       DSC1124xL1-100.0000 [CONFIRM order code]: datasheet DS20005625 (ww1.microchip.com refuses this file); PCIe Gen3 jitter with LMKDB1104 to confirm (owner: Trijal: download)
-blocked  lib       RTL8211FI-CG: datasheet (Realtek host not reachable); Vayu One symbol exists but cannot be re-verified (owner: Trijal: download)
+blocked  lib       RS232 UART bridge (was SC16IS752IPW, D3): D23: SC16IS752 and MAX14830 are -40 to +85 degC (D14 needs +105); no +105 degC UART bridge found. Decision needed (owner: Trijal (D23))
 blocked  lib       0456020.ER: datasheet (O20) (owner: Trijal: download)
 blocked  lib       63 V 100 uF polymer hybrid (Panasonic EEH-ZA class): datasheet (O21) (owner: Trijal: download or name part)
 blocked  lib       63 V 1000 uF electrolytic, -40 C rated: part choice and datasheet (O21) (owner: Trijal: download or name part)
@@ -250,7 +246,28 @@ passed   C-geom    Coilcraft_XFL4020: pitch, row span and pad sizes match the dr
 passed   D-pin1    Coilcraft_XFL4020: pin 1 at (-1.185, 0.0) (left), numbering counter-clockwise
 passed   D-stock   Coilcraft_XFL4020: no stock equivalent; pin 1 checked on the render against the drawing (docs/03-library.md)
 passed   F-temp    XFL4020-222MEC: -40 to 125 °C (ambient); 'Ambient temperature –40°C to +125°C' on p1
-passed   E-load    kicad-cli fp export svg: 38 of 38 footprints rendered (exit 0)
-passed   E-load    kicad-cli sym export svg: 31 files for 31 symbols (exit 0)
+passed   A-pins    SLB9672AU20FW1613XTMA1 [CONFIRM order code]: 33 pins found in SLB9672.pdf p6,7,8 (21 by table, 1 by EP, 11 by hand-checked; SLB 9672 data sheet Rev 1.1 Tables 3-5 (p7-8), Figure 1 (p6))
+passed   B-match   SLB9672AU20FW1613XTMA1 [CONFIRM order code]: 33 pins = pads of Infineon_PG-UQFN-32-1_5x5mm_P0.5mm_EP3.6x3.6mm
+passed   C-geom    Infineon_PG-UQFN-32-1_5x5mm_P0.5mm_EP3.6x3.6mm: pitch, row span and pad sizes match the drawing numbers
+passed   D-pin1    Infineon_PG-UQFN-32-1_5x5mm_P0.5mm_EP3.6x3.6mm: pin 1 at (-2.4, -1.75) (top-left), numbering counter-clockwise
+passed   D-stock   Infineon_PG-UQFN-32-1_5x5mm_P0.5mm_EP3.6x3.6mm: 32 pads point the same way as KiCad Package_DFN_QFN/QFN-32-1EP_5x5mm_P0.5mm_EP3.7x3.7mm
+passed   F-temp    SLB9672AU20FW1613XTMA1 [CONFIRM order code]: -40 to 105 °C (TA, device SLB 9672AU2.0 (Table 1)); 'Enhanced temperature range -40°C - 105°C' on p6
+passed   A-pins    DP83867ERGZR: 49 pins found in DP83867.pdf p4,5,6,7 (48 by table, 1 by EP; SNLS504G Table 5-1 Pin Functions, Figure 5-1 RGZ top view)
+passed   B-match   DP83867ERGZR: 49 pins = pads of TI_RGZ0048B_VQFN-48_7x7mm_P0.5mm_EP4.1mm
+passed   C-geom    TI_RGZ0048B_VQFN-48_7x7mm_P0.5mm_EP4.1mm: pitch, row span and pad sizes match the drawing numbers
+passed   D-pin1    TI_RGZ0048B_VQFN-48_7x7mm_P0.5mm_EP4.1mm: pin 1 at (-3.4, -2.75) (top-left), numbering counter-clockwise
+passed   D-stock   TI_RGZ0048B_VQFN-48_7x7mm_P0.5mm_EP4.1mm: 48 pads point the same way as KiCad Package_DFN_QFN/VQFN-48-1EP_7x7mm_P0.5mm_EP4.1x4.1mm
+passed   F-temp    DP83867ERGZR: -40 to 105 °C (TA, Extended grade DP83867ERGZ); '–40°C to +105°C' on p1
+passed   A-pins    DSC1124CL2-100.0000T [CONFIRM stock]: 6 pins found in DSC1104-24.pdf p5 (6 by table; DS20005870B Table 2-1 Pin Function Table (p4))
+passed   B-match   DSC1124CL2-100.0000T [CONFIRM stock]: 6 pins = pads of Microchip_H5A_VDFN-6_3.2x2.5mm_P1.05mm
+passed   C-geom    Microchip_H5A_VDFN-6_3.2x2.5mm_P1.05mm: pitch, row span and pad sizes match the drawing numbers
+passed   D-pin1    Microchip_H5A_VDFN-6_3.2x2.5mm_P1.05mm: pin 1 at (-1.05, 0.8) (bottom-left as drawn), numbering counter-clockwise
+passed   D-stock   Microchip_H5A_VDFN-6_3.2x2.5mm_P1.05mm: no stock equivalent; pin 1 checked on the render against the drawing (docs/03-library.md)
+passed   F-temp    DSC1124CL2-100.0000T [CONFIRM stock]: -40 to 105 °C (TA, ordering option L); '+105 °C Ordering Option L' on p4
+passed   A-pins    SE050C2HQ1/Z01SDZ: 20 pins found in SE050.pdf p11,12 (12 by table, 2 by hand-checked, 6 by figure; SE050 data sheet Rev 3.8 Table 5 Pin description HX2QFN20 (p11-12), Figure 4)
+blocked  C-geom    SE050C2HQ1/Z01SDZ: footprint not built: footprint: package drawing SOT1969-1 (HX2QFN20, 3 x 3 mm, 0.4 mm pitch) is not in the data sheet and nxp.com returns 404 here
+passed   F-temp    SE050C2HQ1/Z01SDZ: -40 to 105 °C (Tamb, type grade 2); 'Extended temperature range for industrial applications (-40 °C to 105 °C)' on p3
+passed   E-load    kicad-cli fp export svg: 41 of 41 footprints rendered (exit 0)
+passed   E-load    kicad-cli sym export svg: 35 files for 35 symbols (exit 0)
 passed   E-load    kicad-cli sym upgrade parses the library (exit 0)
-warning  stage3    240 checks passed, 0 failed; 38 footprints, 31 symbols built; 15 parts blocked on vendor drawings or datasheets
+warning  stage3    260 checks passed, 0 failed; 41 footprints, 35 symbols built; 12 parts blocked on vendor drawings or datasheets

@@ -361,6 +361,62 @@ part(mpn="XFL4020-222MEC", sym="Device:L", mfr="Coilcraft", func="TPS62132 induc
      temp=(-40, 125, "ambient", "Ambient temperature –40°C to +125°C"), alt="XFL4020-152MEC")
 
 
+# =============================================================== main-board ICs added 14 December 2026 (task: complete the board)
+part(mpn="SLB9672AU20FW1613XTMA1 [CONFIRM order code]", sym="SLB9672", mfr="Infineon", func="TPM 2.0 (SPI), -40 to +105 degC variant AU2.0", ref="U",
+     ds=DS + "infineon/SLB9672.pdf", pin_src="SLB 9672 data sheet Rev 1.1 Tables 3-5 (p7-8), Figure 1 (p6)",
+     fp_name="Infineon_PG-UQFN-32-1_5x5mm_P0.5mm_EP3.6x3.6mm",
+     pins=[("1", "VDD", PW), ("14", "VDD", PW), ("22", "VDD", PW), ("8", "NCI/VDD", P),
+           ("2", "GND", PW), ("9", "GND", PW), ("23", "GND", PW), ("32", "GND", PW), ("16", "NCI/GND", P), ("33", "PAD", PW),
+           ("6", "NC", NCx), ("29", "NC", NCx), ("30", "NC", NCx),
+           ("20", "CS#", I), ("19", "SCLK", I), ("21", "MOSI", I), ("24", "MISO", TS), ("18", "PIRQ#", OC), ("17", "RST#", I),
+           ("3", "GPIO_00", B), ("4", "GPIO_01", B), ("7", "GPIO_02", B),
+           ("5", "NCI", NCx), ("10", "NCI", NCx), ("11", "NCI", NCx), ("12", "NCI", NCx), ("13", "NCI", NCx), ("15", "NCI", NCx),
+           ("25", "NCI", NCx), ("26", "NCI", NCx), ("27", "NCI", NCx), ("28", "NCI", NCx), ("31", "NCI", NCx)], split=13,
+     pads=quad((8, 8, 8, 8), 0.5, 4.8, 4.8, 0.7, 0.25) + ep("33", 3.6, 3.6), body=None,
+     land_src="SLB 9672 Figure 6 Recommended footprint (p16): pads 0.7 x 0.25, pitch 0.5, 4.1 between inner pad edges "
+              "(so 4.8 c-c), exposed pad 3.6 x 3.6 to GND",
+     temp=(-40, 105, "TA, device SLB 9672AU2.0 (Table 1)", "Enhanced temperature range -40°C - 105°C"), alt="SLB 9672XU2.0 is -40 to +85 degC: not allowed (D14)")
+
+part(mpn="DP83867ERGZR", sym="DP83867E", mfr="TI", func="Gigabit Ethernet PHY, RGMII (x2); D22 replaces RTL8211FI (+85 degC)", ref="U",
+     ds=DS + "ti/DP83867.pdf", pin_src="SNLS504G Table 5-1 Pin Functions, Figure 5-1 RGZ top view",
+     fp_name="TI_RGZ0048B_VQFN-48_7x7mm_P0.5mm_EP4.1mm",
+     pins=[("1", "TD_P_A", P), ("2", "TD_M_A", P), ("4", "TD_P_B", P), ("5", "TD_M_B", P),
+           ("7", "TD_P_C", P), ("8", "TD_M_C", P), ("10", "TD_P_D", P), ("11", "TD_M_D", P),
+           ("12", "RBIAS", P), ("15", "XI", I), ("14", "XO", O), ("18", "CLK_OUT", O),
+           ("3", "VDDA2P5", PW), ("9", "VDDA2P5", PW), ("6", "VDD1P0", PW), ("24", "VDD1P0", PW), ("31", "VDD1P0", PW), ("42", "VDD1P0", PW),
+           ("13", "VDDA1P8", P), ("48", "VDDA1P8", P), ("19", "VDDIO", PW), ("30", "VDDIO", PW), ("41", "VDDIO", PW), ("49", "PAD", PW),
+           ("28", "TX_D0", I), ("27", "TX_D1", I), ("26", "TX_D2", I), ("25", "TX_D3", I), ("29", "GTX_CLK", I), ("37", "TX_CTRL", I),
+           ("33", "RX_D0", O), ("34", "RX_D1", O), ("35", "RX_D2", O), ("36", "RX_D3", O), ("32", "RX_CLK", O), ("38", "RX_CTRL", O),
+           ("16", "MDC", I), ("17", "MDIO", B), ("44", "INT/PWDN", B), ("43", "RESET_N", I), ("39", "GPIO_0", B), ("40", "GPIO_1", B),
+           ("47", "LED_0", B), ("46", "LED_1", B), ("45", "LED_2", B),
+           ("20", "JTAG_CLK", I), ("21", "JTAG_TDO", O), ("22", "JTAG_TMS", I), ("23", "JTAG_TDI", I)], split=24,
+     pads=quad((12, 12, 12, 12), 0.5, 6.8, 6.8, 0.6, 0.24) + ep("49", 4.1, 4.1), body=(7.0, 7.0),
+     land_src="RGZ0048B EXAMPLE BOARD LAYOUT 4218795/B (DP83867 datasheet p127): 48X 0.6 x 0.24, pitch 0.5, 6.8 c-c, EP 4.1",
+     temp=(-40, 105, "TA, Extended grade DP83867ERGZ", "–40°C to +105°C"), alt="DP83867ISRGZ is -40 to +85 degC: not allowed (D14)")
+
+part(mpn="DSC1124CL2-100.0000T [CONFIRM stock]", sym="DSC1124", mfr="Microchip", func="100 MHz HCSL MEMS oscillator, L grade -40 to +105 degC, +/-25 ppm, reference for LMKDB1104", ref="X",
+     ds=DS + "microchip/DSC1104-24.pdf", pin_src="DS20005870B Table 2-1 Pin Function Table (p4)",
+     fp_name="Microchip_H5A_VDFN-6_3.2x2.5mm_P1.05mm",
+     pins=[("6", "VDD", PW), ("1", "EN", I), ("3", "GND", PW), ("2", "NC", NCx), ("4", "OUT", O), ("5", "~{OUT}", O)], split=3,
+     pads=[Pad(1, -1.05, 0.8, 1.0, 0.85), Pad(2, 0, 0.8, 0.6, 0.85), Pad(3, 1.05, 0.8, 1.0, 0.85),
+           Pad(4, 1.05, -0.8, 1.0, 0.85), Pad(5, 0, -0.8, 0.6, 0.85), Pad(6, -1.05, -0.8, 1.0, 0.85)], body=(3.2, 2.5),
+     land_src="Microchip drawing C04-3007A, 6-lead VDFN 3.2 x 2.5 (H5A) recommended land pattern (p16): E 1.05, C 1.60, "
+              "X1 1.00 (x4), X2 0.60 (x2), Y 0.85; pin 1 bottom-left as drawn",
+     temp=(-40, 105, "TA, ordering option L", "+105 °C Ordering Option L"), alt="DSC1124CL1-100.0000T (+/-50 ppm)")
+
+part(mpn="SE050C2HQ1/Z01SDZ", sym="SE050", mfr="NXP", func="Secure element, I2C target; grade 2 -40 to +105 degC", ref="U",
+     ds=DS + "nxp/SE050.pdf", pin_src="SE050 data sheet Rev 3.8 Table 5 Pin description HX2QFN20 (p11-12), Figure 4",
+     fp_name="", status="blocked", blocker="footprint: package drawing SOT1969-1 (HX2QFN20, 3 x 3 mm, 0.4 mm pitch) is not in the "
+     "data sheet and nxp.com returns 404 here", owner="Trijal: download SOT1969-1 from nxp.com",
+     pins=[("12", "VIN", PW), ("18", "VCC", PW), ("15", "VOUT", PO), ("19", "VSS", PW), ("11", "ENA", I),
+           ("2", "NC", NCx), ("4", "NC", NCx), ("5", "NC", NCx), ("6", "NC", NCx), ("7", "NC", NCx), ("8", "NC", NCx), ("20", "NC", NCx),
+           ("9", "I2C_SDA", B), ("10", "I2C_SCL", I), ("14", "RST_N", I), ("13", "CLK", I), ("3", "IO1", B), ("16", "IO2", B),
+           ("1", "LB", P), ("17", "LA", P)], split=12,
+     pads=None, body=None, land_src="",
+     temp=(-40, 105, "Tamb, type grade 2", "Extended temperature range for industrial applications (-40 °C to 105 °C)"),
+     alt="SE050E2HQ1/Z01Z3Z (same package and grade)")
+
+
 # =============================================================== parts not built yet (no drawing or datasheet in hand)
 def blocked(mpn, mfr, func, need, who, temp_note="[CONFIRM]"):
     part(mpn=mpn, sym="", mfr=mfr, func=func, ref="", ds="", pin_src="", fp_name="", pads=None, body=None, land_src="",
@@ -369,13 +425,8 @@ def blocked(mpn, mfr, func, need, who, temp_note="[CONFIRM]"):
 
 blocked("SoM B2B receptacle x4 (MPN unknown)", "Forlinx", "FET3588J-C board-to-board, 4 x 100 pin, 0.4 mm, 1.5 mm stack",
         "connector MPN, drawing and SoM DXF with connector positions and pin 1 (O4)", "SoM vendor (Forlinx), via Trijal")
-blocked("SLB9672AU20FW1613XTMA1 [CONFIRM order code]", "Infineon", "TPM 2.0 (SPI)",
-        "datasheet PDF: infineon.com document links return 404 to this session", "Trijal: download")
-blocked("SE050C2HQ1/Z01SDZ [CONFIRM order code]", "NXP", "Secure element", "datasheet: nxp.com blocks automated download", "Trijal: download")
-blocked("SC16IS752IPW,128 [CONFIRM]", "NXP", "I2C dual UART for RS232 (D3)", "datasheet: nxp.com blocks automated download", "Trijal: download")
-blocked("DSC1124xL1-100.0000 [CONFIRM order code]", "Microchip", "100 MHz HCSL MEMS oscillator, -40 to +105 degC grade, reference for LMKDB1104",
-        "datasheet DS20005625 (ww1.microchip.com refuses this file); PCIe Gen3 jitter with LMKDB1104 to confirm", "Trijal: download")
-blocked("RTL8211FI-CG", "Realtek", "Gigabit Ethernet PHY (x2), spec choice", "datasheet (Realtek host not reachable); Vayu One symbol exists but cannot be re-verified", "Trijal: download")
+blocked("RS232 UART bridge (was SC16IS752IPW, D3)", "TBD (D23)", "I2C/SPI dual UART for RS232",
+        "D23: SC16IS752 and MAX14830 are -40 to +85 degC (D14 needs +105); no +105 degC UART bridge found. Decision needed", "Trijal (D23)")
 blocked("0456020.ER", "Littelfuse", "Input fuse 20 A (x2)", "datasheet (O20)", "Trijal: download")
 blocked("63 V 100 uF polymer hybrid (Panasonic EEH-ZA class)", "Panasonic", "VIN_OR bulk (x3)", "datasheet (O21)", "Trijal: download or name part")
 blocked("63 V 1000 uF electrolytic, -40 C rated", "TBD", "Hold-up bank (x5)", "part choice and datasheet (O21)", "Trijal: download or name part")
