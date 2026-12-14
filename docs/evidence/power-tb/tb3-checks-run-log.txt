@@ -1,0 +1,55 @@
+TB-3 · VAYU AXIS POWER TEST BOARD · CONFIDENTIAL
+TB-3 routing run, 2026-12-14. KiCad 9.0.9 (kicad/kicad:9.0.9), Freerouting 1.9.0, 60 passes, 1 thread.
+
+$ python3 tools/kicad/route_power_tb.py prep
+info     tbpcb     on B.Cu: C41
+warning  tbpcb     1 reference labels had no clear silk spot and are on F.Fab only: R44
+passed   tbpcb     152 of 152 footprints placed on 165 x 112 mm, 4 layers, written to hardware/kicad/vayu-axis-power-tb/vayu-axis-power-tb.kicad_pcb
+warning  tbroute   no plane via fits in the /BANK pour at (98.4, 98.6)
+info     tbroute   119 plane vias placed in the F.Cu power pours
+info     tbroute   fixed pin patterns (LM74800 U1/U2, LM5177 U3 top row): 17 pins taken to vias
+info     tbroute   C41 (VCC) on B.Cu tied to the U3 pin 31 via, GND via beside its pad 2
+info     tbroute   fixed link U7.9 to C102.1 (/SS_3V3) on F.Cu
+info     tbroute   GND fan-out: 11 vias in exposed pads, 65 pads fanned out
+info     tbroute   pin fan-out: 11 of 11 pads given a via
+info     tbroute   pin fan-out: 14 of 14 pads given a via
+info     tbroute   25 filled pour outlines written as virtual pads for 13 nets
+passed   tbroute   prep done, DSN written to /work/build/power-tb-route/tb.dsn
+
+$ route_power_tb.py route ; route_power_tb.py finish ; kicad-cli pcb drc --schematic-parity --severity-error --severity-warning
+passed   tbroute   Freerouting done (Auto-routing was completed in 2 minute(s) 59.59 seconds.), SES at /home/user/Vayu-Axis---Qynetic-Labs/build/power-tb-route/tb.ses
+info     tbroute   fixed fan-out copper: 52 tracks back at their widths, 88 tracks and 64 vias re-added
+info     tbroute   7 unused pin fan-out vias removed (0 with their stubs)
+passed   tbroute   finish done: 972 GND stitching vias kept, 0 dropped, zones filled
+Found 0 unconnected items
+Found 0 schematic parity issues
+Saved DRC Report to build/power-tb-route/drc.txt
+
+$ python3 tools/kicad/tb_route_report.py
+passed   tbroute   pour coverage 61 of 61 high-current pads
+passed   tbroute   pour integrity: 25 of 25 F.Cu power pours fill as one piece
+info     tbroute   filled copper area, cm2 (net, layer)
+           /BANK        F.Cu       1.57
+           /BANK        In2.Cu    21.55
+           /LX1         F.Cu       0.81
+           /MID_A       F.Cu       0.49
+           /MID_B       F.Cu       0.49
+           /SRC_DMP     F.Cu       0.38
+           /SW1         F.Cu       0.91
+           /SW2         F.Cu       1.10
+           /VIN_A_F     F.Cu       1.68
+           /VIN_A_T     F.Cu       1.73
+           /VIN_B_F     F.Cu       1.68
+           /VIN_B_T     F.Cu       1.73
+           12V_SOM      F.Cu       3.35
+           12V_SOM      In2.Cu    37.17
+           GND          B.Cu     171.80
+           GND          F.Cu     139.28
+           GND          In1.Cu   176.71
+           GND          In2.Cu    65.30
+           VIN_OR       F.Cu       6.02
+           VIN_OR       In2.Cu    47.53
+info     tbroute   vias per net: GND 1036, VIN_OR 75, 12V_SOM 44, /BANK 8, /VCC_BB 4, /VS_A 3, /HG_A 3, /G_DMP 3, /VS_B 2, /SS_CH 2, /BST_DMP 2, /G_DV 2
+info     tbroute   narrowest track per net class, mm: Default 0.25, GATE 0.25, HV 0.25, POWER 0.24
+
+Qynetic Labs Private Limited · qyneticlabs.com · Confidential

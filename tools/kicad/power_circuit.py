@@ -122,7 +122,8 @@ def build(s, sym, inputs, fp=None, mpn=None, fb_top_bb="12V_SOM", fb_top_ch="BAN
     for j in range(4):
         C(f"C{50+j}", 360 + 12 * j, 215, "12V_SOM", "GND", "22u 25V X7R", C1210, "22 uF 25 V X7R 1210 [CONFIRM]")
     for j in range(2):
-        CP(f"C{54+j}", 360 + 12 * j, 245, "12V_SOM", "GND", "100u 25V polymer", CHYB, "25 V 100 uF polymer [CONFIRM]")
+        CP(f"C{54+j}", 360 + 12 * j, 245, "12V_SOM", "GND", "100u 25V polymer", F.get("COUT", CHYB),
+           M.get("COUT", "25 V 100 uF polymer [CONFIRM]"))
     s.add("#FLG03", "power:PWR_FLAG", 420, 215, {"1": "12V_SOM"})
 
     # ------------------------------------------------------------ power-fail monitor

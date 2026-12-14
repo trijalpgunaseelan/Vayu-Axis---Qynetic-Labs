@@ -103,12 +103,12 @@ passed   C-geom    TI_RPA0010A_VQFN-HR-10_3x3mm: pitch, row span and pad sizes m
 passed   D-pin1    TI_RPA0010A_VQFN-HR-10_3x3mm: pin 1 at (-1.4, -0.75) (top-left), numbering counter-clockwise
 passed   D-stock   TI_RPA0010A_VQFN-HR-10_3x3mm: no stock equivalent; pin 1 checked on the render against the drawing (docs/03-library.md)
 passed   F-temp    TPS56637RPAR: -40 to 150 °C (TJ (op temp, orderable TPS56637RPAR)); 'TPS56637RPAR' on p27
-passed   A-pins    TPS62133RGTR: 17 pins found in TPS62133.pdf p1,3 (16 by table, 1 by EP; SLVSAG7F Table 6-1)
-passed   B-match   TPS62133RGTR: 17 pins = pads of TI_RGT0016C_VQFN-16_3x3mm_P0.5mm_EP1.68mm
+passed   A-pins    TPS62132RGTR: 17 pins found in TPS62133.pdf p1,3 (16 by table, 1 by EP; SLVSAG7F Table 6-1)
+passed   B-match   TPS62132RGTR: 17 pins = pads of TI_RGT0016C_VQFN-16_3x3mm_P0.5mm_EP1.68mm
 passed   C-geom    TI_RGT0016C_VQFN-16_3x3mm_P0.5mm_EP1.68mm: pitch, row span and pad sizes match the drawing numbers
 passed   D-pin1    TI_RGT0016C_VQFN-16_3x3mm_P0.5mm_EP1.68mm: pin 1 at (-1.4, -0.75) (top-left), numbering counter-clockwise
 passed   D-stock   TI_RGT0016C_VQFN-16_3x3mm_P0.5mm_EP1.68mm: 16 pads point the same way as KiCad Package_DFN_QFN/VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm
-passed   F-temp    TPS62133RGTR: -40 to 125 °C (TA (op temp, orderable TPS62133RGTR)); 'TPS62133RGTR' on p33
+passed   F-temp    TPS62132RGTR: -40 to 125 °C (TA (op temp, orderable TPS62132RGTR)); 'TPS62132RGTR' on p32
 passed   A-pins    TLV75518PDBVR: 5 pins found in TLV755P.pdf p3 (5 by table; SBVS320D Table 4-1 (DBV column))
 passed   B-match   TLV75518PDBVR: 5 pins = pads of TI_DBV0005A_SOT-23-5
 passed   C-geom    TI_DBV0005A_SOT-23-5: pitch, row span and pad sizes match the drawing numbers

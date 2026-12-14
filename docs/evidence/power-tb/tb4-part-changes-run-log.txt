@@ -1,0 +1,34 @@
+TB-4 part changes (D16 TPS62132, D17 C30-C32 and C54-C55), 2026-12-14, kicad/kicad:9.0.9
+
+$ python3 tools/stage3_lib.py
+passed   D-stock   Coilcraft_XFL4020: no stock equivalent; pin 1 checked on the render against the drawing (docs/03-library.md)
+passed   F-temp    XFL4020-222MEC: -40 to 125 °C (ambient); 'Ambient temperature –40°C to +125°C' on p1
+passed   E-load    kicad-cli fp export svg: 38 of 38 footprints rendered (exit 0)
+passed   E-load    kicad-cli sym export svg: 31 files for 31 symbols (exit 0)
+passed   E-load    kicad-cli sym upgrade parses the library (exit 0)
+warning  stage3    240 checks passed, 0 failed; 38 footprints, 31 symbols built; 15 parts blocked on vendor drawings or datasheets
+passed   A-pins    TPS62132RGTR: 17 pins found in TPS62133.pdf p1,3 (16 by table, 1 by EP; SLVSAG7F Table 6-1)
+passed   B-match   TPS62132RGTR: 17 pins = pads of TI_RGT0016C_VQFN-16_3x3mm_P0.5mm_EP1.68mm
+passed   F-temp    TPS62132RGTR: -40 to 125 °C (TA (op temp, orderable TPS62132RGTR)); 'TPS62132RGTR' on p32
+warning  stage3    240 checks passed, 0 failed; 38 footprints, 31 symbols built; 15 parts blocked on vendor drawings or datasheets
+
+$ D python3 tools/kicad/gen_power_tb.py
+passed   tbgen     152 parts, every footprint resolves to a file
+passed   tbgen     every symbol pin has a pad of the same number and the reverse (NOPIN: LM74800 pad 13)
+passed   tbgen     160 symbols, 72 nets written to hardware/kicad/vayu-axis-power-tb/vayu-axis-power-tb.kicad_sch
+passed   tbgen     every local net has two or more pins
+
+$ D kicad-cli sch erc --severity-all
+See the “Footprint Library Table” section of the CvPcb documentation for more information. Found 0 violations
+Saved ERC Report to docs/evidence/power-tb/tb-erc-report.txt
+ ** ERC messages: 0  Errors 0  Warnings 0
+
+$ D kicad-cli sch export netlist / pdf
+Done.
+
+$ python3 tools/kicad/net_parity.py
+passed   parity    72 nets, 426 pin connections match KiCad's netlist exactly
+
+$ D python3 tools/kicad/gen_power_sch.py; kicad-cli sch export netlist; python3 tools/kicad/net_parity.py docs/evidence/stage2/power-netlist.txt <export>
+passed   parity    67 nets, 364 pin connections match KiCad's netlist exactly
+(Stage 2 sheet unchanged by the power_circuit.py COUT override: only random UUIDs differed, so the committed sheet was restored)

@@ -17,6 +17,6 @@
   (fp_circle (center -4.035 0) (end -3.935 0) (stroke (width 0.2) (type solid)) (fill yes) (layer "F.SilkS") (uuid "6e9e8d74-a729-5897-bcfe-3b01f530fce9"))
   (pad "1" smd roundrect (at -2.16 0) (size 3.05 3.68) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.1) (uuid "2d18db94-e9ce-5e39-ba9c-84d777264542"))
   (pad "4" smd roundrect (at 2.16 0) (size 3.05 3.68) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.1) (uuid "a61ceac8-0b4a-54ef-8f98-2d0b56fbcaa9"))
-  (pad "2" smd rect (at -0.885 0) (size 0.5 0.5) (layers "F.Cu") (uuid "7029e912-e89f-5bfc-835b-7562ae2e2731"))
-  (pad "3" smd rect (at 0.885 0) (size 0.5 0.5) (layers "F.Cu") (uuid "1a37ba01-9c5d-5ab1-a3ec-c0f2e827a7fb"))
+  (pad "2" smd rect (at -0.535 1.2) (size 0.8 0.5) (layers "F.Cu") (uuid "7029e912-e89f-5bfc-835b-7562ae2e2731"))
+  (pad "3" smd rect (at 0.535 1.2) (size 0.8 0.5) (layers "F.Cu") (uuid "1a37ba01-9c5d-5ab1-a3ec-c0f2e827a7fb"))
   )

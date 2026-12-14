@@ -1,19 +1,28 @@
-TB-2 · VAYU AXIS POWER TEST BOARD · CONFIDENTIAL
+TB-4 · VAYU AXIS POWER TEST BOARD · CONFIDENTIAL
 
 # Power-only test board
 
 The Stage 2 power front end on its own board. It lets us measure surge, hold-up, loop stability and the switch-over gap, including at −40 °C, while Stages 3–8 of the main board wait on Forlinx drawings. 14 December 2026, TB-A0.
 
-**Gate status, TB-2 (stack-up and placement).** Every footprint is placed, KiCad DRC finds 0 violations, and the board matches the schematic (parity 0). The 365 unconnected items are the nets still to route in TB-3:
+**Gate status, TB-3 (routing) and TB-4 (BOM and fabrication files).** The board is routed:
+- KiCad DRC finds 0 violations and 0 unconnected items, and the board matches the schematic (parity 0).
+- Every high-current pad sits in its pour, and every power pour fills as one piece.
+- The BOM passes the −40 °C temperature gate on all 67 lines.
+- The Gerber, drill, placement and BOM files for JLC are generated.
 
 ```
-passed   tbpcb     152 of 152 footprints placed on 165 x 112 mm, 4 layers, written to hardware/kicad/vayu-axis-power-tb/vayu-axis-power-tb.kicad_pcb
-Found 0 violations
-Found 365 unconnected items
+** Found 0 DRC violations **
+** Found 0 unconnected pads **
 Found 0 schematic parity issues
+passed   tbroute   pour coverage 61 of 61 high-current pads
+passed   tbroute   pour integrity: 25 of 25 F.Cu power pours fill as one piece
+passed   tbbom     temperature gate: 67 of 67 lines rated to -40 C or below
+passed   tbfab     CPL: 115 placements for 115 BOM parts
 ```
 
-Details are in section 8, and section 9 lists what needs you. Outputs:
+Section 10 covers TB-3 and section 11 covers TB-4. Two deviations need your approval: C41 on the bottom side (D20), and gate drives below the TB-2 rule (D21). Section 12 lists everything that needs you. The bring-up and test plan (TB-5) is docs/02c-power-tb-bringup.md.
+
+TB-2 (approved 14 December 2026, stack-up and placement) passed with DRC 0, parity 0 and 365 unconnected items before routing. Its outputs:
 
 - `tb2-checks-run-log.txt`: the full TB-2 run
 - `tb2-drc-report.txt`: KiCad DRC with schematic parity
@@ -76,7 +85,7 @@ Differences from the Stage 2 sheet:
 | Bulk C30–C32 | 63 V 100 µF hybrid [CONFIRM] | KEMET A780MS107M1JLAS030 [CONFIRM] | Candidate named; datasheet still needed (O33) |
 | Bank C80–C84 | 63 V 1000 µF, −40 °C [CONFIRM] | Vishay MAL215058102E3, 150 RMI | Datasheet in `hardware/datasheets/vishay/150RMI.pdf` |
 | R47 top, R72 top | 12V_SOM, BANK | FB_TOP_BB, FB_TOP_CH through R100, R101 (20 Ω) | Loop injection (T3) |
-| 3V3_SYS | From the SoM carrier | U7 TPS62133 from 12V_SOM | Pull-ups R62, R63, R74 need 3.3 V |
+| 3V3_SYS | From the SoM carrier | U7 TPS62132 from 12V_SOM | Pull-ups R62, R63, R74 need 3.3 V |
 | Test pads | None | TP1–TP27, 2 mm pads, four of them GND | Probing; no part to buy |
 | Mounting | — | H1–H4, M3 | Bench standoffs and the cold chamber |
 | Symbols and footprints | Stage 2 symbols, stock or empty footprints | Stage 3 library for every custom part | Tests the library (T5) |
@@ -85,7 +94,7 @@ The injection resistors move the set points by a negligible amount: 20 Ω in ser
 
 ### 3V3_SYS buck (U7)
 
-This follows the TPS62133 datasheet SLVSAG7F, Figure 9-1 and Table 9-1 (page 13): 10 µF 25 V input, 100 nF, 3.3 nF soft-start, 2.2 µH XFL4020, 22 µF output and a 100 kΩ PG pull-up. Pin choices, from Table 6-1 (page 3):
+This follows the TPS6213x datasheet SLVSAG7F (the TPS62132 is the fixed 3.3 V version, section 5 Device Comparison Table, page 3; TB-4 decision D16), Figure 9-1 and Table 9-1 (page 13): 10 µF 25 V input, 100 nF, 3.3 nF soft-start, 2.2 µH XFL4020, 22 µF output and a 100 kΩ PG pull-up. Pin choices, from Table 6-1 (page 3):
 
 - FB goes to AGND, as recommended for the fixed-output version.
 - FSW is low (2.5 MHz). The datasheet makes low mandatory at start-up.
@@ -101,11 +110,12 @@ The only change from Table 9-1: the output capacitor is 10 V, not 6.3 V, for DC-
 |---|---|---|---|---|
 | F1, F2 | Eaton CP6125L20A | 20 A; 72 V DC; 500 A DC interrupting; 2.3 mΩ; pre-arcing I²t 210 A²s | −55 to +125 °C "with proper correction factor" | Eaton Engineering Product Specification, CP6125L Series Rev C (copy hosted by Digi-Key). Marked confidential by Eaton, so it is not committed: public datasheet needed (O32) |
 | C80–C84 | Vishay MAL215058102E3 (150 RMI) | 1000 µF 63 V; 16 × 31 mm (Ø max 16.5, L max 33.5, lead 0.8, pitch 7.5); IR 1900 mA (105 °C, 100 kHz); Z 0.042 Ω at +20 °C, 0.295 Ω at −40 °C | −55 to +105 °C | Vishay doc 28323, 11-Oct-2023: page 1 (category temperature), Table 2 page 4 (electrical row), dimensions pages 2–3 |
-| C30–C32 | KEMET A780MS107M1JLAS030 | 100 µF 63 V, 30 mΩ [CONFIRM] | −55 to +125 °C [CONFIRM] | Distributor listing only; datasheet not reachable here (O33) |
-| U7 | TI TPS62133RGTR | 3–17 V in, 3.3 V 3 A | −40 to +125 °C | Stage 3 library (SLVSAG7F) |
+| C30–C32 | KEMET A780MS107M1JLAV030 (D17; replaces the JLAS030 suffix) | 100 µF 63 V polymer, 30 mΩ; D10 × L12.7 mm | −55 to +125 °C | LCSC C3275652 listing and the KEMET A780 series datasheet copy hosted by LCSC; land pattern [CONFIRM] (O33) |
+| C54, C55 | Panasonic EEH-ZA1E101XP (D17) | 100 µF 25 V hybrid, 30 mΩ; D6.3 × 7.7 mm | −55 to +105 °C | LCSC C264047 listing; land pattern [CONFIRM] (O36) |
+| U7 | TI TPS62132RGTR (D16; the TPS62133 first drawn here is the 5.0 V version) | 3–17 V in, fixed 3.3 V, 3 A | −40 to +125 °C | SLVSAG7F sec. 5 Device Comparison Table (page 3); TI orderable table |
 | L3 | Coilcraft XFL4020-222MEC | 2.2 µH | −40 to +125 °C ambient | Stage 3 library |
-| R100, R101 | 20 Ω 1% 0603 | — | Chip resistor class −55 to +155 °C [CONFIRM MPN] | Generic, as Stage 3 O22 |
-| C100–C103 | X7R MLCC per sec. 2 | — | X7R −55 to +125 °C [CONFIRM MPN] | Generic |
+| R100, R101 and all resistors | Vishay CRCW e3, 1 % (D18), e.g. CRCW060320R0FKEA | — | −55 to +155 °C | Vishay doc 20035, page 1 (`hardware/datasheets/vishay/CRCW-e3.pdf`) |
+| C100–C103 and unrated small-signal capacitors | X7R 50 V 0603 MLCC (D18) | — | X7R −55 to +125 °C | Order codes [CONFIRM] at the JLC BOM match (O37) |
 | J1–J6, TP1–TP27, H1–H4 | Copper pads and holes | — | No part | KiCad 9 stock footprints |
 
 ### Fuse checks against Stage 2
@@ -134,7 +144,7 @@ The fuse footprint `VayuAxisTB:Eaton_CP6125L` lives in `hardware/kicad/vayu-axis
 
 ## 4. Stage 3 library change found by this board
 
-The first TB-1 ERC run found 2 errors. TPS62133 pins 1, 2 and 3 (all SW) were typed as power outputs, so tying them together read as three drivers on one net.
+The first TB-1 ERC run found 2 errors. TPS6213x pins 1, 2 and 3 (all SW) were typed as power outputs, so tying them together read as three drivers on one net.
 
 The same pattern was in two other parts:
 
@@ -199,7 +209,7 @@ At TB-1 I recommended heavy copper without checking it against the fine-pitch pa
 |---|---|
 | 0.20 mm | LM5177 (DCP), TPS48110 (DGX), LM5156 (DSS) |
 | 0.25 mm | LM74800 (DRR) |
-| 0.26 mm | TPS62133 (RGT) |
+| 0.26 mm | TPS62132 (RGT) |
 
 Fabricators quote about 10 mil (0.25 mm) minimum spacing for 3 oz outer copper, and JLC lists only 1 and 2 oz for outer layers. Copper weight applies to a whole layer, so the board cannot carry 100 µm under the fuse and 0.20 mm gaps under the controllers. You chose to keep 2 oz outer and test the fuse on the bench (**D15**, 14 December 2026):
 
@@ -266,7 +276,7 @@ The gate runs are longer than ideal: the two half-bridges are 30 mm apart becaus
 | KiCad DRC, all severities, with schematic parity | 0 violations, 0 parity issues; 365 unconnected (routing) |
 | Stage 2 sheet with the edited `schlib.py` | Netlist identical to the committed one |
 
-## 9. Waiting for you at TB-2
+## 9. Waiting for you at TB-2 (approved 14 December 2026)
 
 1. **Approval of TB-2:** the stack-up, rules and placement above.
 2. **JLC questions (O35)**, to send with the quote request:
@@ -274,6 +284,176 @@ The gate runs are longer than ideal: the two half-bridges are 30 mm apart becaus
    - (b) Which 4-layer, 1.6 mm stack-up do you offer with 2 oz outer and 1 oz inner?
    - (c) What are your minimum via and annular-ring rules for 2 oz?
 3. **Still open from TB-1:** the KEMET A780 datasheet (O33) and the Eaton public datasheet (O32).
+
+
+## 10. TB-3: routing and copper
+
+**Gate status, TB-3.** KiCad DRC on the routed board, with schematic parity:
+
+```
+** Found 0 DRC violations **
+** Found 0 unconnected pads **
+Found 0 schematic parity issues
+passed   tbroute   pour coverage 61 of 61 high-current pads
+passed   tbroute   pour integrity: 25 of 25 F.Cu power pours fill as one piece
+```
+
+Full output: `tb3-checks-run-log.txt` (prep, route, finish, DRC and the route report), `tb3-drc-report.txt` and `tb3-route-report.txt`. Renders: `tb3-routed-fcu.png`, `tb3-routed-bcu.png`, `tb3-routed-in2.png` and `tb3-u3-fanout-fcu.png`.
+
+### How the board is routed
+
+`tools/kicad/route_power_tb.py` rebuilds the board from the TB-2 placement script every time, so the routed board always matches the schematic and the placement code:
+
+1. **prep:**
+   - pours the F.Cu power copper and the In1/In2 planes (`tools/kicad/tb_layout.py`) and adds the plane vias;
+   - gives every GND pad its own via to In1;
+   - fans out the pins the router cannot reach;
+   - writes the Specctra DSN.
+2. **route:** Freerouting 1.9.0, 60 passes.
+3. **finish:**
+   - imports the result and puts back the fixed fan-out copper;
+   - removes fan-out vias the router did not use;
+   - pours GND on F.Cu and B.Cu, stitches it and fills every zone.
+
+The router never sees GND: every GND pad already has a via to the solid In1 plane.
+
+| Net class | Track | Clearance (router) | Nets |
+|---|---|---|---|
+| Default | 0.25 mm | 0.22 mm | Signals |
+| HV | 0.25 mm | 0.22 mm | Input, VIN_OR, switch nodes, sense, BANK and their gate drives |
+| GATE | 0.30 mm | 0.22 mm | LO1, HO2, LO2 |
+| POWER | 0.30 mm | 0.22 mm | 3V3_SYS, SW_3V3, 12V_SOM (sense and small loads; the current runs in pours) |
+
+DRC limits stay as set at TB-2: 0.21 mm tracks, zones and vias; 0.20 mm pads. The router works to 0.22 mm because its own geometry lands up to 0.01 mm inside its target. Narrowest track on the board: 0.24 mm.
+
+### Changes made to get a clean route
+
+| Change | Why |
+|---|---|
+| A 2 mm free ring round U1, U2, U3, U5, U6 and U7 in the greedy placement | Passives were placed against the fine-pitch pins and blocked their escape |
+| R50 Kelvin taps moved into the slot between the current pads (Stage 3 library, `tools/stage3_lib.py`; footprint regenerated, 240 checks pass) | Tracks from the old taps touched the current pads |
+| Fixed fan-out patterns: LM74800 (U1, U2) pins 7–12, and LM5177 (U3) pins 27, 29, 31, 32 and 34 | At 0.5 mm pitch a greedy fan-out boxed in two pins of each group. The patterns stagger the vias in two rows, with every via at least 0.645 mm from a passing track centre |
+| Each F.Cu power pour goes to the router as the single pad of a virtual part on its net | Freerouting routed other nets straight through pours given to it as planes or as protected copper, cutting six pours in two |
+| LX1, SW2 and 12V_SOM pours extended over L1 pins 1 and 2 and C55 pin 1 | Those pads were half outside their pour |
+| U7 SS (pin 9) joined to C102 by a fixed 4 mm track through the GND pour | The shortest path; the router could not reach it |
+| **C41 (LM5177 VCC capacitor) moved to the bottom side, over the pin 31 via (D20)** | See below |
+
+### LM5177 VCC capacitor (D20)
+
+U3 pin 31 is VCC, the internal regulator output (LM5177 datasheet p. 5): "Connect a ceramic decoupling capacitor from VCC to PGND." The layout guidance asks to "minimize the current loop path from the VCC, HB1, and HB2 pins through their respective capacitors as these provide the high instantaneous current" (sec. 10.1.2, p. 49).
+
+The TB-2 placement had both VCC capacitors, C41 and C42, by the bottom pin row, about 11 mm from pin 31. Routed, that loop would have run over 20 mm through a via. On the top side there is no room within 3 mm of pins 30/31: the bootstrap capacitors C46 and C47 and the four gate-drive vias fill it.
+
+C41 therefore sits on B.Cu directly over the pin 31 via. The VCC loop is now:
+
+- pin 31;
+- 2.2 mm of track to the via;
+- a 0.4 mm B.Cu track to C41;
+- C41's own GND via, 1.2 mm from its pad.
+
+C42 stays by the bottom row, where pins 6 and 10–12 strap to VCC. C41 is the only bottom-side part and is fitted by hand (TB-4). The bring-up plan checks VCC at C41 (B3a and B9a in docs/02c-power-tb-bringup.md).
+
+Whether two 10 µF 10 V X7R 0805 capacitors give the 10 µF minimum effective capacitance at 5 V (datasheet p. 7) depends on the chosen part's DC-bias curve: O38.
+
+### Gate drive: below the TB-2 rule (D21)
+
+TB-2 set gate drives at 0.5 mm, routed on F.Cu as a pair with their return over In1 (LM5177 sec. 10.1.2). The routed board does not meet that rule:
+
+- Gate tracks are 0.25–0.30 mm. A 0.5 mm track cannot leave a 0.5 mm-pitch pin; the pin stubs are 0.25 mm.
+- HO1, LO1, HO2 and LO2 leave U3 through vias and run on B.Cu. B.Cu's nearest plane is In2 (VIN_OR and 12V_SOM, with GND elsewhere), not the In1 GND plane.
+- The router does not pair a gate with its return.
+
+The cause is placement. The half-bridges sit 15–18 mm from U3, with the SW1/SW2 pours and C46/C47 between them and the pins. For a bench board that measures loop stability, hold-up and switch-over, I accept this. Switching edges and ringing are measured at T3 and B9a.
+
+The main board (Stage 5) must put Q10–Q13 within about 10 mm of U3, so that the gates run on F.Cu over In1 beside SW or PGND. That is a placement rule for Stage 5, not a change to this board.
+
+### Copper for the FETs
+
+Stage 2 sec. 6 assumes the datasheet RθJA of 50 °C/W, about 6 cm² of 2 oz copper per FET. The F.Cu copper on each drain tab, from the routed board:
+
+| FET | Drain net | F.Cu on the tab | Also on the drain |
+|---|---|---|---|
+| Q1, Q3 | VIN_A_F, VIN_B_F | 1.25 cm² | — |
+| Q2, Q4 | VIN_OR | 1.8–1.9 cm² | In2 VIN_OR plane, 47.5 cm², 75 vias |
+| Q10 | VIN_OR | 2.0 cm² | Same plane |
+| Q11 | SW1 | 0.69 cm² | — |
+| Q12 | 12V_SOM | 2.8 cm² | In2 12V_SOM plane, 37.1 cm², 44 vias |
+| Q13 | SW2 | 0.35 cm² | — |
+| Q30 | BANK | 0.57 cm² | In2 BANK plane, 21.6 cm², 8 vias |
+| Q31 | VIN_OR | 0.35 cm² | VIN_OR plane |
+| Q20 | SW_CH | none (charger, 5 W) | — |
+
+No FET has 6 cm² of F.Cu on its tab:
+
+- Q2, Q4, Q10 and Q12 are tied to large In2 planes through vias, which spreads the heat.
+- The switch-node pours (Q11, Q13) are kept small on purpose, because switch-node area radiates (LM5177 sec. 10.1.1).
+- Q1/Q3 (input OR-ing) and Q13 are the parts to watch.
+
+B10 in the bring-up plan measures every FET's case rise at 9 V and 60 W and checks Tj against 125 °C at +85 °C. That turns the 6 cm² assumption into a measured number for Stage 5 (O39).
+
+### Spacing between VIN and the 46 V bank
+
+BANK (46.3 V) and VIN (up to 36 V, 40 V in the over-voltage test) are never more than 100 V apart, and DRC holds every gap on the board to at least 0.21 mm (0.20 mm inside TI land patterns). D19 takes IPC-2221B Table 6-1 B4 (coated, 31–100 V) at 0.13 mm [CONFIRM: that JLC's mask qualifies as B4]. So 0.20 mm is the governing gap and meets it. Pours keep 0.3 mm from other nets.
+
+This is a bench-board rule only. The main board returns to the IEC 62368-1 / IEC 61010-1 spacing (D19).
+
+### Other findings
+
+- One BANK F.Cu pour (the strip at local 98.4, 98.6) has no room for a plane via. It connects to BANK through its pads on F.Cu; the 0 unconnected result and pour integrity confirm it.
+- R44's reference label has no clear silk spot and is on the assembly (Fab) layer only.
+- Freerouting does not give the same result on every run (one of three runs left one connection open). The board in the repository is the one the checks above ran on. A re-run must pass the same checks before it replaces it.
+
+## 11. TB-4: BOM and fabrication package
+
+**Gate status, TB-4.** The BOM temperature gate passes; the fabrication files are generated from the TB-3 board:
+
+```
+passed   tbbom     temperature gate: 67 of 67 lines rated to -40 C or below
+passed   tbfab     16 Gerber and drill files in hardware/fab/vayu-axis-power-tb-A0/vayu-axis-power-tb-A0-gerbers.zip
+passed   tbfab     CPL: 115 placements for 115 BOM parts, written to hardware/fab/vayu-axis-power-tb-A0/vayu-axis-power-tb-A0-cpl.csv
+```
+
+Full output: `tb4-fab-run-log.txt` and `tb4-part-changes-run-log.txt`.
+
+### BOM (`hardware/kicad/vayu-axis-power-tb/bom/vayu-axis-power-tb-bom.csv`)
+
+- 67 lines, 115 parts. Every line carries its temperature range and its source, and all 67 are rated to −40 °C or below.
+- Part changes made at TB-4: D16 (TPS62132), D17 (hybrid capacitors) and D18 (CRCW resistors and X7R 50 V capacitors). See sec. 3 and docs/06-open-items.md.
+- 28 lines still carry [CONFIRM]: an order code, a datasheet or a land pattern (listed by the BOM script). None of them changes the board; all must be closed before the order.
+
+### Cost (O37)
+
+| Quantity | Per board, priced lines | Coverage |
+|---|---|---|
+| 100 boards | Rs 2,931 | 10 of 67 lines, 20 of 115 parts |
+| 1,000 boards | Rs 2,809 | Same |
+
+Only 10 lines have an LCSC price so far, so these figures are a floor, not an estimate of the board. The planning rate is Rs 96.5 per USD [CONFIRM]. JLC's quote prices the rest.
+
+### Fabrication package (`hardware/fab/vayu-axis-power-tb-A0/`)
+
+| File | Content |
+|---|---|
+| `vayu-axis-power-tb-A0-gerbers.zip` | Gerber X2 for 11 layers, Excellon plated and non-plated drill, drill maps, job file |
+| `vayu-axis-power-tb-A0-cpl.csv` | JLC placement file, 115 parts; C41 is the only bottom-side row |
+| `vayu-axis-power-tb-A0-bom-jlc.csv` | JLC BOM, 67 lines, 10 with an LCSC number |
+| `fab-notes.md` | Stack-up, copper, finish, via tenting, and the checks to make before ordering |
+
+Assembly: order top-side assembly only and fit C41 by hand (D20). Also hand-fit the lugs, the bank capacitors and the fuses if JLC does not stock them.
+
+## 12. Waiting for you at TB-3 and TB-4
+
+1. **Approval of TB-3 and TB-4,** including two deviations:
+   - D20: C41 on the bottom side, fitted by hand.
+   - D21: gate drives below the TB-2 rule on this board, and a Stage 5 placement rule to fix it on the main board.
+2. **Before the order** (none blocks approval):
+   - O35: the JLC questions.
+   - O33 and O36: hybrid capacitor land patterns.
+   - O32: the Eaton public datasheet.
+   - O37: prices.
+   - O38: the C41/C42 DC-bias check.
+   - The rotation check in JLC's assembly preview.
+3. **Board count:** five assembled boards (docs/02c-power-tb-bringup.md sec. 8).
 
 ---
 

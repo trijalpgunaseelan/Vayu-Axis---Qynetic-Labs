@@ -146,14 +146,14 @@ part(mpn="TPS56637RPAR", sym="TPS56637", mfr="TI", func="12 V to 5V and 3V3_M2 b
      land_src="Vayu Ultra footprint built from TI drawing 4224047/A (RPA0010A); re-checked here against the same drawing", body=None,
      temp=(-40, 150, "TJ (op temp, orderable TPS56637RPAR)", "TPS56637RPAR"), alt="TPS566238 [CONFIRM]")
 
-part(mpn="TPS62133RGTR", sym="TPS62133", mfr="TI", func="12 V to 3V3_SYS buck, 3 A fixed 3.3 V", ref="U",
+part(mpn="TPS62132RGTR", sym="TPS62132", mfr="TI", func="12 V to 3V3_SYS buck, 3 A fixed 3.3 V (SLVSAG7F sec. 5: TPS62132 is 3.3 V, TPS62133 is 5.0 V)", ref="U",
      ds=DS + "ti/TPS62133.pdf", pin_src="SLVSAG7F Table 6-1", fp_name="TI_RGT0016C_VQFN-16_3x3mm_P0.5mm_EP1.68mm",
      pins=[("11", "PVIN", PW), ("12", "PVIN", PW), ("10", "AVIN", PW), ("13", "EN", I), ("7", "FSW", I), ("8", "DEF", I),
            ("9", "SS/TR", P), ("6", "AGND", PW), ("15", "PGND", PW), ("16", "PGND", PW), ("17", "PAD", PW),
            ("1", "SW", PO), ("2", "SW", P), ("3", "SW", P), ("14", "VOS", I), ("5", "FB", I), ("4", "PG", OC)], split=11,
      pads=quad((4, 4, 4, 4), 0.5, 2.8, 2.8, 0.6, 0.24) + ep("17", 1.68, 1.68), body=(3.0, 3.0),
-     land_src="RGT0016C EXAMPLE BOARD LAYOUT (TPS62133 datasheet)",
-     temp=(-40, 125, "TA (op temp, orderable TPS62133RGTR)", "TPS62133RGTR"), alt="TPS62133ARGTR [CONFIRM]")
+     land_src="RGT0016C EXAMPLE BOARD LAYOUT (TPS6213x datasheet SLVSAG7F)",
+     temp=(-40, 125, "TA (op temp, orderable TPS62132RGTR)", "TPS62132RGTR"), alt="TPS62132RGTT (250-piece reel, same part)")
 
 part(mpn="TLV75518PDBVR", sym="TLV755P", mfr="TI", func="3V3_SYS to 1V8_SYS LDO, 500 mA", ref="U",
      ds=DS + "ti/TLV755P.pdf", pin_src="SBVS320D Table 4-1 (DBV column)", col=2, fp_name="TI_DBV0005A_SOT-23-5",
@@ -355,7 +355,7 @@ part(mpn="XAL7070-472MEC", sym="Device:L", mfr="Coilcraft", func="TPS56637 induc
      pads=two(4.82, 1.92, 6.50), body=(7.2, 7.5), land_src="XAL7070 Recommended Land Pattern (1.92 x 6.50, 4.82 c-c), body 7.2 x 7.5",
      temp=(-40, 125, "ambient", "Ambient temperature –40°C to +125°C"), alt="XAL7070-332MEC")
 
-part(mpn="XFL4020-222MEC", sym="Device:L", mfr="Coilcraft", func="TPS62133 inductor 2.2 uH [value set in Stage 4]", ref="L",
+part(mpn="XFL4020-222MEC", sym="Device:L", mfr="Coilcraft", func="TPS62132 inductor 2.2 uH [value set in Stage 4]", ref="L",
      ds=DS + "coilcraft/XFL4020.pdf", pin_src="2-terminal", fp_name="Coilcraft_XFL4020",
      pads=two(2.37, 0.98, 3.4), body=(4.0, 4.0), land_src="XFL4020 Recommended Land Pattern (0.98 x 3.4, 2.37 c-c), body 4.0 x 4.0",
      temp=(-40, 125, "ambient", "Ambient temperature –40°C to +125°C"), alt="XFL4020-152MEC")

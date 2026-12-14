@@ -65,7 +65,7 @@ Plotting symbol 'TPS3431' unit 1 to '/w/docs/evidence/stage3/symbols/TPS3431_uni
 Plotting symbol 'TPS3700' unit 1 to '/w/docs/evidence/stage3/symbols/TPS3700_unit1.svg'
 Plotting symbol 'TPS48110-Q1' unit 1 to '/w/docs/evidence/stage3/symbols/TPS48110-Q1_unit1.svg'
 Plotting symbol 'TPS56637' unit 1 to '/w/docs/evidence/stage3/symbols/TPS56637_unit1.svg'
-Plotting symbol 'TPS62133' unit 1 to '/w/docs/evidence/stage3/symbols/TPS62133_unit1.svg'
+Plotting symbol 'TPS62132' unit 1 to '/w/docs/evidence/stage3/symbols/TPS62132_unit1.svg'
 Plotting symbol 'TRS3232E' unit 1 to '/w/docs/evidence/stage3/symbols/TRS3232E_unit1.svg'
 Plotting symbol 'UCC12050' unit 1 to '/w/docs/evidence/stage3/symbols/UCC12050_unit1.svg'
 Plotting symbol 'ZA9368' unit 1 to '/w/docs/evidence/stage3/symbols/ZA9368_unit1.svg'

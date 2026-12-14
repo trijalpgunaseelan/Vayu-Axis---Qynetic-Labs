@@ -1421,7 +1421,7 @@
           (effects
             (font
               (size 1.27 1.27)))))))
-  (symbol "TPS62133"
+  (symbol "TPS62132"
     (pin_names
       (offset 1.016))
     (in_bom yes)
@@ -1431,7 +1431,7 @@
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "TPS62133"
+    (property "Value" "TPS62132"
       (at 0 -17.78 0)
       (effects
         (font
@@ -1446,7 +1446,7 @@
       (effects
         (font
           (size 1.27 1.27)) hide))
-    (symbol "TPS62133_0_1"
+    (symbol "TPS62132_0_1"
       (rectangle
         (start -12.70 15.24)
         (end 12.70 -15.24)
@@ -1455,7 +1455,7 @@
           (type default))
         (fill
           (type background))))
-    (symbol "TPS62133_1_1"
+    (symbol "TPS62132_1_1"
       (pin power_in line
         (at -17.78 12.70 0)
         (length 5.08)

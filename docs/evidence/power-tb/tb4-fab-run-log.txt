@@ -1,0 +1,40 @@
+TB-4 · VAYU AXIS POWER TEST BOARD · CONFIDENTIAL
+TB-4 BOM and fabrication package run, 2026-12-14, from the TB-3 routed board.
+
+$ python3 tools/kicad/gen_power_tb_bom.py
+info     tbbom     67 lines, 115 parts, written to hardware/kicad/vayu-axis-power-tb/bom/vayu-axis-power-tb-bom.csv
+passed   tbbom     temperature gate: 67 of 67 lines rated to -40 C or below
+warning  tbbom     28 lines carry [CONFIRM] (order code, datasheet or part choice): C1 C2; C11 C21 C40; C12 C22 C46 C47 C61; C30 C31 C32; C33 C34 C35 C36; C41 C42; C43; C44; C45; C48; C50 C51 C52 C53; C54 C55; C60; C70; C71; C72; C73; C74; C75; C76; C90; C91; C92; C100; C101; C102; C103; F1 F2
+info     tbbom     priced lines, 100 boards: Rs 2,931 per board (10 of 67 lines, 20 of 115 parts)
+info     tbbom     priced lines, 1k boards: Rs 2,809 per board (10 of 67 lines, 20 of 115 parts)
+warning  tbbom     57 lines unpriced ([CONFIRM], O37): passives, fuses, inductors, sense resistors, TVS, bank, BSC070N10LS5
+
+$ python3 tools/kicad/fab_power_tb.py
+passed   tbfab     16 Gerber and drill files in hardware/fab/vayu-axis-power-tb-A0/vayu-axis-power-tb-A0-gerbers.zip
+passed   tbfab     CPL: 115 placements for 115 BOM parts, written to hardware/fab/vayu-axis-power-tb-A0/vayu-axis-power-tb-A0-cpl.csv
+info     tbfab     JLC BOM: 67 lines, 10 with an LCSC number; the rest are matched in JLC's BOM tool at order (O37), written to hardware/fab/vayu-axis-power-tb-A0/vayu-axis-power-tb-A0-bom-jlc.csv
+passed   tbfab     fab notes written to hardware/fab/vayu-axis-power-tb-A0/fab-notes.md
+info     tbfab     hardware/fab/vayu-axis-power-tb-A0/fab-notes.md 2752 bytes
+info     tbfab     hardware/fab/vayu-axis-power-tb-A0/vayu-axis-power-tb-A0-bom-jlc.csv 5629 bytes
+info     tbfab     hardware/fab/vayu-axis-power-tb-A0/vayu-axis-power-tb-A0-cpl.csv 3766 bytes
+info     tbfab     hardware/fab/vayu-axis-power-tb-A0/vayu-axis-power-tb-A0-gerbers.zip 703844 bytes
+
+$ unzip -l vayu-axis-power-tb-A0-gerbers.zip
+  vayu-axis-power-tb-B_Cu.gbl
+  vayu-axis-power-tb-B_Mask.gbs
+  vayu-axis-power-tb-B_Paste.gbp
+  vayu-axis-power-tb-B_Silkscreen.gbo
+  vayu-axis-power-tb-Edge_Cuts.gm1
+  vayu-axis-power-tb-F_Cu.gtl
+  vayu-axis-power-tb-F_Mask.gts
+  vayu-axis-power-tb-F_Paste.gtp
+  vayu-axis-power-tb-F_Silkscreen.gto
+  vayu-axis-power-tb-In1_Cu.g1
+  vayu-axis-power-tb-In2_Cu.g2
+  vayu-axis-power-tb-NPTH-drl_map.gbr
+  vayu-axis-power-tb-NPTH.drl
+  vayu-axis-power-tb-PTH-drl_map.gbr
+  vayu-axis-power-tb-PTH.drl
+  vayu-axis-power-tb-job.gbrjob
+
+Qynetic Labs Private Limited · qyneticlabs.com · Confidential

@@ -76,13 +76,18 @@ def msd1278():
 
 
 def wsl2512_kelvin():
-    """Two WSL2512 lands (a 3.05, b 3.68, l 1.27) for current (pads 1, 4) and a copper-only sense tap
-    at the inner edge of each land (pads 2, 3), joined to its land by net_tie_pad_groups."""
+    """Two WSL2512 lands (a 3.05, b 3.68, l 1.27) for current (pads 1, 4) and a copper-only sense tap on the inner
+    edge of each land (pads 2, 3), joined to its land by net_tie_pad_groups. Each tap is 0.8 x 0.5 mm: 0.3 mm of it
+    overlaps its land and 0.5 mm stands in the 1.27 mm slot, so the sense trace attaches clear of the land (a trace
+    that touched the land itself would be a CSA-to-SW1 short to KiCad DRC, which exempts only the tied pads). Both
+    taps sit 1.2 mm off centre on the same side, so CSA and CSB leave the slot together as a pair (TB-3, 14 December
+    2026; Vishay WSL datasheet, 'typical sensing traces' from the inner pad edges)."""
     c = (1.27 + 3.05) / 2
-    tap = 0.5
+    tw, th, ty = 0.8, 0.5, 1.2
+    tx = 1.27 / 2 + 0.3 - tw / 2
     return [fpgen.Pad("1", -c, 0, 3.05, 3.68, rr=0.1), fpgen.Pad("4", c, 0, 3.05, 3.68, rr=0.1),
-            fpgen.Pad("2", -1.27 / 2 - tap / 2, 0, tap, tap, layers=("F.Cu",)),
-            fpgen.Pad("3", 1.27 / 2 + tap / 2, 0, tap, tap, layers=("F.Cu",))]
+            fpgen.Pad("2", -tx, ty, tw, th, layers=("F.Cu",)),
+            fpgen.Pad("3", tx, ty, tw, th, layers=("F.Cu",))]
 
 
 def dqa10():
@@ -139,7 +144,7 @@ GEOM = {
     "Coilcraft_XAL7070": (None, 4.82, (1.92, 6.5), {}),
     "Coilcraft_XFL4020": (None, 2.37, (0.98, 3.4), {}),
     "Coilcraft_MSD1278": (3.5, 8.5, (4.0, 2.0), {}),
-    "Vishay_WSL2512_Kelvin": (None, 4.32, (3.05, 3.68), {"2": (0.5, 0.5)}),
+    "Vishay_WSL2512_Kelvin": (None, 4.32, (3.05, 3.68), {"2": (0.8, 0.5)}),
     "Vishay_WSL2010": (None, 4.70, (1.40, 3.05), {}),
     "TI_RPA0010A_VQFN-HR-10_3x3mm": (0.5, 2.8, (0.6, 0.25), {"6": (0.25, 1.7), "9": (0.4, 2.1)}),
 }

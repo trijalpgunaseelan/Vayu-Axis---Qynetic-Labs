@@ -6,7 +6,7 @@
 The circuit is the Stage 2 power front end (tools/kicad/power_circuit.py, unchanged), with:
 - symbols and footprints from the Stage 3 library (hardware/kicad/lib), so the test board also proves them;
 - M4 ring-lug pads for the two inputs and the 12V_SOM output (no connector drawing needed);
-- TPS62133 3V3_SYS buck for the pull-ups (SLVSAG7F Figure 9-1, Table 9-1);
+- TPS62132 3V3_SYS buck for the pull-ups (SLVSAG7F Figure 9-1, Table 9-1);
 - a loop-injection resistor at the top of each feedback divider, with test points either side;
 - test pads on every node the bring-up plan measures (docs/02b-power-test-board.md).
 
@@ -69,12 +69,16 @@ FP = {"LM74800": V + "TI_DRR0012E_WSON-12_3x3mm_P0.5mm_EP1.3x2.5mm",
       "R50": V + "Vishay_WSL2512_Kelvin", "R75": V + "Vishay_WSL2010",
       # Vishay 150 RMI 16 x 31: lead 0.8 mm, F 7.5 mm (doc 28323 dimensions table); KiCad stock D16 P7.50 drill 1.2 mm
       "CBANK": "Capacitor_THT:CP_Radial_D16.0mm_P7.50mm",
-      # KEMET A780 case size not yet read from a datasheet: placeholder, TB-2 blocker (O33)
-      "CHYB": "Capacitor_SMD:CP_Elec_10x10.5",
+      # KEMET A780MS107M1JLAV030: D10 x L12.7 mm SMD can (LCSC C3275652 listing, D17); KiCad stock 10 x 12.6 land
+      # until the KEMET land pattern is read from the datasheet (O33)
+      "CHYB": "Capacitor_SMD:CP_Elec_10x12.6",
+      # Panasonic EEH-ZA1E101XP: D6.3 x L7.7 mm SMD can (LCSC C264047 listing, D17); KiCad stock land [CONFIRM O36]
+      "COUT": "Capacitor_SMD:CP_Elec_6.3x7.7",
       "FUSE": "VayuAxisTB:Eaton_CP6125L"}
 MPN = {"R50": "Vishay WSL25124L000FEA", "R75": "Vishay WSL2010R0500FEA",
        "CBANK": "Vishay MAL215058102E3 (150 RMI 1000 uF 63 V 16 x 31)",
-       "CHYB": "KEMET A780MS107M1JLAS030 [CONFIRM datasheet and case size]",
+       "CHYB": "KEMET A780MS107M1JLAV030",
+       "COUT": "Panasonic EEH-ZA1E101XP",
        "FUSE": "Eaton CP6125L20A", "FUSE_V": "20 A 72 V DC"}
 EXTRA = {"FUSE": {"Rating": "20 A, 72 V DC, 500 A DC interrupting (Eaton CP6125L spec Rev C) [CONFIRM public datasheet]"},
          "L1": {}, "L2": {}}
@@ -119,11 +123,11 @@ lug("J6", 440, 260, "GND", "GND out (load)")
 s.add("R100", "Device:R", 163, 330, {"1": "12V_SOM", "2": "FB_TOP_BB"}, "20", R0603, "20 Ohm 1% 0603 [CONFIRM]")
 s.add("R101", "Device:R", 135, 470, {"1": "BANK", "2": "FB_TOP_CH"}, "20", R0603, "20 Ohm 1% 0603 [CONFIRM]")
 
-# 3V3_SYS buck: TPS62133, SLVSAG7F Figure 9-1 and Table 9-1 (page 13); FB to AGND on the fixed version (Table 6-1, page 3)
-s.add("U7", vsym("TPS62133"), 120, 535, {"11": "12V_SOM", "12": "12V_SOM", "10": "12V_SOM", "13": "12V_SOM",
+# 3V3_SYS buck: TPS62132 (the 3.3 V fixed version, SLVSAG7F sec. 5 page 3), SLVSAG7F Figure 9-1 and Table 9-1 (page 13); FB to AGND on the fixed version (Table 6-1, page 3)
+s.add("U7", vsym("TPS62132"), 120, 535, {"11": "12V_SOM", "12": "12V_SOM", "10": "12V_SOM", "13": "12V_SOM",
                                         "7": "GND", "8": "GND", "9": "SS_3V3", "6": "GND", "15": "GND", "16": "GND", "17": "GND",
                                         "1": "SW_3V3", "2": "SW_3V3", "3": "SW_3V3", "14": "3V3_SYS", "5": "GND", "4": "PG_3V3"},
-      "TPS62133", V + "TI_RGT0016C_VQFN-16_3x3mm_P0.5mm_EP1.68mm", "TI TPS62133RGTR")
+      "TPS62132", V + "TI_RGT0016C_VQFN-16_3x3mm_P0.5mm_EP1.68mm", "TI TPS62132RGTR")
 s.add("C100", "Device:C", 70, 515, {"1": "12V_SOM", "2": "GND"}, "10u 25V X7R", C1210, "10 uF 25 V X7R 1210 [CONFIRM]")
 s.add("C101", "Device:C", 82, 515, {"1": "12V_SOM", "2": "GND"}, "100n 25V", C0603, "100 nF 25 V X7R 0603 [CONFIRM]")
 s.add("C102", "Device:C", 82, 555, {"1": "SS_3V3", "2": "GND"}, "3n3 25V", C0603, "3.3 nF 25 V X7R 0603 [CONFIRM]")

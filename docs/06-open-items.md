@@ -2,7 +2,7 @@ OPEN ITEMS · VAYU AXIS REV A0 · CONFIDENTIAL
 
 # Vayu Axis: decisions, risks and open items
 
-Last updated: 14 December 2026 (Stage 3, D14; power test board TB-2). Each item names who must answer it.
+Last updated: 14 December 2026 (Stage 3, D14; power test board TB-3 to TB-5, D16 to D21, O38, O39). Each item names who must answer it.
 
 ## 1. Decisions
 
@@ -23,6 +23,12 @@ Last updated: 14 December 2026 (Stage 3, D14; power test board TB-2). Each item 
 | D13 | Derating policy for steady state, transient and temperature as written in docs/02-power-front-end.md sec. 7 | **Decided** 13 December 2026 | Trijal |
 | D14 | No active part rated below +105 °C. Six +85 °C parts replaced: TPS25940-Q1, TRS3232E-Q1, TCA9539-Q1, MCP7940N-E, LMKDB1104 with a 105 °C HCSL oscillator, and PCA9306-Q1 + TPS2553-Q1 + TPD4E05U06 for HDMI (docs/03-library.md sec. 4). Exception: MSD1278 inductor at derated current | **Decided** 14 December 2026 | Trijal |
 | D15 | Power test board: 2 oz outer copper; the Eaton CP6125L20A runs outside its 100 µm land condition and is tested on the bench only (temperature rise at 8 A and 20 A). Heavy copper is not possible with the 0.20 mm pad gaps of the LM5177, TPS48110 and LM5156 land patterns (docs/02b-power-test-board.md sec. 8) | **Decided** 14 December 2026 | Trijal |
+| D16 | 3V3_SYS buck is the TPS62132RGTR, not the TPS62133RGTR. Error found in TB-4: SLVSAG7F sec. 5 Device Comparison Table (page 3) lists the TPS62132 at 3.3 V and the TPS62133 at 5.0 V, so the old part would have put 5 V on 3V3_SYS. Same package, pins and land pattern; TI orderable table gives −40 to +125 °C | **Decided** 14 December 2026 (autonomous, under "take decisions which is best for my products") | Qynetic; Trijal to ratify |
+| D17 | Test-board hybrid capacitors: C30–C32 KEMET A780MS107M1JLAV030 (100 µF 63 V polymer, −55 to +125 °C, LCSC C3275652); C54/C55 Panasonic EEH-ZA1E101XP (100 µF 25 V hybrid, 30 mΩ, −55 to +105 °C, LCSC C264047). Stage 2 values unchanged; land patterns [CONFIRM] (O33, O36) | **Decided** 14 December 2026 (autonomous) | Qynetic; Trijal to ratify |
+| D18 | Unrated small-signal capacitors on the test board are X7R 50 V 0603 (−55 to +125 °C); resistors are Vishay CRCW e3 1 % (−55 to +155 °C, doc 20035 page 1) | **Decided** 14 December 2026 (autonomous) | Qynetic |
+| D19 | Test-board spacing: 0.21 mm minimum between tracks, zones and vias of any voltage (0.20 mm between pads inside the TI land patterns; the router works to 0.22 mm), 0.3 mm from pours to other nets. Basis: IPC-2221B Table 6-1 B4 (external, permanent polymer coating: solder mask) 0.13 mm at 31–100 V [CONFIRM: that the fabricator's mask qualifies as B4]. Bench use only. The main board is held to IEC 62368-1 / IEC 61010-1 creepage and clearance, which are larger, and the 0.6 mm HV rule returns there | **Decided** 14 December 2026 (autonomous); the main-board rule is unchanged | Qynetic; cert lab for the main board |
+| D20 | Test board: C41 (LM5177 VCC capacitor) on the bottom side over the U3 pin 31 via, fitted by hand. VCC loop: pin, 2.2 mm, via, C41, its own GND via. Basis: LM5177 datasheet p. 5 (VCC pin) and sec. 10.1.2 p. 49 ("minimize the current loop path from the VCC ... pins through their respective capacitors"); no room on the top side within 3 mm of pins 30/31. Bring-up checks VCC at B3a and B9a | **Decided** 14 December 2026 (autonomous, TB-3); approval with TB-3 | Trijal |
+| D21 | Test board: gate drives 0.25–0.30 mm, HO1/LO1/HO2/LO2 through vias on B.Cu, not paired with their return. Below the TB-2 rule and LM5177 sec. 10.1.2 because the half-bridges sit 15–18 mm from U3. Accepted for the bench board; T3 and B9a measure edges and ringing. Main board (Stage 5): Q10–Q13 within about 10 mm of U3, gates on F.Cu over In1 beside SW or PGND | **Decided** 14 December 2026 (autonomous, TB-3); approval with TB-3 | Trijal |
 | DEV-01 | LM74800-Q1 C-to-A at 85 % (72 V of 85 V abs max) when one input is reversed at −36 V and the other is live at +36 V; fault case only | **Accepted** 13 December 2026 as a miswiring-fault exception (option a) | Trijal |
 
 ## 2. Open items
@@ -61,9 +67,13 @@ Last updated: 14 December 2026 (Stage 3, D14; power test board TB-2). Each item 
 | O30 | Crystals (40 MHz MCP2518FD, 25 MHz PHY, 32.768 kHz RTC) and RTC supercap: −40 °C parts and datasheets | Qynetic (Stage 4), Trijal downloads | Stage 3 gate |
 | O31 | ~~Copper weight for the test board~~: closed by D15 (2 oz outer, fuse on the bench only). Main board: 2 oz outer as Stage 2 already needs; the fuse choice is O20 | — | — |
 | O32 | Eaton CP6125L public datasheet (only the Eaton engineering specification, marked confidential, was found; it is cited but not committed). eaton.com refuses this session. Confirms land pattern, ratings and temperature correction | Trijal: download into `hardware/datasheets/eaton/` | Test board TB-4 BOM; fuse footprint into the Stage 3 library |
-| O33 | KEMET A780MS107M1JLAS030 datasheet: case size and footprint, ESR and ripple, −40 °C figures (search.kemet.com refuses this session) | Trijal: download into `hardware/datasheets/kemet/` | Test board TB-2 placement |
+| O33 | KEMET A780MS107M1JLAV030 (D17; the earlier JLAS030 suffix is superseded) datasheet: footprint for the D10 × L12.7 case (placed on `CP_Elec_10x12.6`), ESR and ripple at −40 °C. The LCSC copy gives the series ratings; search.kemet.com refuses this session | Trijal: download into `hardware/datasheets/kemet/` | Test board fab release (land pattern) |
 | O34 | Fuse interrupting rating 500 A at 72 V DC: acceptable with an installation rule (supply prospective short-circuit current ≤ 500 A, or an upstream breaker)? | Cert lab; Trijal for the manual | Main board fuse choice, installation manual |
 | O35 | JLC, for the power test board quote: (a) 0.20 mm pad gaps in 2 oz outer copper (TI LM5177, TPS48110, LM5156 land patterns; JLC's 2 oz note says more than 8 mil); (b) the 4-layer 1.6 mm stack-up with 2 oz outer, 1 oz inner; (c) via and annular-ring minimums for 2 oz | Trijal: ask JLC with the quote | Test board TB-4 fab package; same answer applies to the main board |
+| O36 | Panasonic EEH-ZA1E101XP datasheet (C54/C55, D17): land pattern for the D6.3 × 7.7 case (placed on `CP_Elec_6.3x7.7`) and ripple at 105 °C | Trijal: download into `hardware/datasheets/panasonic/` | Test board fab release (land pattern) |
+| O37 | Prices and LCSC codes for 57 of 67 BOM lines (10 priced from LCSC on 14 December 2026; see `docs/02b-power-test-board.md` sec. 11). Planning rate Rs 96.5 per USD [CONFIRM] | Trijal: JLC/LCSC quote with the BOM | Test board cost estimate only, not the build |
+| O38 | LM5177 VCC capacitance: the datasheet asks for at least 10 µF effective (p. 7, C(VCC)). C41 + C42 are 2 × 10 µF 10 V X7R 0805; at 5 V DC bias each may give about half its rating [CONFIRM from the chosen part's DC-bias curve]. If the pair falls below 10 µF, change C41 to a 22 µF 10 V X7R 0805 (same land pattern) [CONFIRM availability] | Trijal: maker's DC-bias data at order | Test board VCC stability; carry to the main board |
+| O39 | FET drain copper on the test board: 0.35–2.8 cm² of F.Cu per drain tab against the 6 cm² Stage 2 assumed (docs/02b-power-test-board.md sec. 10); Q2, Q4, Q10, Q12 also reach In2 planes through vias. Bring-up B10 measures case rise at 9 V, 60 W | Qynetic: bench measurement (B10) | Sets the Stage 5 copper rule per FET |
 
 ## 3. Top risks
 
@@ -77,5 +87,6 @@ Last updated: 14 December 2026 (Stage 3, D14; power test board TB-2). Each item 
 | Surge level 1 kV demanded by the cert lab | On-board TVS and FETs over-stressed | External protector (D12), or a DO-218AB TVS with more board area |
 | Board air above +105 °C at +85 °C outside | Even D14 parts past rating | Stage 9 thermal model gives board-air temperature; D14 parts give 20 °C margin |
 | Switch-over gap to hold-up has 0.5 V margin above UVLO | Brown-out on input loss at −40 °C | Measured on the power test board (T4) before main-board layout; more VIN_OR capacitance if needed |
-| 20 A fuse needs 100 µm copper (O31) | Heavier stack-up, cost and lead time on both boards | Decide on the test board first; alternative fuse if heavy copper is not acceptable |
+| 20 A fuse needs 100 µm copper (O31, closed by D15) | Fuse runs warmer than its land condition | Test board measures the rise (docs/02c-power-tb-bringup.md F-1 to F-3); main-board fuse choice is O20 |
 | Hold-up capacitors 33.5 mm tall (O25) | Enclosure height on that side | Stage 5/9 option choice; the test board does not depend on it |
+| Test-board gate drive below the LM5177 layout guidance (D21) | Ringing or slow edges distort the T3 loop measurement | Edges measured at B9a/T3; Stage 5 places the FETs next to the controller |

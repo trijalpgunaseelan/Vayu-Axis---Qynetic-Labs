@@ -80,7 +80,7 @@ Temperature ranges come from the orderable-part table, or the stated operating r
 | WSL25124L000FEA | Buck-boost current sense 4 mOhm, Kelvin | `Vishay_WSL2512_Kelvin` | −65 to +170 | WSLP25124L000FEA [CONFIRM] |
 | WSL2010R0500FEA | SEPIC current sense 50 mOhm | `Vishay_WSL2010` | −65 to +170 | WSL2010R0500FEB |
 | TPS56637RPAR | 12 V to 5V and 3V3_M2 bucks, 6 A (x3) | `TI_RPA0010A_VQFN-HR-10_3x3mm` | −40 to +150 | TPS566238 [CONFIRM] |
-| TPS62133RGTR | 12 V to 3V3_SYS buck, 3 A fixed 3.3 V | `TI_RGT0016C_VQFN-16_3x3mm_P0.5mm_EP1.68mm` | −40 to +125 | TPS62133ARGTR [CONFIRM] |
+| TPS62132RGTR | 12 V to 3V3_SYS buck, 3 A fixed 3.3 V (corrected 14 December 2026, D16: the TPS62133 is the 5.0 V version, SLVSAG7F section 5) | `TI_RGT0016C_VQFN-16_3x3mm_P0.5mm_EP1.68mm` | −40 to +125 | TPS62132RGTT (250-piece reel, same part) |
 | TLV75518PDBVR | 3V3_SYS to 1V8_SYS LDO, 500 mA | `TI_DBV0005A_SOT-23-5` | −40 to +125 | TLV75718PDBVR [CONFIRM] |
 | TPS25940AQRVCRQ1 | eFuse per M.2 slot and USB VBUS (x6); D14 replaces TPS25940ARVCR (85 °C) | `TI_RVC0020A_WQFN-20_3x4mm_P0.5mm_EP1.6x2.6mm` | −40 to +125 | TPS25940LQRVCRQ1 (latch-off) |
 | TPS3431SDRBR | External watchdog | `TI_DRB0008A_VSON-8_3x3mm_P0.65mm_EP1.5x1.75mm` | −40 to +125 | TPS3430 [CONFIRM] |
@@ -105,7 +105,7 @@ Temperature ranges come from the orderable-part table, or the stated operating r
 | TPD4E05U06DQAR | 4-channel ESD: USB 3 SuperSpeed pairs, HDMI TMDS (x2) and HDMI DDC/HPD/CEC (x1) | `TI_DQA0010A_USON-10_1x2.5mm_P0.5mm` | −40 to +125 | TPD4E1U06DCKR [CONFIRM] |
 | TPD2E2U06DRLR | 2-channel ESD, USB 2.0 and misc lines | `TI_DRL0005A_SOT-5X3` | −40 to +125 | TPD2E2U06DCKR (SC70) |
 | XAL7070-472MEC | TPS56637 inductor 4.7 uH (x3) [value set in Stage 4] | `Coilcraft_XAL7070` | −40 to +125 | XAL7070-332MEC |
-| XFL4020-222MEC | TPS62133 inductor 2.2 uH [value set in Stage 4] | `Coilcraft_XFL4020` | −40 to +125 | XFL4020-152MEC |
+| XFL4020-222MEC | TPS62132 inductor 2.2 uH [value set in Stage 4] | `Coilcraft_XFL4020` | −40 to +125 | XFL4020-152MEC |
 
 KiCad stock symbols used: Device:L, Device:L_Coupled, Device:R, Device:R_Shunt, Device:D_TVS and Device:D_Schottky. I read their pin numbers from the KiCad 9.0.9 library:
 
@@ -121,7 +121,7 @@ Notes on individual footprints:
 - **TI_RVC0020A.** Rebuilt from TI drawing 4219150/B in the TPS25940-Q1 datasheet, which shows pin 1 top-left (rev A in the TPS25940 datasheet drew the same land pattern turned 90°). Pad sizes, pitch and the 1.6 × 2.6 mm thermal pad are unchanged.
 - **TI_REX0028A (LMKDB1104).** From TI drawing 4229744/A, page 148: 28 pads 0.6 × 0.2 mm at 0.4 mm pitch, rows 3.8 mm centre to centre, 2.6 mm square thermal pad. Checked on the rendered drawing as well as the text.
 - **TI_DCU0008A (PCA9306-Q1).** From TI drawing 4225266/A, page 28: 0.85 × 0.3 mm pads at 0.5 mm pitch, rows 3.1 mm centre to centre, checked on the rendered drawing.
-- **Vishay_WSL2512_Kelvin.** Two WSL2512 lands carry the current (pads 1 and 4). A copper-only sense tap sits at the inner edge of each land (pads 2 and 3), where Vishay's sensing-trace guidance places it. Each tap is tied to its land with `net_tie_pad_groups`, so DRC accepts the copper join and the schematic keeps separate sense nets.
+- **Vishay_WSL2512_Kelvin.** Two WSL2512 lands carry the current (pads 1 and 4). A copper-only sense tap sits at the inner edge of each land (pads 2 and 3), where Vishay's sensing-trace guidance places it. Each tap is tied to its land with `net_tie_pad_groups`, so DRC accepts the copper join and the schematic keeps separate sense nets. **Changed 14 December 2026 (TB-3):** the taps were 0.5 × 0.5 mm and lay wholly inside the lands, so any sense trace also touched the land. KiCad's net-tie exemption covers the tied pads, not tracks, and DRC reported a CSA-to-SW1 short. Each tap is now 0.8 × 0.5 mm. 0.3 mm of it overlaps its land and 0.5 mm stands in the 1.27 mm slot. Both taps sit 1.2 mm off centre on the same side, so CSA and CSB leave the slot as a pair with 0.25 mm to the lands. Check C now expects 0.8 × 0.5 mm for pads 2 and 3; Stage 3 reruns at 240 passed.
 - **TI_DRB0008A.** The core thermal pad only (1.5 × 1.75 mm). TI's drawing adds side tabs, which I left out because the TPS3431 thermal pad carries no current.
 
 ## 4. D14: no active part below +105 °C
@@ -145,7 +145,7 @@ The superseded datasheets are in `archive/datasheets-superseded/`, and the super
 
 ### Pin types for repeated pins (14 December 2026, found by the power test board ERC)
 
-TPS62133 SW (pins 1–3), TPS25940-Q1 OUT (pins 4–8) and TPS27S100A OUT (pins 5–7) had every repeated pin typed as a power output. Tied together, KiCad ERC reads that as several drivers on one net. Now the first pin of each group is a power output and the rest are passive. Pin numbers, names and footprints are unchanged. After the fix: `warning  stage3    240 checks passed, 0 failed`. Details: docs/02b-power-test-board.md sec. 4.
+TPS62132 SW (pins 1–3), TPS25940-Q1 OUT (pins 4–8) and TPS27S100A OUT (pins 5–7) had every repeated pin typed as a power output. Tied together, KiCad ERC reads that as several drivers on one net. Now the first pin of each group is a power output and the rest are passive. Pin numbers, names and footprints are unchanged. After the fix: `warning  stage3    240 checks passed, 0 failed`. Details: docs/02b-power-test-board.md sec. 4.
 
 ## 5. Parts blocked
 

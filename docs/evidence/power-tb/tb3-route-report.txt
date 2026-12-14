@@ -1,0 +1,25 @@
+passed   tbroute   pour coverage 61 of 61 high-current pads
+passed   tbroute   pour integrity: 25 of 25 F.Cu power pours fill as one piece
+info     tbroute   filled copper area, cm2 (net, layer)
+           /BANK        F.Cu       1.57
+           /BANK        In2.Cu    21.55
+           /LX1         F.Cu       0.81
+           /MID_A       F.Cu       0.49
+           /MID_B       F.Cu       0.49
+           /SRC_DMP     F.Cu       0.38
+           /SW1         F.Cu       0.91
+           /SW2         F.Cu       1.10
+           /VIN_A_F     F.Cu       1.68
+           /VIN_A_T     F.Cu       1.73
+           /VIN_B_F     F.Cu       1.68
+           /VIN_B_T     F.Cu       1.73
+           12V_SOM      F.Cu       3.35
+           12V_SOM      In2.Cu    37.17
+           GND          B.Cu     171.80
+           GND          F.Cu     139.28
+           GND          In1.Cu   176.71
+           GND          In2.Cu    65.30
+           VIN_OR       F.Cu       6.02
+           VIN_OR       In2.Cu    47.53
+info     tbroute   vias per net: GND 1036, VIN_OR 75, 12V_SOM 44, /BANK 8, /VCC_BB 4, /VS_A 3, /HG_A 3, /G_DMP 3, /VS_B 2, /SS_CH 2, /BST_DMP 2, /G_DV 2
+info     tbroute   narrowest track per net class, mm: Default 0.25, GATE 0.25, HV 0.25, POWER 0.24

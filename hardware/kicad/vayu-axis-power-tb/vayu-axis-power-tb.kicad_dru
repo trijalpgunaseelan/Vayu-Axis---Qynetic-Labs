@@ -11,7 +11,12 @@
 #     just under 8 mil (0.2032 mm). Clearance is set to 0.20 mm so those pads pass; JLC must confirm it
 #     etches 0.20 mm gaps in 2 oz before TB-4 (open item O35). Tracks and zones are held to 0.21 mm.
 #   - Via 0.6 / 0.3 mm and copper-to-edge 0.5 mm: conservative for 2 oz [CONFIRM against JLC 2 oz via rules].
-#  Creepage between the 46 V BANK / 9-36 V input nets and the rest is checked at TB-3 (routing gate).
+#  TB-3, decision D19: nets that can exceed 30 V (inputs to 36 V, TVS clamp, 46 V bank, SEPIC switch node) are
+#   net class HV. Every track and pour is under solder mask, so IPC-2221B Table 6-1 column B4 (external, with
+#   permanent polymer coating) applies: 0.13 mm for 31-100 V [CONFIRM against the purchased standard; not
+#   available here]. The 0.21 mm track minimum covers it. Pours keep 0.3 mm as etching margin in 2 oz.
+#   Bare pad to bare pad is set by the vendor land patterns. The main board is held to its product standard
+#   (IEC 62368-1 / IEC 61010-1 creepage), not to this rule.
 #  KiCad resolves clearance from the LAST matching rule.
 # =============================================================================
 
@@ -31,3 +36,7 @@
 
 (rule "copper to edge"
 	(constraint edge_clearance (min 0.5mm)))
+
+(rule "pours keep 0.3 mm from other nets (margin for 2 oz etching; D19)"
+	(condition "A.Type == 'Zone' && A.Net != B.Net")
+	(constraint clearance (min 0.3mm)))

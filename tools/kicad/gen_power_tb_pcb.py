@@ -17,6 +17,9 @@ from pathlib import Path
 
 import pcbnew
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import tb_layout  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[2]
 PRJ = ROOT / "hardware" / "kicad" / "vayu-axis-power-tb"
 NET = ROOT / "docs" / "evidence" / "power-tb" / "tb-kicad-netlist.net"
@@ -25,6 +28,8 @@ MM = 1_000_000
 OX, OY = 100.0, 100.0          # board top-left on the KiCad page
 W, H = 165.0, 112.0            # board size, mm
 SPACE = 1.2                    # mm between courtyards for greedy-placed parts
+RING = 2.0                     # mm kept free round the fine-pitch ICs, for pin escape routing (TB-3)
+RING_ICS = ("U1", "U2", "U3", "U5", "U6", "U7")
 EDGE = 1.0                     # mm from the board edge to any courtyard
 
 # ------------------------------------------------------------ stack-up (O31 decision 14 December 2026: 2 oz outer)
@@ -43,14 +48,15 @@ PLACE = {
     "U1": (43, 22, 0),
     "J3": (8, 49, 0), "J4": (8, 62, 0), "F2": (22, 47, 0), "D2": (22, 55, 0), "Q3": (36, 47, 180), "Q4": (50, 47, 0),
     "U2": (43, 57, 0),
-    # VIN_OR bulk: hybrids, then the ceramics right at the buck half-bridge (hot loop)
+    # VIN_OR bulk: hybrids, then the ceramics upright between the buck FETs: VIN_OR pad up (to the Q10 drain
+    # pour), GND pad down (to the Q11 source pour). Output ceramics the same beside the boost FETs.
     "C30": (69, 10, 90), "C31": (69, 25, 90), "C32": (69, 40, 90),
-    "C33": (86, 5.5, 90), "C34": (86, 10.7, 90), "C35": (86, 15.9, 90), "C36": (86, 21.1, 90),
+    "C33": (77.6, 13.5, 270), "C34": (81.0, 13.5, 270), "C35": (84.4, 13.5, 270), "C36": (87.8, 13.5, 270),
     # LM5177 buck-boost: VIN_OR -> Q10/Q11 -> R50 -> L1 -> Q12/Q13 -> 12V_SOM; U3 under the stage, gate loops about 15 mm
     "Q10": (94, 9, 180), "Q11": (94, 18.5, 0), "R50": (102.5, 13.5, 90), "L1": (113, 13.5, 0), "Q12": (124, 9, 0),
-    "Q13": (124, 18.5, 180), "U3": (109, 25, 90),
-    "C50": (133, 5.5, 0), "C51": (133, 10, 0), "C52": (133, 14.5, 0), "C53": (133, 19, 0),
-    "C54": (146, 10, 0), "C55": (146, 23, 0),
+    "Q13": (124, 18.5, 180), "U3": (109, 29, 90),   # 5 mm below the SW1/SW2 pours so the top pin row can fan out (TB-3)
+    "C50": (129.4, 13.75, 270), "C51": (132.8, 13.75, 270), "C52": (136.2, 13.75, 270), "C53": (139.6, 13.75, 270),
+    "C54": (149, 8, 0), "C55": (149, 22, 0),
     "J5": (157, 42, 0), "J6": (157, 55, 0),
     # hold-up bank, 5 x 16 mm along the bottom edge
     "C80": (46, 101, 0), "C81": (64, 101, 0), "C82": (82, 101, 0), "C83": (100, 101, 0), "C84": (118, 101, 0),
@@ -63,6 +69,11 @@ PLACE = {
     # mounting
     "H1": (4.5, 4.5, 0), "H2": (W - 4.5, 4.5, 0), "H3": (4.5, H - 4.5, 0), "H4": (W - 4.5, H - 4.5, 0),
 }
+# parts on B.Cu: (x, y) of the centre, mounted upright with pad 1 at the bottom (larger y).
+# C41 is the LM5177 VCC capacitor. The datasheet asks for the shortest VCC loop (sec. 10.1.2, p. 49) and the top
+# side round pins 30/31 is taken by C46, C47 and the gate-drive vias, so C41 sits on B.Cu right over the pin 31
+# via (TB-3, 14 December 2026): pin 31, 2.2 mm of track, the via, C41, then GND.
+BACK = {"C41": (108.3, 21.3)}
 # greedy-placed parts whose nets are all large: place next to this part instead
 NEAR = {"C61": "U4", "C70": "U6", "C100": "U7", "C101": "U7", "C103": "L3", "R80": "C84", "C92": "Q30", "R62": "U4",
         "R63": "U4", "R74": "U6", "C40": "U3", "TP7": "R100", "TP8": "R100", "TP14": "R101", "TP15": "R101",
@@ -224,6 +235,8 @@ def main():
         fps[ref] = f
 
     rects, placed = [], set()
+    # greedy-placed parts stay out of the F.Cu power pours (tb_layout.PRE_ROUTE)
+    keep = [(OX + a, OY + c, OX + d, OY + e) for a, c, d, e in tb_layout.keepouts()]
     for ref, (x, y, rot) in PLACE.items():
         f = fps[ref]
         put(f, x, y, rot)
@@ -234,6 +247,16 @@ def main():
             print(f"failed   tbpcb     {ref} fixed position overlaps another courtyard")
         rects.append(r)
         placed.add(ref)
+
+    for ref, (x, y) in BACK.items():
+        f = fps[ref]
+        put(f, x, y, 90)
+        f.Flip(f.GetPosition(), pcbnew.FLIP_DIRECTION_LEFT_RIGHT)
+        if f.FindPadByNumber("1").GetPosition().y < f.FindPadByNumber("2").GetPosition().y:
+            f.SetOrientationDegrees(f.GetOrientationDegrees() + 180)
+        assert f.GetLayer() == pcbnew.B_Cu and f.FindPadByNumber("1").GetPosition().y > f.GetPosition().y
+        placed.add(ref)
+    print(f"info     tbpcb     on B.Cu: {', '.join(BACK)}")
 
     netsize = {}
     for ref, pn in pinnets.items():
@@ -249,6 +272,8 @@ def main():
             if n == "GND" or netsize[n] > BIG:
                 continue
             for r2 in placed:
+                if r2 in BACK:                      # B.Cu parts do not pull the top-side placement
+                    continue
                 for p in fps[r2].Pads():
                     if p.GetNetname() == n:
                         xs.append((p.GetPosition().x / MM - OX, p.GetPosition().y / MM - OY))
@@ -256,6 +281,7 @@ def main():
             return None
         return sum(x for x, _ in xs) / len(xs), sum(y for _, y in xs) / len(xs)
 
+    icr = [crt(fps[u]) for u in RING_ICS if u in fps and u in placed]
     order = [r for r in comps if r not in placed]
     # parts with placed neighbours first, test pads last
     pending = sorted(order, key=lambda r: (r.startswith("TP"), r))
@@ -276,7 +302,8 @@ def main():
                 for rot in (0, 90):
                     put(f, x, y, rot)
                     r = crt(f)
-                    if inside(r) and not overlaps(r, rects, SPACE):
+                    if inside(r) and not overlaps(r, rects, SPACE) and not overlaps(r, keep, 0.3) \
+                            and not overlaps(r, icr, RING):
                         best = (x, y, rot, r)
                         break
                 if best:
@@ -293,7 +320,7 @@ def main():
     if pending:
         print(f"failed   tbpcb     no free spot found for: {' '.join(pending)}")
 
-    fab = place_refs(b, fps)
+    fab = place_refs(b, {r: f for r, f in fps.items() if r not in BACK})   # B.Cu parts keep their own B.Silk labels
     if fab:
         print(f"warning  tbpcb     {len(fab)} reference labels had no clear silk spot and are on F.Fab only: {' '.join(sorted(fab))}")
 
