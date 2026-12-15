@@ -2,7 +2,7 @@ OPEN ITEMS · VAYU AXIS REV A0 · CONFIDENTIAL
 
 # Vayu Axis: decisions, risks and open items
 
-Last updated: 14 December 2026 (Stage 3, D14; power test board TB-3 and TB-4 approved with D20 and D21; O38, O39). Each item names who must answer it.
+Last updated: 15 December 2026 (business case, O47–O55; Stage 3, D14; power test board TB-3 and TB-4 approved with D20 and D21; O38, O39). Each item names who must answer it.
 
 ## 1. Decisions
 
@@ -86,6 +86,15 @@ Last updated: 14 December 2026 (Stage 3, D14; power test board TB-3 and TB-4 app
 | O44 | BR1632A: tab or pin variant code and its drawing (the data sheet covers the bare cell), and the reverse-charge protection the cert lab will accept (diode plus resistor, IEC 62368-1 Annex M). Shipping: lithium metal cell in equipment (UN3091) | Trijal: tab drawing; cert lab: protection scheme | Stage 3 gate (footprint); Stage 4 |
 | O45 | RTC drift at temperature: the 32.768 kHz tuning fork drifts −0.035 ppm/°C² from 25 °C (CM7V data sheet), about −126 ppm (11 s/day) at +85 °C. The MCP7940N trim is static. Linux should keep time by NTP, or GNSS where fitted, and write it back to the RTC | Qynetic firmware | Software plan |
 | O46 | Oscillator start-up checks at bring-up: negative-resistance (series-resistor) test on the DP83867 25 MHz and STM32 LSE crystals at −40 °C, and DSC1001 start-up on the four CAN controllers | Qynetic | EVT bring-up |
+| O47 | FET3588J-C prices at 100 and 1,000 units (8 GB and 16 GB codes) and a written supply commitment of at least 10 years with last-time-buy notice. Drives the margin model (docs/07-business-case.md sec. 5) | Forlinx (SoM vendor), through Trijal | Price decision |
+| O48 | Does the RK3588J DDR controller support inline ECC with the binary DRAM initialiser? Rev A assumes no (docs/07 sec. 2.3) | Rockchip, through Forlinx | ECC claim |
+| O49 | Hailo-8 M.2 ET (HM218B1C2FAE) price at 1,000, lifecycle statement and MTBF | Hailo, through its Indian distributor | Price decision |
+| O50 | BIS: is a 9 to 36 V DC industrial controller an "Automatic Data Processing Machine" under the CRS (IS 13252 Part 1)? | BIS or a BIS-recognised lab | Cert budget |
+| O51 | Written quotes for IEC 61000-6-2/6-4, IEC 62368-1 and the IEC 60068 set; which Indian lab can run the full EN 50155 set | Cert lab (STQC ERTL, SAMEER, TÜV, UL, Intertek) | Cert budget |
+| O52 | Ministry of Power order on imported power-system equipment (2020): does it reach a Chinese-origin SoC inside an Indian-made controller? | Trijal, with a state utility procurement cell | Substation pilot |
+| O53 | Which RDSO specification and approval route applies to an on-board or wayside edge computer | RDSO | Rail pilot |
+| O54 | Toradex Aquila AM69 quote and evaluation kit for the backup variant (inline ECC, 32 TOPS on chip) | Toradex (SoM vendor) | Backup platform |
+| O55 | Competitor workbook did not arrive: re-upload and reconcile with docs/07 sec. 1 | Trijal | Business case |
 
 ## 3. Top risks
 

@@ -1,0 +1,22 @@
+run 2026-12-15T13:20Z
+ok       margin    wrote docs/business/vayu-axis-margin-model-2026-12-15.xlsx
+{
+  "status": "success",
+  "total_errors": 0,
+  "error_summary": {},
+  "total_formulas": 187
+}
+SKU	Volume	Build cost (Rs)	Yield allowance (Rs)	Cost before warranty (Rs)	Price incl. GST (Rs)	Price excl. GST (Rs)	Net revenue (Rs)	Warranty (Rs)	Cost of goods (Rs)	Gross margin (Rs)	Gross margin	Meets target	Lowest price for target, incl. GST (Rs)	Gross margin at Rs 64,999	Local content at Rs 1,09,999	PPP-MII class at Rs 1,09,999	Units to recover NRE (excl. rail and IP)
+Axis 8	100	74097.2	2222.916	76320.116	109999	93219.492	93219.492	1864.39	78184.506	15034.986	0.161	No	155271.96	-0.406	0.351	Class-II	257.147
+Axis 8 AI	100	89844.2	2695.326	92539.526	109999	93219.492	93219.492	1864.39	94403.916	-1184.424	-0.013	No	188270.07	-0.7	0.177	Non-local	Not recovered
+Axis 16 AI	100	99224	2976.72	102200.72	109999	93219.492	93219.492	1864.39	104065.11	-10845.618	-0.116	No	207925.603	-0.875	0.073	Non-local	Not recovered
+Axis 16 AI-2	100	116471	3494.13	119965.13	109999	93219.492	93219.492	1864.39	121829.52	-28610.028	-0.307	No	244066.989	-1.198	-0.101	Non-local	Not recovered
+Axis 8	1000	56278.4	1125.568	57403.968	109999	93219.492	93219.492	1864.39	59268.358	33951.134	0.364	No	116787.383	-0.062	0.474	Class-II	113.875
+Axis 8 AI	1000	69778.4	1395.568	71173.968	109999	93219.492	93219.492	1864.39	73038.358	20181.134	0.216	No	144802.211	-0.312	0.326	Class-II	191.575
+Axis 16 AI	1000	78116	1562.32	79678.32	109999	93219.492	93219.492	1864.39	81542.71	11676.782	0.125	No	162104.168	-0.466	0.235	Class-II	331.102
+Axis 16 AI-2	1000	92516	1850.32	94366.32	109999	93219.492	93219.492	1864.39	96230.71	-3011.218	-0.032	No	191986.651	-0.733	0.087	Non-local	Not recovered
+SKU	Price incl. GST (Rs)	Gross margin at 100	Gross margin at 1,000	Local content at 100	Local content at 1,000	PPP-MII class at 1,000
+Axis 8	119999	0.23	0.416	0.405	0.517	Class-I
+Axis 8 AI	149999	0.252	0.42	0.396	0.506	Class-I
+Axis 16 AI	169999	0.271	0.427	0.4	0.505	Class-I
+Axis 16 AI-2	199999	0.272	0.423	0.395	0.498	Class-II
