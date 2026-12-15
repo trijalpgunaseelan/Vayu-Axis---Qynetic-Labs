@@ -109,6 +109,9 @@ D14_EXCEPT = {
 
 # geometry the drawing states, re-measured from the written file (check C): pitch, row span, signal pad size
 GEOM = {
+    "MicroCrystal_CM7V-T1A_3.2x1.5mm": (None, 2.5, (1.0, 1.8), {}),
+    "Ecliptek_EB2532_3.2x2.5mm": (1.7, 2.1, (1.3, 1.3), {}),
+    "Microchip_CDFN2520-4LD_2.5x2.0mm": (1.55, 1.65, (0.85, 0.65), {}),
     "ST_LQFP32_7x7mm_P0.8mm": (0.8, 8.6, (1.2, 0.45), {}),
     "Infineon_PG-UQFN-32-1_5x5mm_P0.5mm_EP3.6x3.6mm": (0.5, 4.8, (0.7, 0.25), {"33": (3.6, 3.6)}),
     "TI_RGZ0048B_VQFN-48_7x7mm_P0.5mm_EP4.1mm": (0.5, 6.8, (0.6, 0.24), {"49": (4.1, 4.1)}),

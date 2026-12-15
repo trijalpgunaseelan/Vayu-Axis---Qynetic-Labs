@@ -429,6 +429,36 @@ part(mpn="STM32G071KBT3", sym="STM32G071KxT", mfr="ST", func="RS232 UART bridge 
      alt="STM32G071K8T3 (64 KB flash, same pinout)")
 
 
+# =============================================================== clocks and RTC backup, added 15 December 2026 (D24, D25)
+part(mpn="CM7V-T1A 32.768kHz 7.0pF +/-20ppm TB QA [CONFIRM order code]", sym="Device:Crystal", mfr="Micro Crystal",
+     func="32.768 kHz crystal (x2): MCP7940N RTC and STM32G071 LSE", ref="Y",
+     ds=DS + "microcrystal/CM7V-T1A.pdf", pin_src="2-terminal, no polarity", fp_name="MicroCrystal_CM7V-T1A_3.2x1.5mm",
+     pads=two(2.5, 1.0, 1.8), body=(3.2, 1.5),
+     land_src="CM7V-T1A data sheet p1 Recommended Solder Pad: 1.0 / 1.5 / 1.0 x 1.8 (2.5 c-c), package 3.2 x 1.5",
+     temp=(-40, 125, "TB extended operating range, ordering option TB", "TB Extended oper. temp. range -40 to +125°C"),
+     alt="CM8V-T1A (2.0 x 1.2 mm), same electrical options")
+
+part(mpn="EB2532YA18-25.000M TR", sym="Device:Crystal_GND24", mfr="Ecliptek (Abracon)",
+     func="25 MHz crystal, 18 pF, AEC-Q200 (x2), DP83867 reference", ref="Y",
+     ds=DS + "ecliptek/EB2532.pdf", pin_src="EB2532 p3 pin table: 1 crystal, 2 cover/GND, 3 crystal, 4 cover/GND (= KiCad Crystal_GND24)",
+     fp_name="Ecliptek_EB2532_3.2x2.5mm",
+     pads=[Pad(1, -0.85, -1.05, 1.3, 1.3), Pad(2, -0.85, 1.05, 1.3, 1.3), Pad(3, 0.85, 1.05, 1.3, 1.3), Pad(4, 0.85, -1.05, 1.3, 1.3)],
+     body=(2.5, 3.2),
+     land_src="EB2532 p3 Suggested Solder Pad Layout: 4 x 1.30 x 1.30, gaps 0.40 (x) and 0.80 (y); pin numbers from the bottom view, "
+              "mirrored to top view (pin 1 top-left, counter-clockwise)",
+     temp=(-40, 125, "frequency stability option Y", "±30ppm at 25°C, ±50ppm over -40°C to +125°C"),
+     alt="EA2532HA18-25.000M TR (non-automotive EA2532, same pads)")
+
+part(mpn="DSC1001DL5-040.0000", sym="DSC1001", mfr="Microchip", func="40 MHz CMOS MEMS oscillator (x4), one per MCP2518FD OSC1 (D25)", ref="X",
+     ds=DS + "microchip/DSC1001-3-4.pdf", pin_src="DS20005529B Table 3-1 (p7)",
+     fp_name="Microchip_CDFN2520-4LD_2.5x2.0mm",
+     pins=[("4", "VDD", PW), ("1", "STANDBY#", I), ("2", "GND", PW), ("3", "OUT", O)], split=3,
+     pads=[Pad(1, -0.775, -0.825, 0.85, 0.65), Pad(2, -0.775, 0.825, 0.85, 0.65), Pad(3, 0.775, 0.825, 0.85, 0.65),
+           Pad(4, 0.775, -0.825, 0.85, 0.65)], body=(2.0, 2.5),
+     land_src="Microchip drawing CDFN2520-4LD-PL-1 recommended land pattern (p17): 0.85 x 0.65, 0.70 gap, 1.65 row pitch; pin 1 top-left",
+     temp=(-40, 105, "TA, ordering option L", "+105 °C Ordering Option L"), alt="DSC1001DL1-040.0000 (+/-50 ppm)")
+
+
 # =============================================================== parts not built yet (no drawing or datasheet in hand)
 def blocked(mpn, mfr, func, need, who, temp_note="[CONFIRM]"):
     part(mpn=mpn, sym="", mfr=mfr, func=func, ref="", ds="", pin_src="", fp_name="", pads=None, body=None, land_src="",
@@ -446,7 +476,8 @@ blocked("Industrial RJ45 with magnetics (x2)", "Wurth / other", "GbE", "MPN and 
 blocked("USB-A 3.0 stacked, USB-C 2.0, HDMI A, microSD, nano-SIM", "Molex / Hirose / GCT", "Service and user ports",
         "drawings (molex.com, hirose.com return empty/403 to automated download)", "Trijal: download drawings")
 blocked("M.2 Key-M (x2), Key-B, Key-E sockets", "TE", "AI, NVMe, modem, Wi-Fi", "drawings (te.com returns 403); Vayu Ultra has Key-M and Key-E footprints from TE C-2199230", "Trijal: download drawings")
-blocked("Crystals 40 MHz (MCP2518FD), 25 MHz (PHY), 32.768 kHz (RTC); supercap", "TBD", "Clocks and RTC backup",
-        "part choice; makers' sites not reachable", "Qynetic (Stage 4) + Trijal downloads")
+blocked("BR1632A with PCB-pin tabs [CONFIRM tab variant code]", "Panasonic", "RTC backup primary cell, 3 V 120 mAh (D24, replaces supercap)",
+        "tab-variant drawing (pin pitch and tab shape); the BR1632A data sheet covers the bare cell only. Cell rated -40 to +125 degC (energy.panasonic.com data sheet)",
+        "Trijal: download tab drawing, or Qynetic to pick from Panasonic tab catalogue", temp_note="-40 to +125 (BR1632A data sheet)")
 blocked("MLCC (Murata GCM/GRM X7R) and chip resistors (Vishay CRCW)", "Murata / Vishay", "Passives",
         "generic IPC-7351 chip footprints from the KiCad library; Murata DC-bias data (O22)", "Stage 4", temp_note="X7R -55 to 125; CRCW -55 to 155 (Vishay CRCW datasheet)")

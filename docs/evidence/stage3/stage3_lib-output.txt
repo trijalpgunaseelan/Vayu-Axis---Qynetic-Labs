@@ -6,7 +6,7 @@ blocked  lib       Two-level pluggable terminal headers 3.5 mm + 5.08 mm power: 
 blocked  lib       Industrial RJ45 with magnetics (x2): MPN and drawing (we-online.com returns 403) (owner: Trijal: download drawing)
 blocked  lib       USB-A 3.0 stacked, USB-C 2.0, HDMI A, microSD, nano-SIM: drawings (molex.com, hirose.com return empty/403 to automated download) (owner: Trijal: download drawings)
 blocked  lib       M.2 Key-M (x2), Key-B, Key-E sockets: drawings (te.com returns 403); Vayu Ultra has Key-M and Key-E footprints from TE C-2199230 (owner: Trijal: download drawings)
-blocked  lib       Crystals 40 MHz (MCP2518FD), 25 MHz (PHY), 32.768 kHz (RTC); supercap: part choice; makers' sites not reachable (owner: Qynetic (Stage 4) + Trijal downloads)
+blocked  lib       BR1632A with PCB-pin tabs [CONFIRM tab variant code]: tab-variant drawing (pin pitch and tab shape); the BR1632A data sheet covers the bare cell only. Cell rated -40 to +125 degC (energy.panasonic.com data sheet) (owner: Trijal: download tab drawing, or Qynetic to pick from Panasonic tab catalogue)
 blocked  lib       MLCC (Murata GCM/GRM X7R) and chip resistors (Vishay CRCW): generic IPC-7351 chip footprints from the KiCad library; Murata DC-bias data (O22) (owner: Stage 4)
 passed   A-pins    LM74800QDRRRQ1: 12 pins found in LM7480-Q1.pdf p3 (12 by table; SNOSD95 Table 6-1)
 passed   B-match   LM74800QDRRRQ1: 12 pins = pads of TI_DRR0012E_WSON-12_3x3mm_P0.5mm_EP1.3x2.5mm, pad ['13'] has no pin by datasheet rule
@@ -272,7 +272,25 @@ passed   C-geom    ST_LQFP32_7x7mm_P0.8mm: pitch, row span and pad sizes match t
 passed   D-pin1    ST_LQFP32_7x7mm_P0.8mm: pin 1 at (-4.3, -2.8) (top-left), numbering counter-clockwise
 passed   D-stock   ST_LQFP32_7x7mm_P0.8mm: 32 pads point the same way as KiCad Package_QFP/LQFP-32_7x7mm_P0.8mm
 passed   F-temp    STM32G071KBT3: -40 to 125 °C (TA, temperature range code 3 (ordering information p139)); '3 = -40 to 125°C (130°C junction)' on p139
-passed   E-load    kicad-cli fp export svg: 42 of 42 footprints rendered (exit 0)
-passed   E-load    kicad-cli sym export svg: 36 files for 36 symbols (exit 0)
+passed   A-pins    CM7V-T1A 32.768kHz 7.0pF +/-20ppm TB QA [CONFIRM order code]: stock KiCad Device:Crystal pins ['1', '2']; mapping per 2-terminal, no polarity
+passed   B-match   CM7V-T1A 32.768kHz 7.0pF +/-20ppm TB QA [CONFIRM order code]: 2 pins = pads of MicroCrystal_CM7V-T1A_3.2x1.5mm
+passed   C-geom    MicroCrystal_CM7V-T1A_3.2x1.5mm: pitch, row span and pad sizes match the drawing numbers
+passed   D-pin1    MicroCrystal_CM7V-T1A_3.2x1.5mm: pin 1 at (-1.25, 0.0) (left), numbering counter-clockwise
+passed   D-stock   MicroCrystal_CM7V-T1A_3.2x1.5mm: no stock equivalent; pin 1 checked on the render against the drawing (docs/03-library.md)
+passed   F-temp    CM7V-T1A 32.768kHz 7.0pF +/-20ppm TB QA [CONFIRM order code]: -40 to 125 °C (TB extended operating range, ordering option TB); 'TB Extended oper. temp. range -40 to +125°C' on p2
+passed   A-pins    EB2532YA18-25.000M TR: stock KiCad Device:Crystal_GND24 pins ['1', '2', '3', '4']; mapping per EB2532 p3 pin table: 1 crystal, 2 cover/GND, 3 crystal, 4 cover/GND (= KiCad Crystal_GND24)
+passed   B-match   EB2532YA18-25.000M TR: 4 pins = pads of Ecliptek_EB2532_3.2x2.5mm
+passed   C-geom    Ecliptek_EB2532_3.2x2.5mm: pitch, row span and pad sizes match the drawing numbers
+passed   D-pin1    Ecliptek_EB2532_3.2x2.5mm: pin 1 at (-0.85, -1.05) (top-left), numbering counter-clockwise
+passed   D-stock   Ecliptek_EB2532_3.2x2.5mm: no stock equivalent; pin 1 checked on the render against the drawing (docs/03-library.md)
+passed   F-temp    EB2532YA18-25.000M TR: -40 to 125 °C (frequency stability option Y); '±30ppm at 25°C, ±50ppm over -40°C to +125°C' on p1
+passed   A-pins    DSC1001DL5-040.0000: 4 pins found in DSC1001-3-4.pdf p1,4,7 (4 by table; DS20005529B Table 3-1 (p7))
+passed   B-match   DSC1001DL5-040.0000: 4 pins = pads of Microchip_CDFN2520-4LD_2.5x2.0mm
+passed   C-geom    Microchip_CDFN2520-4LD_2.5x2.0mm: pitch, row span and pad sizes match the drawing numbers
+passed   D-pin1    Microchip_CDFN2520-4LD_2.5x2.0mm: pin 1 at (-0.775, -0.825) (top-left), numbering counter-clockwise
+passed   D-stock   Microchip_CDFN2520-4LD_2.5x2.0mm: no stock equivalent; pin 1 checked on the render against the drawing (docs/03-library.md)
+passed   F-temp    DSC1001DL5-040.0000: -40 to 105 °C (TA, ordering option L); '+105 °C Ordering Option L' on p6
+passed   E-load    kicad-cli fp export svg: 45 of 45 footprints rendered (exit 0)
+passed   E-load    kicad-cli sym export svg: 37 files for 37 symbols (exit 0)
 passed   E-load    kicad-cli sym upgrade parses the library (exit 0)
-warning  stage3    266 checks passed, 0 failed; 42 footprints, 36 symbols built; 11 parts blocked on vendor drawings or datasheets
+warning  stage3    284 checks passed, 0 failed; 45 footprints, 37 symbols built; 11 parts blocked on vendor drawings or datasheets

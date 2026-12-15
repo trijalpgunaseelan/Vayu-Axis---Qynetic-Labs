@@ -4,13 +4,13 @@ STAGE 3 · VAYU AXIS REV A0 · CONFIDENTIAL
 
 Symbols and footprints for every Vayu Axis part whose manufacturer drawing is in hand, built from those drawings and checked by script. 13 December 2026, revised 14 December 2026 for D14 and for D22 (no active part below +105 °C), Rev A0.
 
-**Gate status: not passed.** 45 parts are built, plus the SE050 symbol, and every check on them passes, including the D14 temperature rule. But 11 parts are still blocked, the SoM board-to-board connectors among them, so the library is not complete:
+**Gate status: not passed.** 48 parts are built, plus the SE050 symbol, and every check on them passes, including the D14 temperature rule. But 11 parts are still blocked, the SoM board-to-board connectors among them, so the library is not complete:
 
 ```
-passed   E-load    kicad-cli fp export svg: 42 of 42 footprints rendered (exit 0)
-passed   E-load    kicad-cli sym export svg: 36 files for 36 symbols (exit 0)
+passed   E-load    kicad-cli fp export svg: 45 of 45 footprints rendered (exit 0)
+passed   E-load    kicad-cli sym export svg: 37 files for 37 symbols (exit 0)
 passed   E-load    kicad-cli sym upgrade parses the library (exit 0)
-warning  stage3    266 checks passed, 0 failed; 42 footprints, 36 symbols built; 11 parts blocked on vendor drawings or datasheets
+warning  stage3    284 checks passed, 0 failed; 45 footprints, 37 symbols built; 11 parts blocked on vendor drawings or datasheets
 ```
 
 The blocked parts need vendor drawings or datasheets that this session cannot download (section 5). The gate cannot pass until they are built and pass the same checks.
@@ -28,8 +28,8 @@ Full outputs are in `docs/evidence/stage3/`:
 
 | Path | Contents |
 |---|---|
-| `hardware/kicad/lib/vayu-axis.kicad_sym` | 36 symbols, library nickname `VayuAxis` |
-| `hardware/kicad/lib/vayu-axis.pretty/` | 42 footprints |
+| `hardware/kicad/lib/vayu-axis.kicad_sym` | 37 symbols, library nickname `VayuAxis` |
+| `hardware/kicad/lib/vayu-axis.pretty/` | 45 footprints |
 | `hardware/kicad/lib/sym-lib-table`, `fp-lib-table` | Tables for a project that includes the library |
 | `tools/data/parts_register.csv` | One row per part: MPN, maker, function, symbol, footprint, temperature range and basis, datasheet, pin-table and land-pattern source, alternate, status, blocker, owner |
 | `tools/kicad/parts_lib.py` | Part definitions: pin tables, land-pattern numbers, temperature claims, each with its source |
@@ -84,7 +84,7 @@ Temperature ranges come from the orderable-part table, or the stated operating r
 | TLV75518PDBVR | 3V3_SYS to 1V8_SYS LDO, 500 mA | `TI_DBV0005A_SOT-23-5` | −40 to +125 | TLV75718PDBVR [CONFIRM] |
 | TPS25940AQRVCRQ1 | eFuse per M.2 slot and USB VBUS (x6); D14 replaces TPS25940ARVCR (85 °C) | `TI_RVC0020A_WQFN-20_3x4mm_P0.5mm_EP1.6x2.6mm` | −40 to +125 | TPS25940LQRVCRQ1 (latch-off) |
 | TPS3431SDRBR | External watchdog | `TI_DRB0008A_VSON-8_3x3mm_P0.65mm_EP1.5x1.75mm` | −40 to +125 | TPS3430 [CONFIRM] |
-| MCP7940N-E/SN | RTC with VBAT backup (supercap charged by external R and diode); D14 replaces BQ32002 (85 °C) | `Microchip_SN_SOIC-8_3.9x4.9mm_P1.27mm` | −40 to +125 | MCP79410-E/SN [CONFIRM] (adds EEPROM) |
+| MCP7940N-E/SN | RTC with VBAT backup (BR1632A primary cell, D24); D14 replaces BQ32002 (85 °C) | `Microchip_SN_SOIC-8_3.9x4.9mm_P1.27mm` | −40 to +125 | MCP79410-E/SN [CONFIRM] (adds EEPROM) |
 | LMKDB1104Z100REXR | PCIe 1:4 LP-HCSL clock buffer, 100 Ohm (SoM ports 0/1, AI and NVMe slots); D14 replaces LMK3H0102 (85 °C) | `TI_REX0028A_VQFN-28_4x4mm_P0.4mm_EP2.6mm` | −40 to +105 | LMKDB1104FS85REXR (85 Ohm, fail-safe outputs) |
 | MCP2518FDT-E/SL | SPI CAN FD controller (x4) | `Microchip_SL_SOIC-14_3.9x8.65mm_P1.27mm` | −40 to +125 | MCP2518FDT-H/SL [CONFIRM] |
 | ISO7721DWVR | CAN TXD/RXD digital isolator, 5 kVrms (x4) | `TI_DWV0008A_SOIC-8W_P1.27mm` | −55 to +125 | ISO7721BDWVR (basic) |
@@ -133,7 +133,7 @@ You approved D14 on 14 December 2026. Vayu Axis is rated to +85 °C outside a se
 | TPS25940ARVCR | TPS25940AQRVCRQ1 | −40 to +125 °C, AEC-Q100 grade 1 | None: same die family, pinout and RVC land pattern |
 | TRS3232EIPWR | TRS3232EQPWRQ1 | −40 to +125 °C | None: same pinout and PW land pattern |
 | TCA9535PWR | TCA9539QPWRQ1 | −40 to +125 °C, grade 1 | Pin 3 is RESET (was A2), so two address pins instead of three: four addresses, one expander per DO group needs only one |
-| BQ32002DR | MCP7940N-E/SN | −40 to +125 °C (E grade) | No trickle charger: the supercap charges from 3V3_SYS through a resistor and diode (Stage 4). VBAT range 1.3–5.5 V |
+| BQ32002DR | MCP7940N-E/SN | −40 to +125 °C (E grade) | No trickle charger, which suits the BR1632A primary cell chosen in D24 (no charging allowed). VBAT range 1.3–5.5 V |
 | LMK3H0102 ×2 | LMKDB1104Z100REXR + 100 MHz HCSL oscillator | Buffer −40 to +105 °C; oscillator −40 to +105 °C (DSC1124 option L) | One 1:4 buffer feeds SoM ports 0 and 1 and the AI and NVMe slots. The buffer needs a differential reference; the Microchip DSC1124 HCSL MEMS oscillator, ordering option L, is rated −40 to +105 °C and is now built (section 4a) |
 | TPD12S016PWR | PCA9306IDCURQ1 + TPS2553QDBVRQ1 + 3 × TPD4E05U06 | −40 to +105 °C, −40 to +125 °C, −40 to +125 °C | PCA9306-Q1 shifts HDMI DDC from 3.3 V (SoM HDMITX0_SCL/SDA are 3.3 V [FL pin table]) to 5 V; TPS2553-Q1 is the current-limited 5 V supply to the connector; two TPD4E05U06 cover the eight TMDS lines and one covers SCL, SDA, HPD and CEC. HPD is divided down to 3.3 V with resistors (Stage 4) |
 
@@ -163,6 +163,16 @@ Pins read by hand for these parts: STM32G071 top and bottom rows (Figure 5, p. 3
 
 **RS232 bridge (D23, decided 14 December 2026).** The SC16IS752 and the MAX14830 are both −40 to +85 °C and no I²C/SPI UART bridge rated to +105 °C turned up, so an STM32G071KBT3 does the job with Qynetic firmware (O42). Pin allocation and update path are in D23.
 
+## 4b. Clocks and RTC backup, added on 15 December 2026 (D24, D25, D26)
+
+| Part | Footprint | Land pattern source | Temperature | Notes |
+|---|---|---|---|---|
+| Micro Crystal CM7V-T1A 32.768 kHz 7.0 pF TB QA ×2 | `MicroCrystal_CM7V-T1A_3.2x1.5mm` | Data sheet p. 1, recommended solder pad: 1.0 × 1.8 mm pads, 1.5 mm gap | −40 to +125 °C (option TB) | RTC and STM32 LSE. Symbol: stock `Device:Crystal`, no polarity |
+| Ecliptek EB2532YA18-25.000M TR ×2 | `Ecliptek_EB2532_3.2x2.5mm` | Data sheet p. 3, suggested solder pad layout: four 1.30 × 1.30 mm lands, 0.40 mm and 0.80 mm gaps | −40 to +125 °C (option Y) | PHY reference. The data sheet numbers the pins on the bottom view; the footprint mirrors it to the top view, so pin 1 is top-left. Pins 1 and 3 are the crystal and 2 and 4 the lid, as in stock `Device:Crystal_GND24` |
+| Microchip DSC1001DL5-040.0000 ×4 | `Microchip_CDFN2520-4LD_2.5x2.0mm` | Drawing CDFN2520-4LD-PL-1, p. 17: 0.85 × 0.65 mm pads, 0.70 mm gap, 1.65 mm row pitch | −40 to +105 °C (option L) | CAN FD clock (D25). Pins from Table 3-1, p. 7 |
+
+The three footprints have no KiCad stock equivalent with the same orientation; pin 1 was checked by eye on `docs/evidence/stage3/pin1-render-clocks-2026-12-15.png`. The BR1632A cell (D24) is rated −40 to +125 °C, but its footprint waits for the tab-variant drawing (O44).
+
 ## 5. Parts blocked
 
 None of these has a footprint yet (the SE050 has its symbol). Each needs a document that this session's network refuses: the sites return 403, 404 or bot pages to automated download.
@@ -177,7 +187,7 @@ None of these has a footprint yet (the SE050 has its symbol). Each needs a docum
 | Industrial RJ45 with magnetics ×2 | MPN and drawing (Würth or other) | Trijal: download |
 | USB-A 3.0 stacked, USB-C 2.0, HDMI A, microSD, nano-SIM | Drawings (Molex, Hirose, GCT) | Trijal: download |
 | M.2 Key-M ×2, Key-B, Key-E | TE drawings. Vayu Ultra has Key-M and Key-E footprints from TE C-2199230; I will copy them once the drawing is here to check them against | Trijal: download |
-| Crystals (40 MHz, 25 MHz, 32.768 kHz) and RTC supercap | Part choice and datasheets | Qynetic (Stage 4), Trijal downloads |
+| BR1632A RTC cell, tab variant | Tab or pin drawing (O44) | Trijal: download |
 | MLCC and chip resistors | Standard IPC-7351 chip footprints from the KiCad library; Murata DC-bias data (O22) | Stage 4 |
 
 Please drop the downloaded PDFs into `hardware/datasheets/<maker>/`. I will add each part to `parts_lib.py` and rerun the checks.
@@ -193,7 +203,7 @@ All in `hardware/datasheets/`:
 - **Coilcraft:** ZA9368, XFL4020.
 - **Vishay:** WSL, WSK2512, CRCW.
 
-Added on 14 December 2026 for the main board: Infineon SLB9672, TI DP83867, Microchip DSC1104-24, NXP SE050 (Rev 3.8), ST STM32G071 (DS12232 Rev 5) and ST AN2606 (bootloader). The Realtek RTL8211F data sheet was read but is not committed: the copy is marked confidential to development partners. MAX14830 and SLB9670 are in `archive/datasheets-unused/` as evidence for D23 and the TPM choice.
+Added on 14 December 2026 for the main board: Infineon SLB9672, TI DP83867, Microchip DSC1104-24, NXP SE050 (Rev 3.8), ST STM32G071 (DS12232 Rev 5) and ST AN2606 (bootloader). On 15 December 2026: Micro Crystal CM7V-T1A, Ecliptek EB2532, Microchip DSC1001/3/4 and Panasonic BR1632A. EA2532 and BR2330A are in `archive/datasheets-unused/`. The Realtek RTL8211F data sheet was read but is not committed: the copy is marked confidential to development partners. MAX14830 and SLB9670 are in `archive/datasheets-unused/` as evidence for D23 and the TPM choice.
 
 TPS2116, TPD1E10B06, ESD351 and TPS7A20 were fetched as candidates and are not used. They are in `archive/datasheets-unused/`.
 
