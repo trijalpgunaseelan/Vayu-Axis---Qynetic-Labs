@@ -1,7 +1,5 @@
 ref	part	needed
 BT1101	Panasonic BR1632A with PCB tabs	tab variant, drawing and footprint (O44)
-F1	Littelfuse 0456020.ER	footprint from data sheet pad layout
-F2	Littelfuse 0456020.ER	footprint from data sheet pad layout
 J1	Phoenix MSTBA 2,5/2-G-5,08	data sheet for temperature; KiCad stock footprint used
 J2	Phoenix MSTBA 2,5/2-G-5,08	data sheet for temperature; KiCad stock footprint used
 J401	Gigabit RJ45 magjack with LEDs, -40 C rated	MPN, drawing, symbol and footprint (O57)

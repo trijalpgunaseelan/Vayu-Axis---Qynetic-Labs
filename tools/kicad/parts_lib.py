@@ -137,6 +137,13 @@ part(mpn="WSL2010R0500FEA", sym="Device:R", mfr="Vishay Dale", func="SEPIC curre
      land_src="WSL datasheet solder pad dimensions, WSL2010 0.007-0.5 Ohm: a 1.40, b 3.05, l 3.30",
      temp=(-65, 170, "operating", "-65 to +170"), alt="WSL2010R0500FEB")
 
+part(mpn="0456020.ER", sym="Device:Fuse", mfr="Littelfuse", func="Input fuse 20 A, NANO2 456 very fast acting (x2)", ref="F",
+     ds=DS + "littelfuse/456-series.pdf", pin_src="2-terminal", fp_name="Littelfuse_456_NANO2_20A",
+     pads=two(9.35, 3.25, 3.43), body=(10.08, 3.05),
+     land_src="456 Series data sheet (rev 04/27/16) Recommended Pad Layout, 20A/25A/30A: pads 3.25 x 3.43, gap 6.10, overall 12.60 "
+              "(centre to centre 9.35); body 10.08 x 3.05",
+     temp=(-55, 125, "operating, with proper derating", "with proper derating"), alt="0456025.ER (25 A) [CONFIRM I2t against D15]")
+
 # =============================================================== logic rails
 part(mpn="TPS56637RPAR", sym="TPS56637", mfr="TI", func="12 V to 5V and 3V3_M2 bucks, 6 A (x3)", ref="U",
      ds=DS + "ti/TPS56637.pdf", pin_src="SLVSEG1 Pin Functions", fp_name="TI_RPA0010A_VQFN-HR-10_3x3mm",
@@ -161,6 +168,22 @@ part(mpn="TLV75518PDBVR", sym="TLV755P", mfr="TI", func="3V3_SYS to 1V8_SYS LDO,
      pads=dual(6, 0.95, 2.6, 1.1, 0.6, skip=(5,), rename={6: 5}), body=None,
      land_src="DBV0005A EXAMPLE BOARD LAYOUT (TLV755P datasheet)",
      temp=(-40, 125, "TA (op temp, orderable TLV75518PDBVR)", "TLV75518PDBVR"), alt="TLV75718PDBVR [CONFIRM]")
+
+part(mpn="TLV76750DRVR", sym="TLV767", mfr="TI", func="Isolated-group 5 V post-regulator after the SN6505B rectifier (x4, D34)", ref="U",
+     ds=DS + "ti/TLV767.pdf", pin_src="SLVSE84D Table 5-1 (DRV fixed column)", col=2, fp_name="TI_DRV0006A_WSON-6_2x2mm_P0.65mm",
+     pins=[("6", "IN", PW), ("4", "EN", I), ("3", "GND", PW), ("5", "GND", P), None, ("1", "OUT", PO), ("2", "SNS", I),
+           ("7", "PAD", P)], split=4,
+     pads=dual(6, 0.65, 1.95, 0.45, 0.3) + ep(7, 1.1, 1.6), body=(2.0, 2.0),
+     land_src="DRV0006A EXAMPLE BOARD LAYOUT (TLV767 data sheet, 4222173/D): 6X 0.45 x 0.3, pitch 0.65, rows 1.95, pad 7 1.1 x 1.6",
+     temp=(-40, 125, "TA (op temp, orderable TLV76750DRVR)", "TLV76750DRVR"), alt="TLV76750DGNR (HVSSOP-8, different footprint)")
+
+part(mpn="TMP117AIDRVR", sym="TMP117", mfr="TI", func="Board temperature sensor, I2C2 at 0x49 (ADD0 to V+), +/-0.1 C", ref="U",
+     ds=DS + "ti/TMP117.pdf", pin_src="SNOSD82D Table 5-1 (WSON column)", col=1, fp_name="TI_DRV0006B_WSON-6_2x2mm_P0.65mm",
+     pins=[("5", "V+", PW), ("4", "ADD0", I), ("2", "GND", PW), None, ("1", "SCL", I), ("6", "SDA", B), ("3", "ALERT", OC)],
+     split=3, pads=dual(6, 0.65, 1.95, 0.45, 0.3), body=(2.0, 2.0),
+     land_src="DRV0006B LAND PATTERN EXAMPLE (TMP117 data sheet): 6X 0.45 x 0.3, pitch 0.65, rows 1.95; thermal pad left "
+              "unsoldered for accuracy (sec. 9: 'should be left unsoldered'), so no land",
+     temp=(-55, 150, "TA (orderable TMP117AIDRVR)", "TMP117AIDRVR"), alt="none (TMP117MAIDRVR is 0 to 85 C: do not substitute)")
 
 part(mpn="TPS25940AQRVCRQ1", sym="TPS25940-Q1", mfr="TI", func="eFuse per M.2 slot and USB VBUS (x6); D14 replaces TPS25940ARVCR (85 degC)", ref="U",
      ds=DS + "ti/TPS25940-Q1.pdf", pin_src="SLVSDJ0E Table 6-1", fp_name="TI_RVC0020A_WQFN-20_3x4mm_P0.5mm_EP1.6x2.6mm",
@@ -467,7 +490,6 @@ def blocked(mpn, mfr, func, need, who, temp_note="[CONFIRM]"):
 
 blocked("SoM B2B receptacle x4 (MPN unknown)", "Forlinx", "FET3588J-C board-to-board, 4 x 100 pin, 0.4 mm, 1.5 mm stack",
         "connector MPN, drawing and SoM DXF with connector positions and pin 1 (O4)", "SoM vendor (Forlinx), via Trijal")
-blocked("0456020.ER", "Littelfuse", "Input fuse 20 A (x2)", "datasheet (O20)", "Trijal: download")
 blocked("63 V 100 uF polymer hybrid (Panasonic EEH-ZA class)", "Panasonic", "VIN_OR bulk (x3)", "datasheet (O21)", "Trijal: download or name part")
 blocked("63 V 1000 uF electrolytic, -40 C rated", "TBD", "Hold-up bank (x5)", "part choice and datasheet (O21)", "Trijal: download or name part")
 blocked("Two-level pluggable terminal headers 3.5 mm + 5.08 mm power", "Phoenix Contact", "Field I/O and DC input",

@@ -4,13 +4,13 @@ STAGE 3 · VAYU AXIS REV A0 · CONFIDENTIAL
 
 Symbols and footprints for every Vayu Axis part whose manufacturer drawing is in hand, built from those drawings and checked by script. 13 December 2026, revised 14 December 2026 for D14 and for D22 (no active part below +105 °C), Rev A0.
 
-**Gate status: not passed.** 48 parts are built, plus the SE050 symbol, and every check on them passes, including the D14 temperature rule. But 11 parts are still blocked, the SoM board-to-board connectors among them, so the library is not complete:
+**Gate status: not passed.** 51 parts are built, plus the SE050 symbol, and every check on them passes, including the D14 temperature rule. But 10 parts are still blocked, the SoM board-to-board connectors among them, so the library is not complete:
 
 ```
-passed   E-load    kicad-cli fp export svg: 45 of 45 footprints rendered (exit 0)
-passed   E-load    kicad-cli sym export svg: 37 files for 37 symbols (exit 0)
+passed   E-load    kicad-cli fp export svg: 48 of 48 footprints rendered (exit 0)
+passed   E-load    kicad-cli sym export svg: 39 files for 39 symbols (exit 0)
 passed   E-load    kicad-cli sym upgrade parses the library (exit 0)
-warning  stage3    284 checks passed, 0 failed; 45 footprints, 37 symbols built; 11 parts blocked on vendor drawings or datasheets
+warning  stage3    302 checks passed, 0 failed; 48 footprints, 39 symbols built; 10 parts blocked on vendor drawings or datasheets
 ```
 
 The blocked parts need vendor drawings or datasheets that this session cannot download (section 5). The gate cannot pass until they are built and pass the same checks.
@@ -173,6 +173,16 @@ Pins read by hand for these parts: STM32G071 top and bottom rows (Figure 5, p. 3
 
 The three footprints have no KiCad stock equivalent with the same orientation; pin 1 was checked by eye on `docs/evidence/stage3/pin1-render-clocks-2026-12-15.png`. The BR1632A cell (D24) is rated −40 to +125 °C, but its footprint waits for the tab-variant drawing (O44).
 
+## 4c. Parts added on 16 December 2026 (Stage 4)
+
+| Part | Footprint | Land source | Temperature | Notes |
+|---|---|---|---|---|
+| Littelfuse 0456020.ER input fuse (F1, F2) | `Littelfuse_456_NANO2_20A` | 456 data sheet "Recommended Pad Layout", 20/25/30 A: pads 3.25 × 3.43, gap 6.10, overall 12.60 (9.35 centre to centre); body 10.08 × 3.05 | −55 to +125 °C with derating | Stock `Device:Fuse` symbol. No stock equivalent: pin 1 checked on the render. Copper condition: D38 |
+| TI TLV76750DRVR isolated-group 5 V LDO (D34) | `TI_DRV0006A_WSON-6_2x2mm_P0.65mm` | DRV0006A example board layout (TLV767 data sheet, 4222173/D): 6 × 0.45 × 0.3, pitch 0.65, rows 1.95, pad 7 1.1 × 1.6 | −40 to +125 °C (orderable TLV76750DRVR) | Pins from Table 5-1, DRV fixed column. The KiCad stock WSON-6 has a 1.0 mm thermal pad against TI's 1.1 mm, so the TI pattern is used |
+| TI TMP117AIDRVR board temperature sensor | `TI_DRV0006B_WSON-6_2x2mm_P0.65mm` | DRV0006B land pattern example (TMP117 data sheet): 6 × 0.45 × 0.3, pitch 0.65, rows 1.95. No centre land: the thermal pad is to be left unsoldered for accuracy (sec. 9) | −55 to +150 °C (orderable TMP117AIDRVR) | Do not substitute TMP117MAIDRVR (0 to +85 °C) |
+
+Check output: `docs/evidence/stage3/stage3_lib-output.txt` (302 checks passed, 0 failed; 48 footprints, 39 symbols).
+
 ## 5. Parts blocked
 
 None of these has a footprint yet (the SE050 has its symbol). Each needs a document that this session's network refuses: the sites return 403, 404 or bot pages to automated download.
@@ -181,7 +191,7 @@ None of these has a footprint yet (the SE050 has its symbol). Each needs a docum
 |---|---|---|
 | SoM board-to-board receptacles ×4 (FET3588J-C) | Connector MPN, drawing, and the SoM DXF with connector positions and pin 1 (O4) | Forlinx, via Trijal |
 | SE050 footprint | NXP package drawing SOT1969-1 (O40) | Trijal: download |
-| Littelfuse 0456020.ER fuse | Datasheet (O20) | Trijal: download |
+| ~~Littelfuse 0456020.ER fuse~~ | Built 16 December 2026 (sec. 4c) | — |
 | 63 V 100 µF hybrid and 63 V 1000 µF hold-up capacitors | Part choice and datasheets (O21) | Trijal |
 | Pluggable terminal headers (3.5 mm I/O, 5.08 mm power) | MPN and drawing (Phoenix Contact) | Trijal: download |
 | Industrial RJ45 with magnetics ×2 | MPN and drawing (Würth or other) | Trijal: download |
@@ -208,13 +218,13 @@ Added on 14 December 2026 for the main board: Infineon SLB9672, TI DP83867, Micr
 TPS2116, TPD1E10B06, ESD351 and TPS7A20 were fetched as candidates and are not used. They are in `archive/datasheets-unused/`.
 
 Added on 16 December 2026 for the Stage 4 schematic (docs/04-schematic.md):
-- **TI:** TLV767 (TLV76750DRVR, isolated-group post-regulator, D34) and ESD2CAN24-Q1 (CAN bus TVS).
+- **TI:** TLV767 (TLV76750DRVR, isolated-group post-regulator, D34), TMP117 (board temperature) and ESD2CAN24-Q1 (CAN bus TVS).
 - **Littelfuse:** 456 series (0456020.ER input fuse; the "Recommended Pad Layout" is the source for the F1/F2 footprint).
 - **GCT:** USB4105 (USB-C, −40 to +85 °C) and SIM8060 (nano-SIM, −20 to +85 °C, which fails the −40 °C rule: O56).
 - **Hirose:** DM3AT microSD (−25 to +85 °C), kept as the evidence for D27.
 - **Würth:** 74990101210, a magjack candidate (O57).
 
-The project symbols written by the schematic generator (`hardware/kicad/vayu-axis/vayu-axis-main.kicad_sym`) are not Stage 3 library parts. They cover the SoM connector halves, the TLV767 in WSON-6, a nano-SIM symbol with a shield pin, a magjack placeholder, a 2N7002 symbol, and M.2 socket copies with retyped clock pins. The TLV767 uses the stock WSON-6 2 × 2 mm footprint. That footprint is to be checked against TI DRV0006A before layout.
+The project symbols written by the schematic generator (`hardware/kicad/vayu-axis/vayu-axis-main.kicad_sym`) are not Stage 3 library parts. They cover the SoM connector halves, a nano-SIM symbol with a shield pin, a magjack placeholder, a 2N7002 symbol, and M.2 socket copies with retyped clock pins. The TLV767 moved into the Stage 3 library on the same day (sec. 4c).
 
 ---
 

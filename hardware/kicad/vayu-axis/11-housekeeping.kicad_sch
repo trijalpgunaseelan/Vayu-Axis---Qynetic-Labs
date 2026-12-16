@@ -1894,6 +1894,107 @@
             (effects
               (font
                 (size 1.27 1.27)))))))
+    (symbol "VayuAxis:TMP117"
+      (pin_names
+        (offset 1.016))
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "U"
+        (at 0 10.16 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Value" "TMP117"
+        (at 0 -7.62 0)
+        (effects
+          (font
+            (size 1.27 1.27))))
+      (property "Footprint" "VayuAxis:TI_DRV0006B_WSON-6_2x2mm_P0.65mm"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (property "Datasheet" "hardware/datasheets/ti/TMP117.pdf"
+        (at 0 0 0)
+        (effects
+          (font
+            (size 1.27 1.27)) hide))
+      (symbol "TMP117_0_1"
+        (rectangle
+          (start -12.70 7.62)
+          (end 12.70 -5.08)
+          (stroke
+            (width 0.254)
+            (type default))
+          (fill
+            (type background))))
+      (symbol "TMP117_1_1"
+        (pin power_in line
+          (at -17.78 5.08 0)
+          (length 5.08)
+          (name "V+"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "5"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin input line
+          (at -17.78 2.54 0)
+          (length 5.08)
+          (name "ADD0"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "4"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin power_in line
+          (at -17.78 0.00 0)
+          (length 5.08)
+          (name "GND"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin input line
+          (at 17.78 2.54 180)
+          (length 5.08)
+          (name "SCL"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin bidirectional line
+          (at 17.78 0.00 180)
+          (length 5.08)
+          (name "SDA"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "6"
+            (effects
+              (font
+                (size 1.27 1.27)))))
+        (pin open_collector line
+          (at 17.78 -2.54 180)
+          (length 5.08)
+          (name "ALERT"
+            (effects
+              (font
+                (size 1.27 1.27))))
+          (number "3"
+            (effects
+              (font
+                (size 1.27 1.27)))))))
     (symbol "Device:LED"
       (pin_numbers
         (hide yes))
@@ -2786,7 +2887,7 @@
   (label "LED_FLT_L" (at 142.24 124.46 0) (fields_autoplaced yes)
     (effects (font (size 1.0 1.0)) (justify left)) (uuid bf7178e1-bd82-5967-97ee-7946f09833ab))
   (wire (pts (xy 139.70 127.00) (xy 142.24 127.00)) (stroke (width 0) (type default)) (uuid b546126d-8fb7-5f60-b0fd-45a7b439e112))
-  (label "EXP_P16" (at 142.24 127.00 0) (fields_autoplaced yes)
+  (label "TEMP_ALERT_L" (at 142.24 127.00 0) (fields_autoplaced yes)
     (effects (font (size 1.0 1.0)) (justify left)) (uuid 8115e17b-f6e7-5556-9112-6d0fee9bce59))
   (wire (pts (xy 139.70 129.54) (xy 142.24 129.54)) (stroke (width 0) (type default)) (uuid ea3a42af-2ad0-5740-bbfd-46f0fb609705))
   (label "EXP_P17" (at 142.24 129.54 0) (fields_autoplaced yes)
@@ -2845,7 +2946,7 @@
   (symbol (lib_id "Connector:TestPoint") (at 292.10 91.44 0) (unit 1)
     (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid a6f45a10-00d3-5a1f-99dc-25860bd15cb3)
     (property "Reference" "TP1102" (at 292.10 90.17 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "spare P16" (at 292.10 92.71 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "spare P17" (at 292.10 92.71 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm" (at 292.10 91.44 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "Datasheet" "" (at 292.10 91.44 0) (effects (font (size 1.27 1.27)) (hide yes)))
     (property "MPN" "" (at 292.10 91.44 0) (effects (font (size 1.27 1.27)) (hide yes)))
@@ -2853,87 +2954,141 @@
     (instances (project "vayu-axis" (path "/7b4920af-b210-5e6e-9462-06daca35d2e9/2115a624-601b-5251-b945-3d0931431bcb" (reference "TP1102") (unit 1))))
   )
   (wire (pts (xy 292.10 91.44) (xy 292.10 93.98)) (stroke (width 0) (type default)) (uuid 1d8d4626-4b17-537d-9ac2-f0f19e63a21c))
-  (label "EXP_P16" (at 292.10 93.98 270) (fields_autoplaced yes)
+  (label "EXP_P17" (at 292.10 93.98 270) (fields_autoplaced yes)
     (effects (font (size 1.0 1.0)) (justify right)) (uuid 77d8dd4a-3aa2-5d92-9730-569f85cb82d5))
-  (symbol (lib_id "Connector:TestPoint") (at 322.58 91.44 0) (unit 1)
-    (exclude_from_sim no) (in_bom no) (on_board yes) (dnp no) (uuid 474e5267-741b-53ed-b2fc-ab6948c7bf66)
-    (property "Reference" "TP1103" (at 322.58 90.17 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "spare P17" (at 322.58 92.71 0) (effects (font (size 1.27 1.27))))
-    (property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm" (at 322.58 91.44 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "" (at 322.58 91.44 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "" (at 322.58 91.44 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (pin "1" (uuid 40f37da5-c2eb-5301-ad0e-7d62f1214656))
-    (instances (project "vayu-axis" (path "/7b4920af-b210-5e6e-9462-06daca35d2e9/2115a624-601b-5251-b945-3d0931431bcb" (reference "TP1103") (unit 1))))
-  )
-  (wire (pts (xy 322.58 91.44) (xy 322.58 93.98)) (stroke (width 0) (type default)) (uuid 118fc660-fa79-5a4a-b2c4-559a22141177))
-  (label "EXP_P17" (at 322.58 93.98 270) (fields_autoplaced yes)
-    (effects (font (size 1.0 1.0)) (justify right)) (uuid f9a02fa7-c059-5d0f-915c-cc0904b4a969))
-  (symbol (lib_id "Device:R") (at 360.68 96.52 0) (unit 1)
+  (symbol (lib_id "VayuAxis:TMP117") (at 345.44 96.52 0) (unit 1)
     (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 4b14ccd9-89a3-5a31-9154-8369fd3096cc)
-    (property "Reference" "R1111" (at 360.68 95.25 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "1k" (at 360.68 97.79 0) (effects (font (size 1.27 1.27))))
-    (property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 360.68 96.52 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "" (at 360.68 96.52 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "Vishay CRCW e3 1% (D18)" (at 360.68 96.52 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (pin "1" (uuid 809e29b4-5655-56ca-bfdc-e0ffffc764f9))
-    (pin "2" (uuid 8419284b-293e-509f-882a-83a59e779942))
+    (property "Reference" "U1106" (at 345.44 95.25 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "TMP117 (0x49)" (at 345.44 97.79 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "VayuAxis:TI_DRV0006B_WSON-6_2x2mm_P0.65mm" (at 345.44 96.52 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" "" (at 345.44 96.52 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "MPN" "TI TMP117AIDRVR" (at 345.44 96.52 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (pin "5" (uuid 40f37da5-c2eb-5301-ad0e-7d62f1214656))
+    (pin "4" (uuid 474e5267-741b-53ed-b2fc-ab6948c7bf66))
+    (pin "2" (uuid 118fc660-fa79-5a4a-b2c4-559a22141177))
+    (pin "1" (uuid f9a02fa7-c059-5d0f-915c-cc0904b4a969))
+    (pin "6" (uuid 809e29b4-5655-56ca-bfdc-e0ffffc764f9))
+    (pin "3" (uuid 8419284b-293e-509f-882a-83a59e779942))
+    (instances (project "vayu-axis" (path "/7b4920af-b210-5e6e-9462-06daca35d2e9/2115a624-601b-5251-b945-3d0931431bcb" (reference "U1106") (unit 1))))
+  )
+  (wire (pts (xy 327.66 91.44) (xy 325.12 91.44)) (stroke (width 0) (type default)) (uuid 50158409-ebef-5a61-972e-9b6aa047b95c))
+  (global_label "3V3_SYS" (shape passive) (at 325.12 91.44 180) (fields_autoplaced yes)
+    (effects (font (size 1.0 1.0)) (justify right)) (uuid 1f85c09e-e17e-53ca-a0d8-a4eb6183af1b))
+  (wire (pts (xy 327.66 93.98) (xy 325.12 93.98)) (stroke (width 0) (type default)) (uuid 28859980-8c56-5779-85b1-e47a3a46d15c))
+  (global_label "3V3_SYS" (shape passive) (at 325.12 93.98 180) (fields_autoplaced yes)
+    (effects (font (size 1.0 1.0)) (justify right)) (uuid 196fa733-8ef2-5448-815e-9fc84dd06c37))
+  (wire (pts (xy 327.66 96.52) (xy 325.12 96.52)) (stroke (width 0) (type default)) (uuid 236d52ad-ff3b-5d9b-b13d-f6657ba09658))
+  (global_label "GND" (shape passive) (at 325.12 96.52 180) (fields_autoplaced yes)
+    (effects (font (size 1.0 1.0)) (justify right)) (uuid 30809de3-3081-591d-923d-0e207cbee1ab))
+  (wire (pts (xy 363.22 93.98) (xy 365.76 93.98)) (stroke (width 0) (type default)) (uuid fea01b05-f951-5972-979e-6880d05b8c81))
+  (global_label "I2C2_SCL" (shape passive) (at 365.76 93.98 0) (fields_autoplaced yes)
+    (effects (font (size 1.0 1.0)) (justify left)) (uuid b505dbd5-f1ee-5148-a48c-c53741feaa6d))
+  (wire (pts (xy 363.22 96.52) (xy 365.76 96.52)) (stroke (width 0) (type default)) (uuid 14179328-7f3e-5445-9ea1-28eb0203a2b4))
+  (global_label "I2C2_SDA" (shape passive) (at 365.76 96.52 0) (fields_autoplaced yes)
+    (effects (font (size 1.0 1.0)) (justify left)) (uuid bee0a4fa-096c-50a1-a67c-1520b2b2f811))
+  (wire (pts (xy 363.22 99.06) (xy 365.76 99.06)) (stroke (width 0) (type default)) (uuid 5654f68c-76e3-51e8-8477-271a3d43a969))
+  (label "TEMP_ALERT_L" (at 365.76 99.06 0) (fields_autoplaced yes)
+    (effects (font (size 1.0 1.0)) (justify left)) (uuid bd6ad905-9409-56ef-873c-665316a94226))
+  (symbol (lib_id "Device:C") (at 401.32 96.52 0) (unit 1)
+    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 0f72d015-4447-5f71-99e5-95e1765a92d4)
+    (property "Reference" "C1113" (at 401.32 95.25 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "100n" (at 401.32 97.79 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 401.32 96.52 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" "" (at 401.32 96.52 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "MPN" "X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]" (at 401.32 96.52 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (pin "1" (uuid 93db763b-2168-56f2-9223-57e709360833))
+    (pin "2" (uuid abe2d250-8959-5706-973e-380eeb0ad081))
+    (instances (project "vayu-axis" (path "/7b4920af-b210-5e6e-9462-06daca35d2e9/2115a624-601b-5251-b945-3d0931431bcb" (reference "C1113") (unit 1))))
+  )
+  (wire (pts (xy 401.32 92.71) (xy 401.32 90.17)) (stroke (width 0) (type default)) (uuid 42502f17-2e05-577f-8bf2-6e23311bbf40))
+  (global_label "3V3_SYS" (shape passive) (at 401.32 90.17 90) (fields_autoplaced yes)
+    (effects (font (size 1.0 1.0)) (justify left)) (uuid c8e76a0e-d080-543a-8336-4c5e18cdfa0d))
+  (wire (pts (xy 401.32 100.33) (xy 401.32 102.87)) (stroke (width 0) (type default)) (uuid 8a9993fd-b855-5a1f-b58f-e745d0dc102d))
+  (global_label "GND" (shape passive) (at 401.32 102.87 270) (fields_autoplaced yes)
+    (effects (font (size 1.0 1.0)) (justify right)) (uuid 682d1c71-d32e-5d79-8476-88068445a40a))
+  (symbol (lib_id "Device:R") (at 436.88 96.52 0) (unit 1)
+    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 28a9e4dc-2f87-5c49-aeaa-06e6813595b1)
+    (property "Reference" "R1111" (at 436.88 95.25 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "10k" (at 436.88 97.79 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 436.88 96.52 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" "" (at 436.88 96.52 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "MPN" "Vishay CRCW e3 1% (D18)" (at 436.88 96.52 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (pin "1" (uuid 147a6749-a9f5-5b3a-9255-46f4eaa66c64))
+    (pin "2" (uuid 89cdc3de-8a32-5315-9b65-2a28df8114dd))
     (instances (project "vayu-axis" (path "/7b4920af-b210-5e6e-9462-06daca35d2e9/2115a624-601b-5251-b945-3d0931431bcb" (reference "R1111") (unit 1))))
   )
-  (wire (pts (xy 360.68 92.71) (xy 360.68 90.17)) (stroke (width 0) (type default)) (uuid 50158409-ebef-5a61-972e-9b6aa047b95c))
-  (global_label "3V3_SYS" (shape passive) (at 360.68 90.17 90) (fields_autoplaced yes)
-    (effects (font (size 1.0 1.0)) (justify left)) (uuid 1f85c09e-e17e-53ca-a0d8-a4eb6183af1b))
-  (wire (pts (xy 360.68 100.33) (xy 360.68 102.87)) (stroke (width 0) (type default)) (uuid 28859980-8c56-5779-85b1-e47a3a46d15c))
-  (label "LED_RUN_L_A" (at 360.68 102.87 270) (fields_autoplaced yes)
-    (effects (font (size 1.0 1.0)) (justify right)) (uuid 196fa733-8ef2-5448-815e-9fc84dd06c37))
-  (symbol (lib_id "Device:LED") (at 403.86 91.44 0) (unit 1)
-    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid fea01b05-f951-5972-979e-6880d05b8c81)
-    (property "Reference" "D1102" (at 403.86 90.17 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "LED green" (at 403.86 92.71 0) (effects (font (size 1.27 1.27))))
-    (property "Footprint" "LED_SMD:LED_0603_1608Metric" (at 403.86 91.44 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "" (at 403.86 91.44 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "0603 LED, -40 to +100 C or wider [CONFIRM part number]" (at 403.86 91.44 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (pin "1" (uuid 236d52ad-ff3b-5d9b-b13d-f6657ba09658))
-    (pin "2" (uuid 30809de3-3081-591d-923d-0e207cbee1ab))
-    (instances (project "vayu-axis" (path "/7b4920af-b210-5e6e-9462-06daca35d2e9/2115a624-601b-5251-b945-3d0931431bcb" (reference "D1102") (unit 1))))
-  )
-  (wire (pts (xy 400.05 91.44) (xy 397.51 91.44)) (stroke (width 0) (type default)) (uuid b505dbd5-f1ee-5148-a48c-c53741feaa6d))
-  (label "LED_RUN_L" (at 397.51 91.44 180) (fields_autoplaced yes)
-    (effects (font (size 1.0 1.0)) (justify right)) (uuid 14179328-7f3e-5445-9ea1-28eb0203a2b4))
-  (wire (pts (xy 407.67 91.44) (xy 410.21 91.44)) (stroke (width 0) (type default)) (uuid bee0a4fa-096c-50a1-a67c-1520b2b2f811))
-  (label "LED_RUN_L_A" (at 410.21 91.44 0) (fields_autoplaced yes)
-    (effects (font (size 1.0 1.0)) (justify left)) (uuid 5654f68c-76e3-51e8-8477-271a3d43a969))
-  (symbol (lib_id "Device:R") (at 447.04 96.52 0) (unit 1)
-    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid abe2d250-8959-5706-973e-380eeb0ad081)
-    (property "Reference" "R1112" (at 447.04 95.25 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "1k" (at 447.04 97.79 0) (effects (font (size 1.27 1.27))))
-    (property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 447.04 96.52 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "" (at 447.04 96.52 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "Vishay CRCW e3 1% (D18)" (at 447.04 96.52 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (pin "1" (uuid bd6ad905-9409-56ef-873c-665316a94226))
-    (pin "2" (uuid 93db763b-2168-56f2-9223-57e709360833))
+  (wire (pts (xy 436.88 92.71) (xy 436.88 90.17)) (stroke (width 0) (type default)) (uuid 5a3acd11-9adb-51c6-9e72-8150f4e96b9a))
+  (global_label "3V3_SYS" (shape passive) (at 436.88 90.17 90) (fields_autoplaced yes)
+    (effects (font (size 1.0 1.0)) (justify left)) (uuid 8f86d72f-f891-51a4-b229-fa6b8e2d7e23))
+  (wire (pts (xy 436.88 100.33) (xy 436.88 102.87)) (stroke (width 0) (type default)) (uuid 136b9d81-85a9-5775-a45a-d65161f69f97))
+  (label "TEMP_ALERT_L" (at 436.88 102.87 270) (fields_autoplaced yes)
+    (effects (font (size 1.0 1.0)) (justify right)) (uuid f7fee8f0-67fa-59bd-809a-33b9b2c0984e))
+  (symbol (lib_id "Device:R") (at 480.06 96.52 0) (unit 1)
+    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 929a93e2-7112-572c-9cc9-be8a5064198f)
+    (property "Reference" "R1112" (at 480.06 95.25 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "1k" (at 480.06 97.79 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 480.06 96.52 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" "" (at 480.06 96.52 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "MPN" "Vishay CRCW e3 1% (D18)" (at 480.06 96.52 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (pin "1" (uuid 36fdbaac-c7d1-51c6-8835-aa2d892b64d5))
+    (pin "2" (uuid 6d9fe883-48e4-5a3c-89ec-f995e4f2d5e0))
     (instances (project "vayu-axis" (path "/7b4920af-b210-5e6e-9462-06daca35d2e9/2115a624-601b-5251-b945-3d0931431bcb" (reference "R1112") (unit 1))))
   )
-  (wire (pts (xy 447.04 92.71) (xy 447.04 90.17)) (stroke (width 0) (type default)) (uuid 0f72d015-4447-5f71-99e5-95e1765a92d4))
-  (global_label "3V3_SYS" (shape passive) (at 447.04 90.17 90) (fields_autoplaced yes)
-    (effects (font (size 1.0 1.0)) (justify left)) (uuid 42502f17-2e05-577f-8bf2-6e23311bbf40))
-  (wire (pts (xy 447.04 100.33) (xy 447.04 102.87)) (stroke (width 0) (type default)) (uuid c8e76a0e-d080-543a-8336-4c5e18cdfa0d))
-  (label "LED_FLT_L_A" (at 447.04 102.87 270) (fields_autoplaced yes)
-    (effects (font (size 1.0 1.0)) (justify right)) (uuid 8a9993fd-b855-5a1f-b58f-e745d0dc102d))
-  (symbol (lib_id "Device:LED") (at 490.22 91.44 0) (unit 1)
-    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 89cdc3de-8a32-5315-9b65-2a28df8114dd)
-    (property "Reference" "D1103" (at 490.22 90.17 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "LED red" (at 490.22 92.71 0) (effects (font (size 1.27 1.27))))
-    (property "Footprint" "LED_SMD:LED_0603_1608Metric" (at 490.22 91.44 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "Datasheet" "" (at 490.22 91.44 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (property "MPN" "0603 LED, -40 to +100 C or wider [CONFIRM part number]" (at 490.22 91.44 0) (effects (font (size 1.27 1.27)) (hide yes)))
-    (pin "1" (uuid 682d1c71-d32e-5d79-8476-88068445a40a))
-    (pin "2" (uuid 147a6749-a9f5-5b3a-9255-46f4eaa66c64))
+  (wire (pts (xy 480.06 92.71) (xy 480.06 90.17)) (stroke (width 0) (type default)) (uuid 614b17b1-1bd0-511d-8a8c-541ad9637772))
+  (global_label "3V3_SYS" (shape passive) (at 480.06 90.17 90) (fields_autoplaced yes)
+    (effects (font (size 1.0 1.0)) (justify left)) (uuid c0908968-ac67-528e-aaf6-01ea0f5922d5))
+  (wire (pts (xy 480.06 100.33) (xy 480.06 102.87)) (stroke (width 0) (type default)) (uuid 6ec548f1-e7e2-5e2b-805e-830ffb3f6250))
+  (label "LED_RUN_L_A" (at 480.06 102.87 270) (fields_autoplaced yes)
+    (effects (font (size 1.0 1.0)) (justify right)) (uuid 0943578c-257d-59c0-bac5-d0db9d5f320f))
+  (symbol (lib_id "Device:LED") (at 523.24 91.44 0) (unit 1)
+    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid c696eed4-b3d1-50dd-bf68-f11d150e4d20)
+    (property "Reference" "D1102" (at 523.24 90.17 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "LED green" (at 523.24 92.71 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "LED_SMD:LED_0603_1608Metric" (at 523.24 91.44 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" "" (at 523.24 91.44 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "MPN" "0603 LED, -40 to +100 C or wider [CONFIRM part number]" (at 523.24 91.44 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (pin "1" (uuid b5448d07-4200-5db0-9094-a577c5df89cf))
+    (pin "2" (uuid 0466c681-fb71-5aad-ae99-10eab69a4fd9))
+    (instances (project "vayu-axis" (path "/7b4920af-b210-5e6e-9462-06daca35d2e9/2115a624-601b-5251-b945-3d0931431bcb" (reference "D1102") (unit 1))))
+  )
+  (wire (pts (xy 519.43 91.44) (xy 516.89 91.44)) (stroke (width 0) (type default)) (uuid 7856cdef-bb12-55ac-8865-ec1fe06705be))
+  (label "LED_RUN_L" (at 516.89 91.44 180) (fields_autoplaced yes)
+    (effects (font (size 1.0 1.0)) (justify right)) (uuid d936ebd7-c84d-51af-811e-b5081e754935))
+  (wire (pts (xy 527.05 91.44) (xy 529.59 91.44)) (stroke (width 0) (type default)) (uuid c0655c97-e58c-59d3-8beb-2a62de05adda))
+  (label "LED_RUN_L_A" (at 529.59 91.44 0) (fields_autoplaced yes)
+    (effects (font (size 1.0 1.0)) (justify left)) (uuid 002270c1-1401-5437-8d63-44821a96bab3))
+  (symbol (lib_id "Device:R") (at 566.42 96.52 0) (unit 1)
+    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid 98753763-7b30-551e-ac32-67dad14595cb)
+    (property "Reference" "R1113" (at 566.42 95.25 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "1k" (at 566.42 97.79 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 566.42 96.52 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" "" (at 566.42 96.52 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "MPN" "Vishay CRCW e3 1% (D18)" (at 566.42 96.52 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (pin "1" (uuid 8e144830-9152-5400-af0a-ffc20ba91350))
+    (pin "2" (uuid 3516910d-baaa-5ec5-af1c-21070ab2a7f4))
+    (instances (project "vayu-axis" (path "/7b4920af-b210-5e6e-9462-06daca35d2e9/2115a624-601b-5251-b945-3d0931431bcb" (reference "R1113") (unit 1))))
+  )
+  (wire (pts (xy 566.42 92.71) (xy 566.42 90.17)) (stroke (width 0) (type default)) (uuid 290a26d7-757d-5dea-ba0a-de4f5f1fc9d3))
+  (global_label "3V3_SYS" (shape passive) (at 566.42 90.17 90) (fields_autoplaced yes)
+    (effects (font (size 1.0 1.0)) (justify left)) (uuid 239a1387-f156-546e-87b2-4b4f8f81b30f))
+  (wire (pts (xy 566.42 100.33) (xy 566.42 102.87)) (stroke (width 0) (type default)) (uuid 905e18d8-8e47-5d3f-b26a-017c6eb1f154))
+  (label "LED_FLT_L_A" (at 566.42 102.87 270) (fields_autoplaced yes)
+    (effects (font (size 1.0 1.0)) (justify right)) (uuid 3cc35855-60a6-5379-8cd8-6c09adcd8a13))
+  (symbol (lib_id "Device:LED") (at 609.60 91.44 0) (unit 1)
+    (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid a3e8f40d-e7b7-5a47-9228-88f6b988d85f)
+    (property "Reference" "D1103" (at 609.60 90.17 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "LED red" (at 609.60 92.71 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "LED_SMD:LED_0603_1608Metric" (at 609.60 91.44 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" "" (at 609.60 91.44 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "MPN" "0603 LED, -40 to +100 C or wider [CONFIRM part number]" (at 609.60 91.44 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (pin "1" (uuid a76111da-81c8-5d52-9b65-6489134159f3))
+    (pin "2" (uuid 587bcc59-81c5-5650-baf2-38d6c834bb9c))
     (instances (project "vayu-axis" (path "/7b4920af-b210-5e6e-9462-06daca35d2e9/2115a624-601b-5251-b945-3d0931431bcb" (reference "D1103") (unit 1))))
   )
-  (wire (pts (xy 486.41 91.44) (xy 483.87 91.44)) (stroke (width 0) (type default)) (uuid 28a9e4dc-2f87-5c49-aeaa-06e6813595b1))
-  (label "LED_FLT_L" (at 483.87 91.44 180) (fields_autoplaced yes)
-    (effects (font (size 1.0 1.0)) (justify right)) (uuid 5a3acd11-9adb-51c6-9e72-8150f4e96b9a))
-  (wire (pts (xy 494.03 91.44) (xy 496.57 91.44)) (stroke (width 0) (type default)) (uuid 8f86d72f-f891-51a4-b229-fa6b8e2d7e23))
-  (label "LED_FLT_L_A" (at 496.57 91.44 0) (fields_autoplaced yes)
-    (effects (font (size 1.0 1.0)) (justify left)) (uuid 136b9d81-85a9-5775-a45a-d65161f69f97))
+  (wire (pts (xy 605.79 91.44) (xy 603.25 91.44)) (stroke (width 0) (type default)) (uuid 083cf05c-be7e-5286-b9f3-b0a92d4caeee))
+  (label "LED_FLT_L" (at 603.25 91.44 180) (fields_autoplaced yes)
+    (effects (font (size 1.0 1.0)) (justify right)) (uuid a7a9b422-5fa8-5dc4-b254-b52f73b8c86d))
+  (wire (pts (xy 613.41 91.44) (xy 615.95 91.44)) (stroke (width 0) (type default)) (uuid ca560aef-98f7-55e2-ba8e-5520a6f172c2))
+  (label "LED_FLT_L_A" (at 615.95 91.44 0) (fields_autoplaced yes)
+    (effects (font (size 1.0 1.0)) (justify left)) (uuid 5d915592-b081-51e6-b4ee-ad5d927a589f))
 )

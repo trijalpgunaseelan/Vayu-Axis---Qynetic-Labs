@@ -103,7 +103,7 @@ if axis_s_io:
 NOPIN = {"LM74800-Q1": {"13"}}
 # nets where two pins of one IC are meant to share a net (supply pins, ties named in the sheet scripts)
 SAME_IC_OK = re.compile(r"^(GND\w*|FGND\w*|NC|12V_SOM|5V\w*|3V3\w*|1V8\w*|2V5\w*|1V0\w*|VIN\w*|VS_\w|VCC_\w+|BANK|"
-                        r"ISO\w*|VISO\w*|SW\w*|DO_LP|DO\d_T|DO_DIAG_EN|SE050_VCC|HDMI_DDC_REF|VRECT_\w+|MID_\w|VBUS\w*|PG_\w+|RS485_\d_DE|.*_RE_DE|PU_\w+|FF_\w+|VDD\w*|CSA\w*|CSB\w*|PF_SNS)$")
+                        r"ISO\w*|VISO\w*|SW\w*|DO_LP|DO\d_T|DO_DIAG_EN|SE050_VCC|AI_SDA|HDMI_DDC_REF|VRECT_\w+|MID_\w|VBUS\w*|PG_\w+|RS485_\d_DE|.*_RE_DE|PU_\w+|FF_\w+|VDD\w*|CSA\w*|CSB\w*|PF_SNS)$")
 
 
 def build(globals_):

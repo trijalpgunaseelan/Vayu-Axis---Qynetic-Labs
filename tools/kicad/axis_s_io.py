@@ -23,7 +23,8 @@ MPN = {
     "PCA9306": "TI PCA9306IDCURQ1", "TPS2553-Q1": "TI TPS2553QDBVRQ1", "TPD4E05U06": "TI TPD4E05U06DQAR",
     "TPD2E2U06": "TI TPD2E2U06DRLR", "SLB9672": "Infineon SLB9672AU20FW1613XTMA1 [CONFIRM order code]",
     "SE050": "NXP SE050C2HQ1/Z01SDZ", "STM32G071KxT": "ST STM32G071KBT3", "DSC1001": "Microchip DSC1001DL5-040.0000",
-    "TPS3431": "TI TPS3431SDRBR", "MCP7940N": "Microchip MCP7940N-E/SN",
+    "TPS3431": "TI TPS3431SDRBR", "MCP7940N": "Microchip MCP7940N-E/SN", "TLV767": "TI TLV76750DRVR",
+    "TMP117": "TI TMP117AIDRVR",
 }
 FET = (None, SOT23, "Nexperia 2N7002P,215 (-55 to +150 C) [CONFIRM order code]")
 TVS_CAN = "TI ESD2CAN24QDBZRQ1 (-55 to +150 C, ESD2CAN24-Q1 data sheet sec. 7) [CONFIRM order code]"
@@ -72,10 +73,6 @@ def _csym(name, ref, left, right, ds, w=20.32):
                                                  [(a, b, "passive") for a, b in right], "", ds, body_w=w))
 
 
-# TLV767 fixed, DRV (WSON-6 2 x 2 mm): OUT 1, SNS 2, GND 3 and 5, EN 4, IN 6, thermal pad (SLVSE84D Table 5-1)
-TLV767_DRV = _csym("TLV767_DRV", "U", [("6", "IN"), ("4", "EN"), ("3", "GND"), ("5", "GND")],
-                   [("1", "OUT"), ("2", "SNS"), ("7", "PAD")], "TI SLVSE84D Table 5-1")
-WSON6 = "Package_SON:WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm"
 # Nano-SIM holder GCT SIM8060-6-0-14-00: contacts C1 VCC, C2 RST, C3 CLK, C5 GND, C6 VPP, C7 I/O and shell (stock footprint)
 NANOSIM = _csym("NanoSIM_SH", "J", [("1", "VCC"), ("2", "RST"), ("3", "CLK")],
                 [("5", "GND"), ("6", "VPP"), ("7", "I/O"), ("SH", "SHIELD")], "GCT SIM8060 drawing")
@@ -122,10 +119,8 @@ NMOS = _csym("NMOS_GSD", "Q", [("1", "G")], [("3", "D"), ("2", "S")], "Nexperia 
 
 def tlv767(c, vin, vout, gnd):
     """TLV76750 fixed 5.0 V, VIN 2.5-16 V, 1 A, -40 to +125 C (SLVSE84D p1, orderable TLV76750DRVR). 1 uF minimum caps."""
-    r = c.ref("U")
-    c.s.add(r, TLV767_DRV, 0, 0, {"6": vin, "4": vin, "3": gnd, "5": gnd, "1": vout, "2": vout, "7": gnd},
-            "TLV76750", WSON6, "TI TLV76750DRVR",
-            extra={"Stage3": "check stock WSON-6 2x2 land pattern against TI DRV0006A before layout"})
+    r = ic(c, "TLV767", {"6": vin, "4": vin, "3": gnd, "5": gnd, "1": vout, "2": vout, "7": gnd}, "TLV76750",
+           "TI TLV76750DRVR")
     c.C(vin, gnd, "10u 16V", 0, 0, C0805)
     c.C(vout, gnd, "10u 10V", 0, 0, C0805)
     return r
@@ -144,7 +139,7 @@ def iso_supply(c, grp):
     part(c, "D", SCHOTTKY2[0], SCHOTTKY2[1], SCHOTTKY2[2], {"1": f"{grp}_S4", "2": f"{grp}_S6", "3": vrect}, "BAT54C")
     c.C(vrect, gnd, "10u 16V", 0, 0, C0805)
     tlv767(c, vrect, v5, gnd)
-    flag(c, v5)
+    flag(c, vrect)                                                  # rectifier output; the LDO OUT drives 5VISO
     flag(c, gnd)
     c.TP(v5, 0, 0)
     c.TP(gnd, 0, 0)
@@ -629,7 +624,7 @@ def sheet_dio(s):
         c.C(f"DO{k}_T", fd, "22n 50V", 0, 0, C0603)                 # COUT 22 nF (Table 3)
         c.C("DO_LP", fd, "4n7 50V", 0, 0, C0603)
     conn(c, [f"DO{k}_T" for k in range(1, 9)] + ["DO_LP", fd], "DO field connector")
-    # ---- AI option (DNP on Rev A0): UCC12050 + ISO1640 + ADS1115 (0x49, ADDR to VDD), 4 x 0-10 V inputs through
+    # ---- AI option (DNP on Rev A0): UCC12050 + ISO1640 + ADS1115 (0x4A, ADDR to SDA; data sheet address table), 4 x 0-10 V inputs through
     # 100k / 43.2k (10 V -> 3.02 V, inside the +-4.096 V range). Input range [CONFIRM product spec].
     fa, va = "FGND_AIN", "VISO_AIN"
     ic(c, "UCC12050", {"1": "5V", "2": "GND", "3": "5V", "4": "GND", "5": "NC", "6": "NC", "7": "NC", "8": "NC",
@@ -641,8 +636,8 @@ def sheet_dio(s):
                       "16": fa}, dnp=True)
     c.R(va, "AI_SCL", "4.7k", 0, 0, dnp=True)
     c.R(va, "AI_SDA", "4.7k", 0, 0, dnp=True)
-    ic(c, "ADS1115", {"1": va, "2": "NC", "3": fa, "4": "AIN0", "5": "AIN1", "6": "AIN2", "7": "AIN3", "8": va,
-                      "9": "AI_SDA", "10": "AI_SCL"}, "ADS1115 (0x49)", dnp=True)
+    ic(c, "ADS1115", {"1": "AI_SDA", "2": "NC", "3": fa, "4": "AIN0", "5": "AIN1", "6": "AIN2", "7": "AIN3", "8": va,
+                      "9": "AI_SDA", "10": "AI_SCL"}, "ADS1115 (0x4A)", dnp=True)
     c.C(va, fa, "100n", 0, 0, dnp=True)
     for k in range(4):
         c.R(f"AI{k + 1}_T", f"AIN{k}", "100k", 0, 0, dnp=True)
@@ -707,7 +702,7 @@ def sheet_house(s):
     c.R("WDT_EN", "GND", "100k", 0, 0)
     # logic-side expander (0x74): slot power, HDMI 5 V, watchdog enable, STM32 boot control, faults, LEDs
     pmap = ["M2AI_PWR_EN", "M2NVME_PWR_EN", "M2B_PWR_EN", "M2E_PWR_EN", "HDMI_5V_EN", "WDT_EN", "STM_BOOT0", "STM_NRST",
-            "USBA1_OC_L", "USBA2_OC_L", "HDMI_5V_FLT_L", "SE050_ENA", "LED_RUN_L", "LED_FLT_L", "EXP_P16", "EXP_P17"]
+            "USBA1_OC_L", "USBA2_OC_L", "HDMI_5V_FLT_L", "SE050_ENA", "LED_RUN_L", "LED_FLT_L", "TEMP_ALERT_L", "EXP_P17"]
     tca = {"1": "EXP_INT_L_1V8", "2": "GND", "21": "GND", "3": "PU_EXP_RST", "12": "GND", "22": "I2C2_SCL",
            "23": "I2C2_SDA", "24": "3V3_SYS"}
     for k, n in enumerate(pmap):
@@ -716,8 +711,13 @@ def sheet_house(s):
     c.C("3V3_SYS", "GND", "100n", 0, 0)
     c.R("3V3_SYS", "PU_EXP_RST", "10k", 0, 0)
     c.R("1V8_SYS", "EXP_INT_L_1V8", "10k", 0, 0)                   # open-drain INT pulled to the 1.8 V GPIO bank
-    c.TP("EXP_P16", 0, 0, "spare P16")
     c.TP("EXP_P17", 0, 0, "spare P17")
+    # board temperature: TMP117 at 0x49 (ADD0 to V+, Table 7-2), -55 to +150 C; 100 nF bypass (sec. 9); thermal pad not
+    # soldered (sec. 9), so the footprint has no centre land. ALERT (open drain) to expander P16.
+    ic(c, "TMP117", {"5": "3V3_SYS", "4": "3V3_SYS", "2": "GND", "1": "I2C2_SCL", "6": "I2C2_SDA", "3": "TEMP_ALERT_L"},
+       "TMP117 (0x49)")
+    c.C("3V3_SYS", "GND", "100n", 0, 0)
+    c.R("3V3_SYS", "TEMP_ALERT_L", "10k", 0, 0)
     for net, col in (("LED_RUN_L", "green"), ("LED_FLT_L", "red")):
         c.R("3V3_SYS", f"{net}_A", "1k", 0, 0)
         c.LED(net, f"{net}_A", f"LED {col}", 0, 0)

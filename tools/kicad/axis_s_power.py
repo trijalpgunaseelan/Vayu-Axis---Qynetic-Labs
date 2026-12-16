@@ -8,7 +8,7 @@ from power_circuit import build
 PWR_SYM = {"LM74800": vsym("LM74800-Q1"), "LM5177": vsym("LM5177"), "LM5156": vsym("LM5156"),
            "TPS48110": vsym("TPS48110-Q1"), "TPS3700": vsym("TPS3700"), "NMOS": vsym("NMOS_SON8")}
 # Same footprints and MPNs as the power test board (tools/kicad/gen_power_tb.py), except the fuse: the main board
-# uses the Littelfuse 456 NANO2 fuse (O20); its land pattern is a Stage 3 item.
+# uses the Littelfuse 456 NANO2 fuse (O20), footprint built in Stage 3 from the data sheet "Recommended Pad Layout".
 PWR_FP = {"LM74800": V + "TI_DRR0012E_WSON-12_3x3mm_P0.5mm_EP1.3x2.5mm",
           "LM5177": V + "TI_DCP0038A_HTSSOP-38_4.4x9.7mm_P0.5mm_EP2.9x4.7mm",
           "LM5156": V + "TI_DSS0012B_WSON-12_2x3mm_P0.5mm_EP1.0x2.65mm",
@@ -18,12 +18,11 @@ PWR_FP = {"LM74800": V + "TI_DRR0012E_WSON-12_3x3mm_P0.5mm_EP1.3x2.5mm",
           "TVS": V + "ST_SMC_DO-214AB", "SMA": V + "ST_SMA_DO-214AC", "SMB": V + "ST_SMB_DO-214AA",
           "R50": V + "Vishay_WSL2512_Kelvin", "R75": V + "Vishay_WSL2010",
           "CBANK": "Capacitor_THT:CP_Radial_D16.0mm_P7.50mm", "CHYB": "Capacitor_SMD:CP_Elec_10x12.6",
-          "COUT": "Capacitor_SMD:CP_Elec_6.3x7.7", "FUSE": ""}
+          "COUT": "Capacitor_SMD:CP_Elec_6.3x7.7", "FUSE": V + "Littelfuse_456_NANO2_20A"}
 PWR_MPN = {"R50": "Vishay WSL25124L000FEA", "R75": "Vishay WSL2010R0500FEA",
            "CBANK": "Vishay MAL215058102E3 (150 RMI 1000 uF 63 V 16 x 31)", "CHYB": "KEMET A780MS107M1JLAV030",
            "COUT": "Panasonic EEH-ZA1E101XP", "FUSE": "Littelfuse 0456020.ER", "FUSE_V": "20 A 125 V"}
-PWR_EXTRA = {"FUSE": {"Rating": "20 A very fast acting, NANO2 456; operating -55 to +125 C with derating (Littelfuse 456 data sheet)",
-                      "Stage3": "land pattern from the 456 data sheet 'Recommended Pad Layout' (LCSC C99552)"},
+PWR_EXTRA = {"FUSE": {"Rating": "20 A very fast acting, NANO2 456; operating -55 to +125 C with derating (Littelfuse 456 data sheet)"},
              "L1": {}, "L2": {}}
 MSTB2 = "Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal"
 
@@ -39,8 +38,6 @@ def sheet_power(s):
     build(s, PWR_SYM, inputs, PWR_FP, PWR_MPN, extra=PWR_EXTRA)
     # Stage 2 circuit keeps its own coordinates (ERC-clean on the test board); parts added here are packed below it
     s.auto = {"x0": 20, "x": 20, "y": 600, "row": 0, "xmax": 1150}
-    for n in (1, 2):
-        c.todo(f"F{n}", "Littelfuse 0456020.ER", "footprint from data sheet pad layout")
     # functional earth: DIN clip / FE terminal, logic GND to FE through RC (architecture sec. 5)
     s.add("J3", "Connector_Generic:Conn_01x01", 20, 200, {"1": "FE"}, "FE bond to enclosure / DIN clip",
           "MountingHole:MountingHole_3.2mm_M3_Pad", "", in_bom=False)

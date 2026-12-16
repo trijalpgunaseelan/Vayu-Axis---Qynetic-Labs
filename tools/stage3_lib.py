@@ -153,6 +153,9 @@ GEOM = {
     "Coilcraft_MSD1278": (3.5, 8.5, (4.0, 2.0), {}),
     "Vishay_WSL2512_Kelvin": (None, 4.32, (3.05, 3.68), {"2": (0.8, 0.5)}),
     "Vishay_WSL2010": (None, 4.70, (1.40, 3.05), {}),
+    "Littelfuse_456_NANO2_20A": (None, 9.35, (3.25, 3.43), {}),     # 456 Recommended Pad Layout: 6.10 gap + 3.25
+    "TI_DRV0006A_WSON-6_2x2mm_P0.65mm": (0.65, 1.95, (0.45, 0.3), {"7": (1.1, 1.6)}),
+    "TI_DRV0006B_WSON-6_2x2mm_P0.65mm": (0.65, 1.95, (0.45, 0.3), {}),
     "TI_RPA0010A_VQFN-HR-10_3x3mm": (0.5, 2.8, (0.6, 0.25), {"6": (0.25, 1.7), "9": (0.4, 2.1)}),
 }
 
@@ -359,6 +362,8 @@ STOCK = {
     "TI_DQA0010A_USON-10_1x2.5mm_P0.5mm": "Package_SON/USON-10_2.5x1.0mm_P0.5mm",
     "TI_DRL0005A_SOT-5X3": "Package_TO_SOT_SMD/SOT-553",
     "Infineon_PG-TDSON-8_SuperSO8_P1.27mm": "Package_SON/Infineon_PG-TDSON-8_6.15x5.15mm",
+    "TI_DRV0006A_WSON-6_2x2mm_P0.65mm": "Package_SON/WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm",
+    "TI_DRV0006B_WSON-6_2x2mm_P0.65mm": "Package_SON/WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm",
     "ST_SMA_DO-214AC": "Diode_SMD/D_SMA", "ST_SMB_DO-214AA": "Diode_SMD/D_SMB", "ST_SMC_DO-214AB": "Diode_SMD/D_SMC",
 }
 

@@ -2,9 +2,9 @@ STAGE 4 · VAYU AXIS REV A0 · CONFIDENTIAL
 
 # Main-board schematic
 
-The full Vayu Axis Rev A0 carrier schematic: 11 sheets, 876 parts, every SoM pin wired from the Stage 1 connector map. 16 December 2026, Rev A0.
+The full Vayu Axis Rev A0 carrier schematic: 11 sheets, 878 parts, every SoM pin wired from the Stage 1 connector map. 16 December 2026, Rev A0.
 
-**Gate status.** Both checks pass: the generator's own checks and KiCad ERC (0 errors, 0 warnings). The stage gate stays open. 16 parts still have no footprint (section 5), several parts are not yet shown to be rated to −40 °C (section 6), and the [CONFIRM] values in section 7 need answers before layout. Layout (Stages 5–10) cannot start until the Forlinx B2B connector drawing arrives (O4).
+**Gate status.** Both checks pass: the generator's own checks and KiCad ERC (0 errors, 0 warnings). The stage gate stays open. 14 Stage 3 items are still open (section 5), several parts are not yet shown to be rated to −40 °C (section 6), and the [CONFIRM] values in section 7 need answers before layout. Layout (Stages 5–10) cannot start until the Forlinx B2B connector drawing arrives (O4).
 
 ---
 
@@ -31,7 +31,6 @@ Symbols come from three places:
 - KiCad stock symbols whose stock footprint matches pad for pad.
 - Project symbols in `hardware/kicad/vayu-axis/vayu-axis-main.kicad_sym`, written by the generator:
   - the four SoM connector halves
-  - the TLV767 in WSON-6
   - the nano-SIM with its shield pin
   - the magjack placeholder
   - a 2N7002 symbol
@@ -45,13 +44,13 @@ Full outputs: `docs/evidence/stage4/gen_axis_sch-output.txt` and `docs/evidence/
 passed   sch       every net has two or more pins (639 nets)
 passed   sch       every footprint named resolves to a file
 passed   sch       symbol pins equal footprint pads on every part with a footprint (exception: LM74800 pad 13)
-warning  sch       14 parts wait for a Stage 3 footprint (all listed): BT1101, F1, F2, J401, J402, J601, J602, J603, J605, P1, P2, P3, P4, U1102
+warning  sch       12 parts wait for a Stage 3 footprint (all listed): BT1101, J401, J402, J601, J602, J603, J605, P1, P2, P3, P4, U1102
 passed   sch       no IC has two signal pins on one net
-passed   sch       11 sheets, 876 parts, 190 global nets written to hardware/kicad/vayu-axis
+passed   sch       11 sheets, 878 parts, 190 global nets written to hardware/kicad/vayu-axis
  ** ERC messages: 0  Errors 0  Warnings 0
 ```
 
-The 14 parts in the warning line have no footprint at all. J1 and J2, the input terminals, use a stock footprint but still wait for their data sheet, which makes 16 Stage 3 items (section 5).
+The 12 parts in the warning line have no footprint at all. J1 and J2, the input terminals, use a stock footprint but still wait for their data sheet, which makes 14 Stage 3 items (section 5). The input fuses F1/F2, the TLV76750 and the TMP117 were built in Stage 3 on 16 December 2026 from their data-sheet land patterns (docs/03-library.md sec. 4c).
 
 Exceptions, each intended:
 - LM74800 pad 13 is the exposed pad, which has no symbol pin (Stage 2).
@@ -70,15 +69,16 @@ Exceptions, each intended:
 | 07 CAN FD | 96 | 12 | Four ports in two isolated groups. Each port: MCP2518FD, DSC1001 40 MHz, ISO7721, TCAN1462V and ESD2CAN24-Q1. Split termination is DNP. Group supply per D34 |
 | 08 RS485 | 112 | 24 | Eight ISO1430 in two isolated groups. RE tied to DE, SM712 TVS. 120 Ω termination and 680 Ω bias are DNP order options |
 | 09 RS232 | 39 | 0 | STM32G071 bridge per D23: I2C1 target on I2C2, CM7V LSE. Two ISO7742 and two TRS3232E (D29). UCC12050 at 5.0 V |
-| 10 DI / DO / AI | 133 | 28 | DI: ISO1228 in SPI mode on SPI1, sinking inputs, field-powered. DO: eight TPS27S100A, with field logic (TCA9539 0x75, ISO1640, ISO7721) on a UCC12050 at 3.3 V; DO_OUT_EN resets the expander (D30). AI option, DNP: ADS1115 0x49 behind its own ISO1640 and UCC12050 |
-| 11 housekeeping | 37 | 0 | SLB9672 TPM on SPI1 at 1.8 V. SE050 on I2C2 (D36). MCP7940N with CM7V and BR1632A through 1 kΩ and a BAT54J (D24). TPS3431 watchdog (D37). Logic-side TCA9539 at 0x74. Run and fault LEDs |
+| 10 DI / DO / AI | 133 | 28 | DI: ISO1228 in SPI mode on SPI1, sinking inputs, field-powered. DO: eight TPS27S100A, with field logic (TCA9539 0x75, ISO1640, ISO7721) on a UCC12050 at 3.3 V; DO_OUT_EN resets the expander (D30). AI option, DNP: ADS1115 0x4A behind its own ISO1640 and UCC12050 |
+| 11 housekeeping | 39 | 0 | SLB9672 TPM on SPI1 at 1.8 V. TMP117 board temperature sensor at 0x49, ALERT to the expander. SE050 on I2C2 (D36). MCP7940N with CM7V and BR1632A through 1 kΩ and a BAT54J (D24). TPS3431 watchdog (D37). Logic-side TCA9539 at 0x74. Run and fault LEDs |
 
 I2C2 addresses:
 
 | Address | Device |
 |---|---|
 | 0x48 | SE050 |
-| 0x49 | ADS1115 (option) |
+| 0x49 | TMP117 board temperature |
+| 0x4A | ADS1115 (option) |
 | 0x6F | MCP7940N |
 | 0x74 | Logic-side expander |
 | 0x75 | DO field expander |
@@ -98,7 +98,8 @@ Logic-side expander at 0x74:
 | P12 | HDMI_5V_FLT_L |
 | P13 | SE050_ENA |
 | P14, P15 | LEDs |
-| P16, P17 | Spare, to pads |
+| P16 | TEMP_ALERT_L (TMP117) |
+| P17 | Spare, to a pad |
 
 ## 4. Decisions taken in Stage 4
 
@@ -117,6 +118,7 @@ Taken under "complete the full board, take decisions which are best for my produ
 | D35 | M.2 sideband through 2N7002 open-drain shifters: 1.8 V SoM GPIO to 3.3 V slot pins. Key-B and Key-E CLKREQ# tied low | The SoM pins are 1.8 V and the M.2 sideband is 3.3 V. The slot clocks from the SoM run all the time |
 | D36 | SE050: VIN 3.3 V, VCC fed from VOUT, ENA from the expander. RST_N to VSS. The SoM's SE050_RST_L_1V8 goes to a pad | With only I²C enabled, RST_N has no effect (SE050 data sheet Rev 3.8, sec. 4.2, and Table 5). ENA references VIN at 3.3 V, so a 1.8 V GPIO cannot drive it directly |
 | D37 | Watchdog TPS3431 at 1.6 s (CWD open, SET1 high). EN comes from the expander, off at power-up, so the watchdog runs only once Linux enables it | Boot takes longer than 1.6 s. With EN tied high, the watchdog would reset the SoM during boot |
+| D38 | Keep the Littelfuse 0456020.ER on 2 oz (70 µm) outer copper, using the data sheet's alternative to 100 µm copper: fuse body at most 90 °C in a 25 °C environment, measured on the first main board at the 7.2 A worst-case input current | Breaking capacity passes O20 (500 A at 72 V DC, 125 V max). Derated rating at +85 °C is about 13 A against 7.2 A, so the fuse runs at about a third of its rating. If the measurement fails: 3 oz outer copper or a wider pour |
 
 ## 5. Stage 3 items raised by the schematic
 
@@ -129,7 +131,6 @@ From `docs/evidence/stage4/stage3-todo.tsv`. None blocks the schematic; all bloc
 | J601, J602 | TE 1-2199230-5 Key-M | Copy the Vayu Ultra footprint after checking it against TE drawing C-2199230 | Me, with the TE drawing from Trijal |
 | J605 | TE 1-2199230-1 Key-E | Same as J601 | Me, with the TE drawing from Trijal |
 | J603 | M.2 Key-B socket | MPN, drawing and footprint | Me |
-| F1, F2 | Littelfuse 0456020.ER | Footprint from the "Recommended Pad Layout" in the data sheet (now in `hardware/datasheets/littelfuse/`) | Me |
 | J1, J2 | Phoenix MSTBA 2,5/2-G-5,08 | Data sheet for the temperature rating; stock footprint used | Trijal (phoenixcontact.com returns 403 here) |
 | BT1101 | Panasonic BR1632A with tabs | Tab variant and drawing (O44) | Trijal or distributor |
 | U1102 | NXP SE050 HX2QFN20 | Package drawing SOT1969-1 (O40) | NXP |
@@ -148,13 +149,13 @@ These block the BOM gate.
 | TE M.2 sockets, Key-B socket | Unknown | O56 |
 | Semtech SM712 | Data sheet download failed | O56 |
 | GCT USB4105 USB-C | Passes: −40 to +85 °C | GCT data sheet |
-| Littelfuse 456 series | Passes: −55 to +125 °C with derating | Littelfuse data sheet |
+| Littelfuse 456 series | Passes: −55 to +125 °C with derating. Copper condition open (D38) | Littelfuse data sheet |
 
 **SIM holder risk.** The SIM holder fails as specified. The fix is a holder rated to −40 °C (O56), or an eSIM (MFF2) footprint beside the holder so the −40 °C build fits the eSIM.
 
 ## 7. Values still marked [CONFIRM]
 
-All appear in the Value or MPN fields; `bom-draft.tsv` lists 373 lines that carry the tag. The design items:
+All appear in the Value or MPN fields; `bom-draft.tsv` lists 374 lines that carry the tag. The design items:
 
 | Item | Sheet | Who |
 |---|---|---|
@@ -171,7 +172,7 @@ All appear in the Value or MPN fields; `bom-draft.tsv` lists 373 lines that carr
 
 ## 8. What this does not yet include
 
-- **Power monitor and board temperature sensor.** Named in the architecture, not yet chosen. I2C2 has room for them.
+- **Power monitor.** Named in the architecture, not yet chosen: a shunt in the 12V_SOM path would change the Stage 2 circuit proven on the test board. The board temperature sensor (TMP117) is on sheet 11.
 - **Key-E Bluetooth.** No USB or UART is left (architecture sec. 3 note 1).
 - **Power-fail shedding.** Every load named in architecture sec. 4 can be switched off from the expander or the SoM. The shedding order is firmware (O42 covers the bridge only).
 - **eSIM footprint.** See section 6.

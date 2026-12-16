@@ -2,7 +2,7 @@ OPEN ITEMS · VAYU AXIS REV A0 · CONFIDENTIAL
 
 # Vayu Axis: decisions, risks and open items
 
-Last updated: 16 December 2026 (Stage 4 schematic: D27–D37, O56–O61; earlier: business case, O47–O55; Stage 3, D14; power test board TB-3 and TB-4 approved with D20 and D21; O38, O39). Each item names who must answer it.
+Last updated: 16 December 2026 (Stage 4 schematic: D27–D38, O56–O61, O20 closed; earlier: business case, O47–O55; Stage 3, D14; power test board TB-3 and TB-4 approved with D20 and D21; O38, O39). Each item names who must answer it.
 
 ## 1. Decisions
 
@@ -45,6 +45,7 @@ Last updated: 16 December 2026 (Stage 4 schematic: D27–D37, O56–O61; earlier
 | D35 | M.2 sideband (PERST#, CLKREQ#, RESET#, WAKE#) through 2N7002 open-drain shifters, 1.8 V SoM to 3.3 V slot; Key-B and Key-E CLKREQ# tied low | **Proposed** 16 December 2026 in Stage 4 (docs/04-schematic.md sec. 4); to ratify | Trijal |
 | D36 | SE050: VIN 3.3 V, VCC from VOUT, ENA from the logic expander, RST_N to VSS (no effect with only I²C, SE050 data sheet Rev 3.8 sec. 4.2); SoM SE050_RST_L_1V8 to a pad | **Proposed** 16 December 2026 in Stage 4 (docs/04-schematic.md sec. 4); to ratify | Trijal |
 | D37 | TPS3431 watchdog at 1.6 s (CWD open, SET1 high); EN from the expander, off at power-up so the watchdog starts only when Linux enables it | **Proposed** 16 December 2026 in Stage 4 (docs/04-schematic.md sec. 4); to ratify | Trijal |
+| D38 | Main-board input fuse Littelfuse 0456020.ER kept on 2 oz outer copper. The 456 data sheet asks for 100 µm copper or, as its alternative, a fuse body at most 90 °C in a 25 °C environment; Rev A takes the alternative and measures it on the first board at 7.2 A (the 9 V, +85 °C worst case). Breaking capacity 500 A at 72 V DC and 125 V max pass O20; the re-rating curve gives about 12 % down at +85 °C on top of the 25 % continuous derating, so about 13 A usable | **Proposed** 16 December 2026; to ratify. Fallback: 3 oz outer copper | Trijal |
 | DEV-01 | LM74800-Q1 C-to-A at 85 % (72 V of 85 V abs max) when one input is reversed at −36 V and the other is live at +36 V; fault case only | **Accepted** 13 December 2026 as a miswiring-fault exception (option a) | Trijal |
 
 ## 2. Open items
@@ -70,7 +71,7 @@ Last updated: 16 December 2026 (Stage 4 schematic: D27–D37, O56–O61; earlier
 | O17 | USB-A on a Type-C combo PHY: which SS lane pair, lane swap setting | Rockchip HDG / SoM vendor | USB-A #1 layout |
 | O18 | RK3588J junction limit and θJC; whether the SoM's −40 to +85 °C is ambient or case | Rockchip / SoM vendor | Thermal (Stage 9) |
 | O19 | TPM SLB9672 1.8 V supply option and SE050 supply range | Infineon / NXP | Stage 4 |
-| O20 | Fuse datasheet: Littelfuse 456 series 20 A (0456020.ER) DC rating, temperature rerating, I²t (littelfuse.com refuses automated download) | Trijal: download the PDF | BOM gate. **Reopened by D15:** the main-board fuse must be rated on 70 µm copper, at least 60 V DC and at least 500 A DC interrupting. Eaton CP6125L20A needs 100 µm, and CP6125L15A breaks only 50 A. The Littelfuse product page lists 0456020.ER at 65 V DC max, not 125 V DC as Stage 2 recorded [CONFIRM from the datasheet] |
+| O20 | ~~Fuse datasheet~~: in hand (`hardware/datasheets/littelfuse/456-series.pdf`). 0456020.ER: 125 V max; 300 A at 100 V DC, 500 A at 72 V DC, 1000 A at 32 V DC; melting I²t 18 A²s; cold resistance 2.30 mΩ. The earlier 65 V reading matches the data sheet's "300 A @ 65 VAC" interrupting entry; the voltage rating column says 125 V. Copper condition taken by D38 | Me | Closed except the D38 measurement |
 | O21 | Capacitor datasheets. **Bank: named** on 14 December 2026: Vishay MAL215058102E3 (150 RMI, 1000 µF 63 V, −55 to +105 °C, Z 0.295 Ω at −40 °C), datasheet in `hardware/datasheets/vishay/150RMI.pdf`; cold capacitance loss is not tabulated, so the 30 % allowance stays until the test board measures it. **Hybrid:** candidate KEMET A780MS107M1JLAS030, datasheet needed (O33) | Trijal (O33); Qynetic (bench, TB-5) | Hold-up margin, BOM gate |
 | O22 | Murata 100 V / 50 V / 25 V X7R DC-bias curves for VIN_OR, SEPIC and 12V_SOM ceramics | Trijal or Stage 4 | Stage 4 |
 | O23 | Is ±0.5 kV line-to-line surge (2 Ω) the required DC-port level under IEC 61000-6-2 and IEC 61131-2, or 1 kV? (D12) | Cert lab | D12, enclosure manual |
@@ -107,7 +108,7 @@ Last updated: 16 December 2026 (Stage 4 schematic: D27–D37, O56–O61; earlier
 | O54 | Toradex Aquila AM69 quote and evaluation kit for the backup variant (inline ECC, 32 TOPS on chip) | Toradex (SoM vendor) | Backup platform |
 | O55 | Competitor workbook did not arrive: re-upload and reconcile with docs/07 sec. 1 | Trijal | Business case |
 | O56 | −40 °C ratings: GCT SIM8060 nano-SIM **fails** (−20 °C, GCT data sheet); unknown for Molex 208658-1001 HDMI, Würth 692122030100 USB-A, Phoenix MC 1,5 and MSTBA 2,5 terminals, TE M.2 sockets, Semtech SM712. Fix for the SIM: a −40 °C holder or an MFF2 eSIM footprint | Trijal (vendor sites blocked here: phoenixcontact, we-online, te, gct) | BOM gate |
-| O57 | Stage 3 parts raised by the schematic: gigabit magjack (no stock 1000BASE-T magjack in KiCad), M.2 Key-M/Key-E footprints (Vayu Ultra copy after the TE drawing), Key-B socket MPN, 0456020.ER footprint, BR1632A tab variant, SE050 footprint. List in docs/evidence/stage4/stage3-todo.tsv | Me; drawings from Trijal | Layout |
+| O57 | Stage 3 parts raised by the schematic: gigabit magjack (no stock 1000BASE-T magjack in KiCad), M.2 Key-M/Key-E footprints (Vayu Ultra copy after the TE drawing), Key-B socket MPN, BR1632A tab variant, SE050 footprint. The 0456020.ER, TLV76750DRVR and TMP117 were built on 16 December 2026. List in docs/evidence/stage4/stage3-todo.tsv | Me; drawings from Trijal | Layout |
 | O58 | Camera module and its FPC pin-out, if a camera build is wanted (D28) | Trijal | Camera option |
 | O59 | RK3588 hardware design guide checks: USB VBUSDET levels, HDMI lane map and TMDS coupling, HDMI SBD pair use, USB-A #1 lane choice (O17) | Rockchip via SoM vendor (Forlinx) | Layout |
 | O60 | DO current per channel and AI input range from the product spec (sets TPS27S100A RILIM and the AI divider); ISO1228 RSURGE and filter setting | Trijal (spec), me (values) | Schematic freeze |

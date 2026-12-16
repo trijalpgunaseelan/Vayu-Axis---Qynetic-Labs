@@ -1,5 +1,4 @@
 blocked  lib       SoM B2B receptacle x4 (MPN unknown): connector MPN, drawing and SoM DXF with connector positions and pin 1 (O4) (owner: SoM vendor (Forlinx), via Trijal)
-blocked  lib       0456020.ER: datasheet (O20) (owner: Trijal: download)
 blocked  lib       63 V 100 uF polymer hybrid (Panasonic EEH-ZA class): datasheet (O21) (owner: Trijal: download or name part)
 blocked  lib       63 V 1000 uF electrolytic, -40 C rated: part choice and datasheet (O21) (owner: Trijal: download or name part)
 blocked  lib       Two-level pluggable terminal headers 3.5 mm + 5.08 mm power: MPN and drawing (phoenixcontact.com returns 403) (owner: Trijal: download drawings)
@@ -92,6 +91,12 @@ passed   C-geom    Vishay_WSL2010: pitch, row span and pad sizes match the drawi
 passed   D-pin1    Vishay_WSL2010: pin 1 at (-2.35, 0.0) (left), numbering counter-clockwise
 passed   D-stock   Vishay_WSL2010: no stock equivalent; pin 1 checked on the render against the drawing (docs/03-library.md)
 passed   F-temp    WSL2010R0500FEA: -65 to 170 °C (operating); '-65 to +170' on p2
+passed   A-pins    0456020.ER: stock KiCad Device:Fuse pins ['1', '2']; mapping per 2-terminal
+passed   B-match   0456020.ER: 2 pins = pads of Littelfuse_456_NANO2_20A
+passed   C-geom    Littelfuse_456_NANO2_20A: pitch, row span and pad sizes match the drawing numbers
+passed   D-pin1    Littelfuse_456_NANO2_20A: pin 1 at (-4.675, 0.0) (left), numbering counter-clockwise
+passed   D-stock   Littelfuse_456_NANO2_20A: no stock equivalent; pin 1 checked on the render against the drawing (docs/03-library.md)
+passed   F-temp    0456020.ER: -55 to 125 °C (operating, with proper derating); 'with proper derating' on p3
 passed   A-pins    TPS56637RPAR: 10 pins found in TPS56637.pdf p3 (10 by table; SLVSEG1 Pin Functions)
 passed   B-match   TPS56637RPAR: 10 pins = pads of TI_RPA0010A_VQFN-HR-10_3x3mm
 passed   C-geom    TI_RPA0010A_VQFN-HR-10_3x3mm: pitch, row span and pad sizes match the drawing numbers
@@ -110,6 +115,18 @@ passed   C-geom    TI_DBV0005A_SOT-23-5: pitch, row span and pad sizes match the
 passed   D-pin1    TI_DBV0005A_SOT-23-5: pin 1 at (-1.3, -0.95) (top-left), numbering counter-clockwise
 passed   D-stock   TI_DBV0005A_SOT-23-5: 5 pads point the same way as KiCad Package_TO_SOT_SMD/SOT-23-5
 passed   F-temp    TLV75518PDBVR: -40 to 125 °C (TA (op temp, orderable TLV75518PDBVR)); 'TLV75518PDBVR' on p26
+passed   A-pins    TLV76750DRVR: 7 pins found in TLV767.pdf p3,4 (5 by table, 1 by figure, 1 by EP; SLVSE84D Table 5-1 (DRV fixed column))
+passed   B-match   TLV76750DRVR: 7 pins = pads of TI_DRV0006A_WSON-6_2x2mm_P0.65mm
+passed   C-geom    TI_DRV0006A_WSON-6_2x2mm_P0.65mm: pitch, row span and pad sizes match the drawing numbers
+passed   D-pin1    TI_DRV0006A_WSON-6_2x2mm_P0.65mm: pin 1 at (-0.975, -0.65) (top-left), numbering counter-clockwise
+passed   D-stock   TI_DRV0006A_WSON-6_2x2mm_P0.65mm: 6 pads point the same way as KiCad Package_SON/WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm
+passed   F-temp    TLV76750DRVR: -40 to 125 °C (TA (op temp, orderable TLV76750DRVR)); 'TLV76750DRVR' on p27
+passed   A-pins    TMP117AIDRVR: 6 pins found in TMP117.pdf p4 (6 by table; SNOSD82D Table 5-1 (WSON column))
+passed   B-match   TMP117AIDRVR: 6 pins = pads of TI_DRV0006B_WSON-6_2x2mm_P0.65mm
+passed   C-geom    TI_DRV0006B_WSON-6_2x2mm_P0.65mm: pitch, row span and pad sizes match the drawing numbers
+passed   D-pin1    TI_DRV0006B_WSON-6_2x2mm_P0.65mm: pin 1 at (-0.975, -0.65) (top-left), numbering counter-clockwise
+passed   D-stock   TI_DRV0006B_WSON-6_2x2mm_P0.65mm: 6 pads point the same way as KiCad Package_SON/WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm
+passed   F-temp    TMP117AIDRVR: -55 to 150 °C (TA (orderable TMP117AIDRVR)); 'TMP117AIDRVR' on p46
 passed   A-pins    TPS25940AQRVCRQ1: 21 pins found in TPS25940-Q1.pdf p4 (10 by hand-checked, 10 by table, 1 by EP; SLVSDJ0E Table 6-1)
 passed   B-match   TPS25940AQRVCRQ1: 21 pins = pads of TI_RVC0020A_WQFN-20_3x4mm_P0.5mm_EP1.6x2.6mm
 passed   C-geom    TI_RVC0020A_WQFN-20_3x4mm_P0.5mm_EP1.6x2.6mm: pitch, row span and pad sizes match the drawing numbers
@@ -290,7 +307,7 @@ passed   C-geom    Microchip_CDFN2520-4LD_2.5x2.0mm: pitch, row span and pad siz
 passed   D-pin1    Microchip_CDFN2520-4LD_2.5x2.0mm: pin 1 at (-0.775, -0.825) (top-left), numbering counter-clockwise
 passed   D-stock   Microchip_CDFN2520-4LD_2.5x2.0mm: no stock equivalent; pin 1 checked on the render against the drawing (docs/03-library.md)
 passed   F-temp    DSC1001DL5-040.0000: -40 to 105 °C (TA, ordering option L); '+105 °C Ordering Option L' on p6
-passed   E-load    kicad-cli fp export svg: 45 of 45 footprints rendered (exit 0)
-passed   E-load    kicad-cli sym export svg: 37 files for 37 symbols (exit 0)
+passed   E-load    kicad-cli fp export svg: 48 of 48 footprints rendered (exit 0)
+passed   E-load    kicad-cli sym export svg: 39 files for 39 symbols (exit 0)
 passed   E-load    kicad-cli sym upgrade parses the library (exit 0)
-warning  stage3    284 checks passed, 0 failed; 45 footprints, 37 symbols built; 11 parts blocked on vendor drawings or datasheets
+warning  stage3    302 checks passed, 0 failed; 48 footprints, 39 symbols built; 10 parts blocked on vendor drawings or datasheets
