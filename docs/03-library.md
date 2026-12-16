@@ -207,6 +207,15 @@ Added on 14 December 2026 for the main board: Infineon SLB9672, TI DP83867, Micr
 
 TPS2116, TPD1E10B06, ESD351 and TPS7A20 were fetched as candidates and are not used. They are in `archive/datasheets-unused/`.
 
+Added on 16 December 2026 for the Stage 4 schematic (docs/04-schematic.md):
+- **TI:** TLV767 (TLV76750DRVR, isolated-group post-regulator, D34) and ESD2CAN24-Q1 (CAN bus TVS).
+- **Littelfuse:** 456 series (0456020.ER input fuse; the "Recommended Pad Layout" is the source for the F1/F2 footprint).
+- **GCT:** USB4105 (USB-C, −40 to +85 °C) and SIM8060 (nano-SIM, −20 to +85 °C, which fails the −40 °C rule: O56).
+- **Hirose:** DM3AT microSD (−25 to +85 °C), kept as the evidence for D27.
+- **Würth:** 74990101210, a magjack candidate (O57).
+
+The project symbols written by the schematic generator (`hardware/kicad/vayu-axis/vayu-axis-main.kicad_sym`) are not Stage 3 library parts. They cover the SoM connector halves, the TLV767 in WSON-6, a nano-SIM symbol with a shield pin, a magjack placeholder, a 2N7002 symbol, and M.2 socket copies with retyped clock pins. The TLV767 uses the stock WSON-6 2 × 2 mm footprint. That footprint is to be checked against TI DRV0006A before layout.
+
 ---
 
 Qynetic Labs Private Limited · qyneticlabs.com · Confidential

@@ -1,0 +1,877 @@
+ref	value	footprint	mpn	dnp	sheet
+BT1101	BR1632A		Panasonic BR1632A/HAN or tabbed variant (-40 to +125 C) [CONFIRM tab code]		11-housekeeping
+C1	100n 100V X7R	Capacitor_SMD:C_0805_2012Metric	100 nF 100 V X7R 0805 [CONFIRM]		01-power-input
+C2	100n 100V X7R	Capacitor_SMD:C_0805_2012Metric	100 nF 100 V X7R 0805 [CONFIRM]		01-power-input
+C11	1u 100V	Capacitor_SMD:C_0805_2012Metric			01-power-input
+C12	100n 25V	Capacitor_SMD:C_0603_1608Metric			01-power-input
+C21	1u 100V	Capacitor_SMD:C_0805_2012Metric			01-power-input
+C22	100n 25V	Capacitor_SMD:C_0603_1608Metric			01-power-input
+C30	100u 63V hybrid	Capacitor_SMD:CP_Elec_10x12.6	KEMET A780MS107M1JLAV030		01-power-input
+C31	100u 63V hybrid	Capacitor_SMD:CP_Elec_10x12.6	KEMET A780MS107M1JLAV030		01-power-input
+C32	100u 63V hybrid	Capacitor_SMD:CP_Elec_10x12.6	KEMET A780MS107M1JLAV030		01-power-input
+C33	2u2 100V X7R	Capacitor_SMD:C_1210_3225Metric	2.2 uF 100 V X7R 1210 [CONFIRM]		01-power-input
+C34	2u2 100V X7R	Capacitor_SMD:C_1210_3225Metric	2.2 uF 100 V X7R 1210 [CONFIRM]		01-power-input
+C35	2u2 100V X7R	Capacitor_SMD:C_1210_3225Metric	2.2 uF 100 V X7R 1210 [CONFIRM]		01-power-input
+C36	2u2 100V X7R	Capacitor_SMD:C_1210_3225Metric	2.2 uF 100 V X7R 1210 [CONFIRM]		01-power-input
+C40	1u 100V	Capacitor_SMD:C_0805_2012Metric			01-power-input
+C41	10u 10V X7R	Capacitor_SMD:C_0805_2012Metric			01-power-input
+C42	10u 10V X7R	Capacitor_SMD:C_0805_2012Metric			01-power-input
+C43	18n	Capacitor_SMD:C_0603_1608Metric			01-power-input
+C44	47n	Capacitor_SMD:C_0603_1608Metric			01-power-input
+C45	1n8	Capacitor_SMD:C_0603_1608Metric			01-power-input
+C46	100n 25V	Capacitor_SMD:C_0603_1608Metric			01-power-input
+C47	100n 25V	Capacitor_SMD:C_0603_1608Metric			01-power-input
+C48	180p C0G	Capacitor_SMD:C_0603_1608Metric			01-power-input
+C50	22u 25V X7R	Capacitor_SMD:C_1210_3225Metric	22 uF 25 V X7R 1210 [CONFIRM]		01-power-input
+C51	22u 25V X7R	Capacitor_SMD:C_1210_3225Metric	22 uF 25 V X7R 1210 [CONFIRM]		01-power-input
+C52	22u 25V X7R	Capacitor_SMD:C_1210_3225Metric	22 uF 25 V X7R 1210 [CONFIRM]		01-power-input
+C53	22u 25V X7R	Capacitor_SMD:C_1210_3225Metric	22 uF 25 V X7R 1210 [CONFIRM]		01-power-input
+C54	100u 25V polymer	Capacitor_SMD:CP_Elec_6.3x7.7	Panasonic EEH-ZA1E101XP		01-power-input
+C55	100u 25V polymer	Capacitor_SMD:CP_Elec_6.3x7.7	Panasonic EEH-ZA1E101XP		01-power-input
+C60	1n	Capacitor_SMD:C_0603_1608Metric			01-power-input
+C61	100n 25V	Capacitor_SMD:C_0603_1608Metric			01-power-input
+C70	1u 25V	Capacitor_SMD:C_0603_1608Metric			01-power-input
+C71	2u2 10V	Capacitor_SMD:C_0603_1608Metric			01-power-input
+C72	220n	Capacitor_SMD:C_0603_1608Metric			01-power-input
+C73	22n	Capacitor_SMD:C_0603_1608Metric			01-power-input
+C74	220p C0G	Capacitor_SMD:C_0603_1608Metric			01-power-input
+C75	100p C0G	Capacitor_SMD:C_0603_1608Metric			01-power-input
+C76	10u 50V X7R	Capacitor_SMD:C_1210_3225Metric	10 uF 50 V X7R 1210 [CONFIRM]		01-power-input
+C80	1000u 63V	Capacitor_THT:CP_Radial_D16.0mm_P7.50mm	Vishay MAL215058102E3 (150 RMI 1000 uF 63 V 16 x 31)		01-power-input
+C81	1000u 63V	Capacitor_THT:CP_Radial_D16.0mm_P7.50mm	Vishay MAL215058102E3 (150 RMI 1000 uF 63 V 16 x 31)		01-power-input
+C82	1000u 63V	Capacitor_THT:CP_Radial_D16.0mm_P7.50mm	Vishay MAL215058102E3 (150 RMI 1000 uF 63 V 16 x 31)		01-power-input
+C83	1000u 63V	Capacitor_THT:CP_Radial_D16.0mm_P7.50mm	Vishay MAL215058102E3 (150 RMI 1000 uF 63 V 16 x 31)		01-power-input
+C84	1000u 63V	Capacitor_THT:CP_Radial_D16.0mm_P7.50mm	Vishay MAL215058102E3 (150 RMI 1000 uF 63 V 16 x 31)		01-power-input
+C90	220n 25V	Capacitor_SMD:C_0603_1608Metric			01-power-input
+C91	22n 100V	Capacitor_SMD:C_0805_2012Metric			01-power-input
+C92	100n 100V	Capacitor_SMD:C_0805_2012Metric			01-power-input
+C101	4n7 2kV	Capacitor_SMD:C_1812_4532Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		01-power-input
+C102	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		01-power-input
+C201	10u 25V X7R	Capacitor_SMD:C_1210_3225Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		02-pol-rails
+C202	10u 25V X7R	Capacitor_SMD:C_1210_3225Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		02-pol-rails
+C203	100n 50V	Capacitor_SMD:C_0603_1608Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		02-pol-rails
+C204	100n 25V	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		02-pol-rails
+C205	22u 25V X7R	Capacitor_SMD:C_1210_3225Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		02-pol-rails
+C206	22u 25V X7R	Capacitor_SMD:C_1210_3225Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		02-pol-rails
+C207	22u 25V X7R	Capacitor_SMD:C_1210_3225Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		02-pol-rails
+C208	150p C0G	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]	DNP	02-pol-rails
+C209	10u 25V X7R	Capacitor_SMD:C_1210_3225Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		02-pol-rails
+C210	10u 25V X7R	Capacitor_SMD:C_1210_3225Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		02-pol-rails
+C211	100n 50V	Capacitor_SMD:C_0603_1608Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		02-pol-rails
+C212	100n 25V	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		02-pol-rails
+C213	22u 25V X7R	Capacitor_SMD:C_1210_3225Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		02-pol-rails
+C214	22u 25V X7R	Capacitor_SMD:C_1210_3225Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		02-pol-rails
+C215	22u 25V X7R	Capacitor_SMD:C_1210_3225Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		02-pol-rails
+C216	150p C0G	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]	DNP	02-pol-rails
+C217	10u 25V X7R	Capacitor_SMD:C_1210_3225Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		02-pol-rails
+C218	10u 25V X7R	Capacitor_SMD:C_1210_3225Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		02-pol-rails
+C219	100n 50V	Capacitor_SMD:C_0603_1608Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		02-pol-rails
+C220	100n 25V	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		02-pol-rails
+C221	22u 25V X7R	Capacitor_SMD:C_1210_3225Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		02-pol-rails
+C222	22u 25V X7R	Capacitor_SMD:C_1210_3225Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		02-pol-rails
+C223	22u 25V X7R	Capacitor_SMD:C_1210_3225Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		02-pol-rails
+C224	150p C0G	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]	DNP	02-pol-rails
+C225	10u 25V X7R	Capacitor_SMD:C_1210_3225Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		02-pol-rails
+C226	100n 25V	Capacitor_SMD:C_0603_1608Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		02-pol-rails
+C227	3n3	Capacitor_SMD:C_0603_1608Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		02-pol-rails
+C228	22u 10V	Capacitor_SMD:C_0805_2012Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		02-pol-rails
+C229	22u 10V	Capacitor_SMD:C_0805_2012Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		02-pol-rails
+C230	1u 10V	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		02-pol-rails
+C231	2u2 10V	Capacitor_SMD:C_0603_1608Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		02-pol-rails
+C232	22n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		02-pol-rails
+C233	1u 25V	Capacitor_SMD:C_0603_1608Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		02-pol-rails
+C234	10u 10V	Capacitor_SMD:C_0805_2012Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		02-pol-rails
+C235	22n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		02-pol-rails
+C236	1u 25V	Capacitor_SMD:C_0603_1608Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		02-pol-rails
+C237	10u 10V	Capacitor_SMD:C_0805_2012Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		02-pol-rails
+C238	22n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		02-pol-rails
+C239	1u 25V	Capacitor_SMD:C_0603_1608Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		02-pol-rails
+C240	10u 10V	Capacitor_SMD:C_0805_2012Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		02-pol-rails
+C241	22n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		02-pol-rails
+C242	1u 25V	Capacitor_SMD:C_0603_1608Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		02-pol-rails
+C243	10u 10V	Capacitor_SMD:C_0805_2012Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		02-pol-rails
+C244	22n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		02-pol-rails
+C245	1u 25V	Capacitor_SMD:C_0603_1608Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		02-pol-rails
+C246	10u 10V	Capacitor_SMD:C_0805_2012Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		02-pol-rails
+C247	22n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		02-pol-rails
+C248	1u 25V	Capacitor_SMD:C_0603_1608Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		02-pol-rails
+C249	10u 10V	Capacitor_SMD:C_0805_2012Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		02-pol-rails
+C301	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		03-som
+C401	10u 10V	Capacitor_SMD:C_0805_2012Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		04-ethernet
+C402	3n3	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		04-ethernet
+C403	22u 6V3	Capacitor_SMD:C_0805_2012Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		04-ethernet
+C404	22u 6V3	Capacitor_SMD:C_0805_2012Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		04-ethernet
+C405	1u 10V	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		04-ethernet
+C406	2u2 10V	Capacitor_SMD:C_0603_1608Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		04-ethernet
+C407	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		04-ethernet
+C408	27p C0G	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		04-ethernet
+C409	27p C0G	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		04-ethernet
+C410	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		04-ethernet
+C411	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		04-ethernet
+C412	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		04-ethernet
+C413	10u 10V	Capacitor_SMD:C_0805_2012Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		04-ethernet
+C414	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		04-ethernet
+C415	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		04-ethernet
+C416	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		04-ethernet
+C417	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		04-ethernet
+C418	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		04-ethernet
+C419	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		04-ethernet
+C420	10u 10V	Capacitor_SMD:C_0805_2012Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		04-ethernet
+C421	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		04-ethernet
+C422	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		04-ethernet
+C423	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		04-ethernet
+C424	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		04-ethernet
+C425	1u 10V	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		04-ethernet
+C426	2u2 10V	Capacitor_SMD:C_0603_1608Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		04-ethernet
+C427	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		04-ethernet
+C428	27p C0G	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		04-ethernet
+C429	27p C0G	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		04-ethernet
+C430	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		04-ethernet
+C431	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		04-ethernet
+C432	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		04-ethernet
+C433	10u 10V	Capacitor_SMD:C_0805_2012Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		04-ethernet
+C434	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		04-ethernet
+C435	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		04-ethernet
+C436	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		04-ethernet
+C437	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		04-ethernet
+C438	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		04-ethernet
+C439	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		04-ethernet
+C440	10u 10V	Capacitor_SMD:C_0805_2012Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		04-ethernet
+C441	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		04-ethernet
+C442	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		04-ethernet
+C443	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		04-ethernet
+C444	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		04-ethernet
+C501	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		05-usb-hdmi
+C502	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		05-usb-hdmi
+C503	100u 10V	Capacitor_SMD:C_1206_3216Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		05-usb-hdmi
+C504	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		05-usb-hdmi
+C505	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		05-usb-hdmi
+C506	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		05-usb-hdmi
+C507	100u 10V	Capacitor_SMD:C_1206_3216Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		05-usb-hdmi
+C508	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		05-usb-hdmi
+C509	1u 10V	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		05-usb-hdmi
+C510	1u 10V	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		05-usb-hdmi
+C511	1u 10V	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		05-usb-hdmi
+C512	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		05-usb-hdmi
+C601	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		06-pcie-m2
+C602	10u 10V	Capacitor_SMD:C_0805_2012Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		06-pcie-m2
+C603	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		06-pcie-m2
+C604	10u 10V	Capacitor_SMD:C_0805_2012Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		06-pcie-m2
+C605	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		06-pcie-m2
+C606	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		06-pcie-m2
+C607	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		06-pcie-m2
+C608	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		06-pcie-m2
+C609	220n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		06-pcie-m2
+C610	220n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		06-pcie-m2
+C611	220n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		06-pcie-m2
+C612	220n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		06-pcie-m2
+C613	22u 6V3	Capacitor_SMD:C_0805_2012Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		06-pcie-m2
+C614	22u 6V3	Capacitor_SMD:C_0805_2012Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		06-pcie-m2
+C615	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		06-pcie-m2
+C616	220n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		06-pcie-m2
+C617	220n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		06-pcie-m2
+C618	220n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		06-pcie-m2
+C619	220n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		06-pcie-m2
+C620	22u 6V3	Capacitor_SMD:C_0805_2012Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		06-pcie-m2
+C621	22u 6V3	Capacitor_SMD:C_0805_2012Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		06-pcie-m2
+C622	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		06-pcie-m2
+C623	220n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		06-pcie-m2
+C624	220n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		06-pcie-m2
+C625	22u 6V3	Capacitor_SMD:C_0805_2012Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		06-pcie-m2
+C626	22u 6V3	Capacitor_SMD:C_0805_2012Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		06-pcie-m2
+C627	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		06-pcie-m2
+C628	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		06-pcie-m2
+C629	220n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		06-pcie-m2
+C630	220n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		06-pcie-m2
+C631	22u 6V3	Capacitor_SMD:C_0805_2012Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		06-pcie-m2
+C632	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		06-pcie-m2
+C701	10u 10V	Capacitor_SMD:C_0805_2012Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		07-canfd
+C702	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		07-canfd
+C703	10u 16V	Capacitor_SMD:C_0805_2012Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		07-canfd
+C704	10u 16V	Capacitor_SMD:C_0805_2012Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		07-canfd
+C705	10u 10V	Capacitor_SMD:C_0805_2012Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		07-canfd
+C706	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		07-canfd
+C707	1u 10V	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		07-canfd
+C708	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		07-canfd
+C709	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		07-canfd
+C710	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		07-canfd
+C711	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		07-canfd
+C712	4u7 10V	Capacitor_SMD:C_0805_2012Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		07-canfd
+C713	4n7 50V	Capacitor_SMD:C_0603_1608Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]	DNP	07-canfd
+C714	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		07-canfd
+C715	1u 10V	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		07-canfd
+C716	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		07-canfd
+C717	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		07-canfd
+C718	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		07-canfd
+C719	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		07-canfd
+C720	4u7 10V	Capacitor_SMD:C_0805_2012Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		07-canfd
+C721	4n7 50V	Capacitor_SMD:C_0603_1608Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]	DNP	07-canfd
+C722	10u 10V	Capacitor_SMD:C_0805_2012Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		07-canfd
+C723	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		07-canfd
+C724	10u 16V	Capacitor_SMD:C_0805_2012Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		07-canfd
+C725	10u 16V	Capacitor_SMD:C_0805_2012Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		07-canfd
+C726	10u 10V	Capacitor_SMD:C_0805_2012Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		07-canfd
+C727	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		07-canfd
+C728	1u 10V	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		07-canfd
+C729	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		07-canfd
+C730	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		07-canfd
+C731	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		07-canfd
+C732	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		07-canfd
+C733	4u7 10V	Capacitor_SMD:C_0805_2012Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		07-canfd
+C734	4n7 50V	Capacitor_SMD:C_0603_1608Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]	DNP	07-canfd
+C735	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		07-canfd
+C736	1u 10V	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		07-canfd
+C737	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		07-canfd
+C738	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		07-canfd
+C739	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		07-canfd
+C740	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		07-canfd
+C741	4u7 10V	Capacitor_SMD:C_0805_2012Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		07-canfd
+C742	4n7 50V	Capacitor_SMD:C_0603_1608Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]	DNP	07-canfd
+C801	10u 10V	Capacitor_SMD:C_0805_2012Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		08-rs485
+C802	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		08-rs485
+C803	10u 16V	Capacitor_SMD:C_0805_2012Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		08-rs485
+C804	10u 16V	Capacitor_SMD:C_0805_2012Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		08-rs485
+C805	10u 10V	Capacitor_SMD:C_0805_2012Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		08-rs485
+C806	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		08-rs485
+C807	1u 10V	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		08-rs485
+C808	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		08-rs485
+C809	1u 10V	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		08-rs485
+C810	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		08-rs485
+C811	1u 10V	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		08-rs485
+C812	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		08-rs485
+C813	1u 10V	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		08-rs485
+C814	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		08-rs485
+C815	1u 10V	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		08-rs485
+C816	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		08-rs485
+C817	1u 10V	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		08-rs485
+C818	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		08-rs485
+C819	1u 10V	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		08-rs485
+C820	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		08-rs485
+C821	1u 10V	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		08-rs485
+C822	10u 10V	Capacitor_SMD:C_0805_2012Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		08-rs485
+C823	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		08-rs485
+C824	10u 16V	Capacitor_SMD:C_0805_2012Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		08-rs485
+C825	10u 16V	Capacitor_SMD:C_0805_2012Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		08-rs485
+C826	10u 10V	Capacitor_SMD:C_0805_2012Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		08-rs485
+C827	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		08-rs485
+C828	1u 10V	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		08-rs485
+C829	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		08-rs485
+C830	1u 10V	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		08-rs485
+C831	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		08-rs485
+C832	1u 10V	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		08-rs485
+C833	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		08-rs485
+C834	1u 10V	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		08-rs485
+C835	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		08-rs485
+C836	1u 10V	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		08-rs485
+C837	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		08-rs485
+C838	1u 10V	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		08-rs485
+C839	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		08-rs485
+C840	1u 10V	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		08-rs485
+C841	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		08-rs485
+C842	1u 10V	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		08-rs485
+C901	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		09-rs232
+C902	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		09-rs232
+C903	4u7 10V	Capacitor_SMD:C_0805_2012Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		09-rs232
+C904	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		09-rs232
+C905	10p C0G	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		09-rs232
+C906	10p C0G	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		09-rs232
+C907	10u 10V	Capacitor_SMD:C_0805_2012Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		09-rs232
+C908	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		09-rs232
+C909	10u 10V	Capacitor_SMD:C_0805_2012Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		09-rs232
+C910	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		09-rs232
+C911	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		09-rs232
+C912	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		09-rs232
+C913	47n 16V	Capacitor_SMD:C_0603_1608Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		09-rs232
+C914	330n 16V	Capacitor_SMD:C_0603_1608Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		09-rs232
+C915	330n 16V	Capacitor_SMD:C_0603_1608Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		09-rs232
+C916	330n 16V	Capacitor_SMD:C_0603_1608Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		09-rs232
+C917	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		09-rs232
+C918	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		09-rs232
+C919	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		09-rs232
+C920	47n 16V	Capacitor_SMD:C_0603_1608Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		09-rs232
+C921	330n 16V	Capacitor_SMD:C_0603_1608Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		09-rs232
+C922	330n 16V	Capacitor_SMD:C_0603_1608Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		09-rs232
+C923	330n 16V	Capacitor_SMD:C_0603_1608Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		09-rs232
+C924	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		09-rs232
+C1001	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		10-dio
+C1002	1u 10V	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		10-dio
+C1003	4u7 50V	Capacitor_SMD:C_1206_3216Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		10-dio
+C1004	1n 50V	Capacitor_SMD:C_0603_1608Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		10-dio
+C1005	1n 50V	Capacitor_SMD:C_0603_1608Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]	DNP	10-dio
+C1006	1n 50V	Capacitor_SMD:C_0603_1608Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]	DNP	10-dio
+C1007	1n 50V	Capacitor_SMD:C_0603_1608Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]	DNP	10-dio
+C1008	1n 50V	Capacitor_SMD:C_0603_1608Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]	DNP	10-dio
+C1009	1n 50V	Capacitor_SMD:C_0603_1608Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]	DNP	10-dio
+C1010	1n 50V	Capacitor_SMD:C_0603_1608Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]	DNP	10-dio
+C1011	1n 50V	Capacitor_SMD:C_0603_1608Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]	DNP	10-dio
+C1012	1n 50V	Capacitor_SMD:C_0603_1608Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]	DNP	10-dio
+C1013	10u 10V	Capacitor_SMD:C_0805_2012Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		10-dio
+C1014	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		10-dio
+C1015	10u 10V	Capacitor_SMD:C_0805_2012Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		10-dio
+C1016	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		10-dio
+C1017	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		10-dio
+C1018	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		10-dio
+C1019	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		10-dio
+C1020	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		10-dio
+C1021	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		10-dio
+C1022	220n 50V	Capacitor_SMD:C_0805_2012Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		10-dio
+C1023	22n 50V	Capacitor_SMD:C_0603_1608Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		10-dio
+C1024	4n7 50V	Capacitor_SMD:C_0603_1608Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		10-dio
+C1025	22n 50V	Capacitor_SMD:C_0603_1608Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		10-dio
+C1026	4n7 50V	Capacitor_SMD:C_0603_1608Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		10-dio
+C1027	22n 50V	Capacitor_SMD:C_0603_1608Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		10-dio
+C1028	4n7 50V	Capacitor_SMD:C_0603_1608Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		10-dio
+C1029	22n 50V	Capacitor_SMD:C_0603_1608Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		10-dio
+C1030	4n7 50V	Capacitor_SMD:C_0603_1608Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		10-dio
+C1031	22n 50V	Capacitor_SMD:C_0603_1608Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		10-dio
+C1032	4n7 50V	Capacitor_SMD:C_0603_1608Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		10-dio
+C1033	22n 50V	Capacitor_SMD:C_0603_1608Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		10-dio
+C1034	4n7 50V	Capacitor_SMD:C_0603_1608Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		10-dio
+C1035	22n 50V	Capacitor_SMD:C_0603_1608Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		10-dio
+C1036	4n7 50V	Capacitor_SMD:C_0603_1608Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		10-dio
+C1037	22n 50V	Capacitor_SMD:C_0603_1608Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		10-dio
+C1038	4n7 50V	Capacitor_SMD:C_0603_1608Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		10-dio
+C1039	10u 10V	Capacitor_SMD:C_0805_2012Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]	DNP	10-dio
+C1040	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]	DNP	10-dio
+C1041	10n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]	DNP	10-dio
+C1042	10n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]	DNP	10-dio
+C1043	10n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]	DNP	10-dio
+C1044	10n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]	DNP	10-dio
+C1101	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		11-housekeeping
+C1102	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		11-housekeeping
+C1103	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		11-housekeeping
+C1104	10u 10V	Capacitor_SMD:C_0805_2012Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		11-housekeeping
+C1105	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		11-housekeeping
+C1106	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		11-housekeeping
+C1107	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		11-housekeeping
+C1108	10p C0G	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		11-housekeeping
+C1109	10p C0G	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		11-housekeeping
+C1110	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		11-housekeeping
+C1111	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		11-housekeeping
+C1112	100n	Capacitor_SMD:C_0402_1005Metric	X7R/C0G MLCC, rated -55 to +125 C (D18) [CONFIRM part number in BOM]		11-housekeeping
+D1	SMC50J48CA	VayuAxis:ST_SMC_DO-214AB	ST SMC50J48CA		01-power-input
+D2	SMC50J48CA	VayuAxis:ST_SMC_DO-214AB	ST SMC50J48CA		01-power-input
+D5	STPS1H100A	VayuAxis:ST_SMA_DO-214AC	ST STPS1H100A		01-power-input
+D6	STPS1H100A	VayuAxis:ST_SMA_DO-214AC	ST STPS1H100A		01-power-input
+D7	STPS3H100U	VayuAxis:ST_SMB_DO-214AA	ST STPS3H100U		01-power-input
+D501	TPD4E05U06	VayuAxis:TI_DQA0010A_USON-10_1x2.5mm_P0.5mm	TI TPD4E05U06DQAR		05-usb-hdmi
+D502	TPD2E2U06	VayuAxis:TI_DRL0005A_SOT-5X3	TI TPD2E2U06DRLR		05-usb-hdmi
+D503	TPD4E05U06	VayuAxis:TI_DQA0010A_USON-10_1x2.5mm_P0.5mm	TI TPD4E05U06DQAR		05-usb-hdmi
+D504	TPD2E2U06	VayuAxis:TI_DRL0005A_SOT-5X3	TI TPD2E2U06DRLR		05-usb-hdmi
+D505	TPD2E2U06	VayuAxis:TI_DRL0005A_SOT-5X3	TI TPD2E2U06DRLR		05-usb-hdmi
+D506	TPD4E05U06	VayuAxis:TI_DQA0010A_USON-10_1x2.5mm_P0.5mm	TI TPD4E05U06DQAR		05-usb-hdmi
+D507	TPD4E05U06	VayuAxis:TI_DQA0010A_USON-10_1x2.5mm_P0.5mm	TI TPD4E05U06DQAR		05-usb-hdmi
+D508	TPD4E05U06	VayuAxis:TI_DQA0010A_USON-10_1x2.5mm_P0.5mm	TI TPD4E05U06DQAR		05-usb-hdmi
+D601	TPD4E05U06	VayuAxis:TI_DQA0010A_USON-10_1x2.5mm_P0.5mm	TI TPD4E05U06DQAR		06-pcie-m2
+D701	BAT54C	Package_TO_SOT_SMD:SOT-23	ST BAT54CFILM (Tj -40 to +150 C, BAT54 data sheet Table 2)		07-canfd
+D702	ESD2CAN24-Q1	Package_TO_SOT_SMD:SOT-23	TI ESD2CAN24QDBZRQ1 (-55 to +150 C, ESD2CAN24-Q1 data sheet sec. 7) [CONFIRM order code]		07-canfd
+D703	ESD2CAN24-Q1	Package_TO_SOT_SMD:SOT-23	TI ESD2CAN24QDBZRQ1 (-55 to +150 C, ESD2CAN24-Q1 data sheet sec. 7) [CONFIRM order code]		07-canfd
+D704	BAT54C	Package_TO_SOT_SMD:SOT-23	ST BAT54CFILM (Tj -40 to +150 C, BAT54 data sheet Table 2)		07-canfd
+D705	ESD2CAN24-Q1	Package_TO_SOT_SMD:SOT-23	TI ESD2CAN24QDBZRQ1 (-55 to +150 C, ESD2CAN24-Q1 data sheet sec. 7) [CONFIRM order code]		07-canfd
+D706	ESD2CAN24-Q1	Package_TO_SOT_SMD:SOT-23	TI ESD2CAN24QDBZRQ1 (-55 to +150 C, ESD2CAN24-Q1 data sheet sec. 7) [CONFIRM order code]		07-canfd
+D801	BAT54C	Package_TO_SOT_SMD:SOT-23	ST BAT54CFILM (Tj -40 to +150 C, BAT54 data sheet Table 2)		08-rs485
+D802	SM712	Package_TO_SOT_SMD:SOT-23	Semtech SM712.TCT, -7/+12 V asymmetric [CONFIRM -40 C rating: data sheet download failed]		08-rs485
+D803	SM712	Package_TO_SOT_SMD:SOT-23	Semtech SM712.TCT, -7/+12 V asymmetric [CONFIRM -40 C rating: data sheet download failed]		08-rs485
+D804	SM712	Package_TO_SOT_SMD:SOT-23	Semtech SM712.TCT, -7/+12 V asymmetric [CONFIRM -40 C rating: data sheet download failed]		08-rs485
+D805	SM712	Package_TO_SOT_SMD:SOT-23	Semtech SM712.TCT, -7/+12 V asymmetric [CONFIRM -40 C rating: data sheet download failed]		08-rs485
+D806	BAT54C	Package_TO_SOT_SMD:SOT-23	ST BAT54CFILM (Tj -40 to +150 C, BAT54 data sheet Table 2)		08-rs485
+D807	SM712	Package_TO_SOT_SMD:SOT-23	Semtech SM712.TCT, -7/+12 V asymmetric [CONFIRM -40 C rating: data sheet download failed]		08-rs485
+D808	SM712	Package_TO_SOT_SMD:SOT-23	Semtech SM712.TCT, -7/+12 V asymmetric [CONFIRM -40 C rating: data sheet download failed]		08-rs485
+D809	SM712	Package_TO_SOT_SMD:SOT-23	Semtech SM712.TCT, -7/+12 V asymmetric [CONFIRM -40 C rating: data sheet download failed]		08-rs485
+D810	SM712	Package_TO_SOT_SMD:SOT-23	Semtech SM712.TCT, -7/+12 V asymmetric [CONFIRM -40 C rating: data sheet download failed]		08-rs485
+D1001	DI LED green	LED_SMD:LED_0603_1608Metric	0603 LED, -40 to +100 C or wider [CONFIRM part number]		10-dio
+D1002	DI LED green	LED_SMD:LED_0603_1608Metric	0603 LED, -40 to +100 C or wider [CONFIRM part number]		10-dio
+D1003	DI LED green	LED_SMD:LED_0603_1608Metric	0603 LED, -40 to +100 C or wider [CONFIRM part number]		10-dio
+D1004	DI LED green	LED_SMD:LED_0603_1608Metric	0603 LED, -40 to +100 C or wider [CONFIRM part number]		10-dio
+D1005	DI LED green	LED_SMD:LED_0603_1608Metric	0603 LED, -40 to +100 C or wider [CONFIRM part number]		10-dio
+D1006	DI LED green	LED_SMD:LED_0603_1608Metric	0603 LED, -40 to +100 C or wider [CONFIRM part number]		10-dio
+D1007	DI LED green	LED_SMD:LED_0603_1608Metric	0603 LED, -40 to +100 C or wider [CONFIRM part number]		10-dio
+D1008	DI LED green	LED_SMD:LED_0603_1608Metric	0603 LED, -40 to +100 C or wider [CONFIRM part number]		10-dio
+D1009	36V TVS	VayuAxis:ST_SMB_DO-214AA	36 V unidirectional TVS, SMB [CONFIRM MPN and rating]		10-dio
+D1101	BAT54J	Diode_SMD:D_SOD-323	ST BAT54JFILM (Tj -40 to +150 C, BAT54 data sheet)		11-housekeeping
+D1102	LED green	LED_SMD:LED_0603_1608Metric	0603 LED, -40 to +100 C or wider [CONFIRM part number]		11-housekeeping
+D1103	LED red	LED_SMD:LED_0603_1608Metric	0603 LED, -40 to +100 C or wider [CONFIRM part number]		11-housekeeping
+F1	20 A 125 V		Littelfuse 0456020.ER		01-power-input
+F2	20 A 125 V		Littelfuse 0456020.ER		01-power-input
+FB601	600R@100MHz	Inductor_SMD:L_0603_1608Metric	Murata BLM18 series, -55 to +125 C [CONFIRM part number]		06-pcie-m2
+H601	M.2 standoff AI	MountingHole:MountingHole_2.5mm_Pad	M.2 standoff, M2 [CONFIRM part]		06-pcie-m2
+H602	M.2 standoff NVMe	MountingHole:MountingHole_2.5mm_Pad	M.2 standoff, M2 [CONFIRM part]		06-pcie-m2
+H603	M.2 standoff Key-B	MountingHole:MountingHole_2.5mm_Pad	M.2 standoff, M2 [CONFIRM part]		06-pcie-m2
+H604	M.2 standoff Key-E	MountingHole:MountingHole_2.5mm_Pad	M.2 standoff, M2 [CONFIRM part]		06-pcie-m2
+J1	VIN A 9-36 V	Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal	Phoenix Contact MSTBA 2,5/2-G-5,08 (1757242) [CONFIRM order code and -40 C rating]		01-power-input
+J2	VIN B 9-36 V	Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal	Phoenix Contact MSTBA 2,5/2-G-5,08 (1757242) [CONFIRM order code and -40 C rating]		01-power-input
+J3	FE bond to enclosure / DIN clip	MountingHole:MountingHole_3.2mm_M3_Pad			01-power-input
+J401	RJ45 GbE magjack ETH1		Industrial GbE RJ45 with magnetics and LEDs, -40 to +85 C or wider [O57]		04-ethernet
+J402	RJ45 GbE magjack ETH2		Industrial GbE RJ45 with magnetics and LEDs, -40 to +85 C or wider [O57]		04-ethernet
+J501	USB-A 1 (USB 3)	Connector_USB:USB3_A_Receptacle_Wuerth_692122030100	Wurth 692122030100 [CONFIRM -40 C rating, O56]		05-usb-hdmi
+J502	USB-A 2 (USB 3)	Connector_USB:USB3_A_Receptacle_Wuerth_692122030100	Wurth 692122030100 [CONFIRM -40 C rating, O56]		05-usb-hdmi
+J503	USB-C service	Connector_USB:USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal	GCT USB4105-GF-A (-40 to +85 C, GCT data sheet via LCSC C3020560)		05-usb-hdmi
+J504	HDMI	Connector_Video:HDMI_A_Molex_208658-1001_Horizontal	Molex 208658-1001 [CONFIRM -40 C rating: LCSC data sheet was the wrong product, O56]		05-usb-hdmi
+J601	M.2 Key-M AI (2280)		TE 1-2199230-5 M.2 Key-M socket [CONFIRM -40 C rating]		06-pcie-m2
+J602	M.2 Key-M NVMe (2280)		TE 1-2199230-5 M.2 Key-M socket [CONFIRM -40 C rating]		06-pcie-m2
+J603	M.2 Key-B modem (3042/3052)		M.2 Key-B socket [MPN, CONFIRM -40 C rating]		06-pcie-m2
+J604	nano-SIM	Connector_Card:nanoSIM_GCT_SIM8060-6-0-14-00	GCT SIM8060-6-0-14-00 [-20 C only per GCT data sheet: fails the -40 C rule, O56]		06-pcie-m2
+J605	M.2 Key-E Wi-Fi (2230)		TE 1-2199230-1 M.2 Key-E socket [CONFIRM -40 C rating]		06-pcie-m2
+J701	CANA field connector	Connector_Phoenix_MC:PhoenixContact_MC_1,5_6-G-3.5_1x06_P3.50mm_Horizontal	Phoenix Contact MC 1,5/6-G-3,5 [CONFIRM order code and -40 C rating, O56]		07-canfd
+J702	CANB field connector	Connector_Phoenix_MC:PhoenixContact_MC_1,5_6-G-3.5_1x06_P3.50mm_Horizontal	Phoenix Contact MC 1,5/6-G-3,5 [CONFIRM order code and -40 C rating, O56]		07-canfd
+J801	R485A field connector	Connector_Phoenix_MC:PhoenixContact_MC_1,5_10-G-3.5_1x10_P3.50mm_Horizontal	Phoenix Contact MC 1,5/10-G-3,5 [CONFIRM order code and -40 C rating, O56]		08-rs485
+J802	R485B field connector	Connector_Phoenix_MC:PhoenixContact_MC_1,5_10-G-3.5_1x10_P3.50mm_Horizontal	Phoenix Contact MC 1,5/10-G-3,5 [CONFIRM order code and -40 C rating, O56]		08-rs485
+J901	RS232 field connector	Connector_Phoenix_MC:PhoenixContact_MC_1,5_10-G-3.5_1x10_P3.50mm_Horizontal	Phoenix Contact MC 1,5/10-G-3,5 [CONFIRM order code and -40 C rating, O56]		09-rs232
+J1001	DI field connector	Connector_Phoenix_MC:PhoenixContact_MC_1,5_10-G-3.5_1x10_P3.50mm_Horizontal	Phoenix Contact MC 1,5/10-G-3,5 [CONFIRM order code and -40 C rating, O56]		10-dio
+J1002	DO field connector	Connector_Phoenix_MC:PhoenixContact_MC_1,5_10-G-3.5_1x10_P3.50mm_Horizontal	Phoenix Contact MC 1,5/10-G-3,5 [CONFIRM order code and -40 C rating, O56]		10-dio
+J1003	AI field connector (option)	Connector_Phoenix_MC:PhoenixContact_MC_1,5_6-G-3.5_1x06_P3.50mm_Horizontal	Phoenix Contact MC 1,5/6-G-3,5 [CONFIRM order code and -40 C rating, O56]	DNP	10-dio
+L1	10u XAL1010-103ME	VayuAxis:Coilcraft_XAL1010	Coilcraft XAL1010-103MED		01-power-input
+L2	47u MSD1278-473ML	VayuAxis:Coilcraft_MSD1278	Coilcraft MSD1278-473MLD		01-power-input
+L201	3u3 XAL7070-332ME	VayuAxis:Coilcraft_XAL7070	Coilcraft XAL7070-332MEC		02-pol-rails
+L202	2u2 XAL7070-222ME	VayuAxis:Coilcraft_XAL7070	Coilcraft XAL7070-222MEC		02-pol-rails
+L203	2u2 XAL7070-222ME	VayuAxis:Coilcraft_XAL7070	Coilcraft XAL7070-222MEC		02-pol-rails
+L204	2u2 XFL4020-222ME	VayuAxis:Coilcraft_XFL4020	Coilcraft XFL4020-222MEC		02-pol-rails
+L401	2u2 XFL4020-222ME	VayuAxis:Coilcraft_XFL4020	Coilcraft XFL4020-222MEC		04-ethernet
+P1	FET3588J-C P1 (100-pin, 0.4 mm)		Forlinx FET3588J-C+228GSE64GI (Axis 8) / +2216GSE128GI (Axis 16 AI); carrier receptacle MPN [O4]		03-som
+P2	FET3588J-C P2 (100-pin, 0.4 mm)		Forlinx FET3588J-C+228GSE64GI (Axis 8) / +2216GSE128GI (Axis 16 AI); carrier receptacle MPN [O4]		03-som
+P3	FET3588J-C P3 (100-pin, 0.4 mm)		Forlinx FET3588J-C+228GSE64GI (Axis 8) / +2216GSE128GI (Axis 16 AI); carrier receptacle MPN [O4]		03-som
+P4	FET3588J-C P4 (100-pin, 0.4 mm)		Forlinx FET3588J-C+228GSE64GI (Axis 8) / +2216GSE128GI (Axis 16 AI); carrier receptacle MPN [O4]		03-som
+Q1	CSD19532Q5B	VayuAxis:TI_Q5B_SON-8_5x6mm_P1.27mm	CSD19532Q5B		01-power-input
+Q2	CSD19532Q5B	VayuAxis:TI_Q5B_SON-8_5x6mm_P1.27mm	CSD19532Q5B		01-power-input
+Q3	CSD19532Q5B	VayuAxis:TI_Q5B_SON-8_5x6mm_P1.27mm	CSD19532Q5B		01-power-input
+Q4	CSD19532Q5B	VayuAxis:TI_Q5B_SON-8_5x6mm_P1.27mm	CSD19532Q5B		01-power-input
+Q10	BSC070N10LS5	VayuAxis:Infineon_PG-TDSON-8_SuperSO8_P1.27mm	BSC070N10LS5		01-power-input
+Q11	BSC070N10LS5	VayuAxis:Infineon_PG-TDSON-8_SuperSO8_P1.27mm	BSC070N10LS5		01-power-input
+Q12	BSC070N10LS5	VayuAxis:Infineon_PG-TDSON-8_SuperSO8_P1.27mm	BSC070N10LS5		01-power-input
+Q13	BSC070N10LS5	VayuAxis:Infineon_PG-TDSON-8_SuperSO8_P1.27mm	BSC070N10LS5		01-power-input
+Q20	BSC070N10LS5	VayuAxis:Infineon_PG-TDSON-8_SuperSO8_P1.27mm	BSC070N10LS5		01-power-input
+Q30	CSD19532Q5B	VayuAxis:TI_Q5B_SON-8_5x6mm_P1.27mm	CSD19532Q5B		01-power-input
+Q31	CSD19532Q5B	VayuAxis:TI_Q5B_SON-8_5x6mm_P1.27mm	CSD19532Q5B		01-power-input
+Q601	2N7002	Package_TO_SOT_SMD:SOT-23	Nexperia 2N7002P,215 (-55 to +150 C) [CONFIRM order code]		06-pcie-m2
+Q602	2N7002	Package_TO_SOT_SMD:SOT-23	Nexperia 2N7002P,215 (-55 to +150 C) [CONFIRM order code]		06-pcie-m2
+Q603	2N7002	Package_TO_SOT_SMD:SOT-23	Nexperia 2N7002P,215 (-55 to +150 C) [CONFIRM order code]		06-pcie-m2
+Q604	2N7002	Package_TO_SOT_SMD:SOT-23	Nexperia 2N7002P,215 (-55 to +150 C) [CONFIRM order code]		06-pcie-m2
+Q605	2N7002	Package_TO_SOT_SMD:SOT-23	Nexperia 2N7002P,215 (-55 to +150 C) [CONFIRM order code]		06-pcie-m2
+Q606	2N7002	Package_TO_SOT_SMD:SOT-23	Nexperia 2N7002P,215 (-55 to +150 C) [CONFIRM order code]		06-pcie-m2
+Q607	2N7002	Package_TO_SOT_SMD:SOT-23	Nexperia 2N7002P,215 (-55 to +150 C) [CONFIRM order code]		06-pcie-m2
+Q608	2N7002	Package_TO_SOT_SMD:SOT-23	Nexperia 2N7002P,215 (-55 to +150 C) [CONFIRM order code]		06-pcie-m2
+R11	1k	Resistor_SMD:R_0603_1608Metric			01-power-input
+R12	1M	Resistor_SMD:R_0603_1608Metric			01-power-input
+R13	32.4k	Resistor_SMD:R_0603_1608Metric			01-power-input
+R21	1k	Resistor_SMD:R_0603_1608Metric			01-power-input
+R22	1M	Resistor_SMD:R_0603_1608Metric			01-power-input
+R23	32.4k	Resistor_SMD:R_0603_1608Metric			01-power-input
+R40	10	Resistor_SMD:R_0603_1608Metric			01-power-input
+R41	348k	Resistor_SMD:R_0603_1608Metric			01-power-input
+R42	86.6k	Resistor_SMD:R_0603_1608Metric			01-power-input
+R43	16.2k	Resistor_SMD:R_0603_1608Metric			01-power-input
+R44	100k	Resistor_SMD:R_0603_1608Metric			01-power-input
+R45	124k	Resistor_SMD:R_0603_1608Metric			01-power-input
+R46	1.91k	Resistor_SMD:R_0603_1608Metric			01-power-input
+R47	71.5k	Resistor_SMD:R_0603_1608Metric			01-power-input
+R48	6.49k	Resistor_SMD:R_0603_1608Metric			01-power-input
+R49	100k	Resistor_SMD:R_0603_1608Metric			01-power-input
+R50	4m 2512 Kelvin	VayuAxis:Vishay_WSL2512_Kelvin	Vishay WSL25124L000FEA		01-power-input
+R51	10	Resistor_SMD:R_0603_1608Metric			01-power-input
+R52	10	Resistor_SMD:R_0603_1608Metric			01-power-input
+R60	200k	Resistor_SMD:R_0603_1608Metric			01-power-input
+R61	10.0k	Resistor_SMD:R_0603_1608Metric			01-power-input
+R62	10k	Resistor_SMD:R_0603_1608Metric			01-power-input
+R63	10k	Resistor_SMD:R_0603_1608Metric			01-power-input
+R70	220k	Resistor_SMD:R_0603_1608Metric			01-power-input
+R71	11.3k	Resistor_SMD:R_0603_1608Metric			01-power-input
+R72	453k	Resistor_SMD:R_0603_1608Metric			01-power-input
+R73	10.0k	Resistor_SMD:R_0603_1608Metric			01-power-input
+R74	100k	Resistor_SMD:R_0603_1608Metric			01-power-input
+R75	50m	VayuAxis:Vishay_WSL2010	Vishay WSL2010R0500FEA		01-power-input
+R76	100	Resistor_SMD:R_0603_1608Metric			01-power-input
+R80	100k	Resistor_SMD:R_1206_3216Metric			01-power-input
+R90	1M	Resistor_SMD:R_0603_1608Metric			01-power-input
+R91	100k	Resistor_SMD:R_0603_1608Metric			01-power-input
+R92	4.7k	Resistor_SMD:R_0603_1608Metric			01-power-input
+R93	1k	Resistor_SMD:R_0603_1608Metric			01-power-input
+R101	1M	Resistor_SMD:R_1206_3216Metric	Vishay CRCW e3 1% (D18)		01-power-input
+R102	200k	Resistor_SMD:R_0603_1608Metric	Vishay CRCW e3 1% (D18)		01-power-input
+R103	6.81k	Resistor_SMD:R_0603_1608Metric	Vishay CRCW e3 1% (D18)		01-power-input
+R201	73.2k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		02-pol-rails
+R202	10.0k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		02-pol-rails
+R203	20k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)	DNP	02-pol-rails
+R204	100k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		02-pol-rails
+R205	45.3k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		02-pol-rails
+R206	10.0k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		02-pol-rails
+R207	20k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)	DNP	02-pol-rails
+R208	100k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		02-pol-rails
+R209	45.3k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		02-pol-rails
+R210	10.0k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		02-pol-rails
+R211	20k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)	DNP	02-pol-rails
+R212	100k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		02-pol-rails
+R213	100k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		02-pol-rails
+R214	100k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		02-pol-rails
+R215	29.4k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		02-pol-rails
+R216	29.4k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		02-pol-rails
+R217	29.4k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		02-pol-rails
+R218	59k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		02-pol-rails
+R219	73.2k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		02-pol-rails
+R220	73.2k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		02-pol-rails
+R221	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		02-pol-rails
+R222	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		02-pol-rails
+R223	100k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		02-pol-rails
+R224	100k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		02-pol-rails
+R225	100k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		02-pol-rails
+R226	100k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		02-pol-rails
+R227	100k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		02-pol-rails
+R228	100k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		02-pol-rails
+R301	100k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		03-som
+R302	100k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		03-som
+R303	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		03-som
+R304	100	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		03-som
+R305	100	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		03-som
+R401	24.9k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		04-ethernet
+R402	100k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		04-ethernet
+R403	11k 1%	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		04-ethernet
+R404	5.76k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		04-ethernet
+R405	2.49k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		04-ethernet
+R406	22	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		04-ethernet
+R407	22	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		04-ethernet
+R408	22	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		04-ethernet
+R409	22	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		04-ethernet
+R410	22	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		04-ethernet
+R411	22	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		04-ethernet
+R412	0	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)	DNP	04-ethernet
+R413	2.2k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		04-ethernet
+R414	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		04-ethernet
+R415	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		04-ethernet
+R416	470	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		04-ethernet
+R417	470	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		04-ethernet
+R418	11k 1%	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		04-ethernet
+R419	5.76k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		04-ethernet
+R420	2.49k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		04-ethernet
+R421	22	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		04-ethernet
+R422	22	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		04-ethernet
+R423	22	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		04-ethernet
+R424	22	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		04-ethernet
+R425	22	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		04-ethernet
+R426	22	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		04-ethernet
+R427	0	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)	DNP	04-ethernet
+R428	2.2k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		04-ethernet
+R429	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		04-ethernet
+R430	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		04-ethernet
+R431	470	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		04-ethernet
+R432	470	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		04-ethernet
+R501	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		05-usb-hdmi
+R502	20k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		05-usb-hdmi
+R503	5.1k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		05-usb-hdmi
+R504	5.1k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		05-usb-hdmi
+R505	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		05-usb-hdmi
+R506	20k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		05-usb-hdmi
+R507	100k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		05-usb-hdmi
+R508	47.5k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		05-usb-hdmi
+R509	210k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		05-usb-hdmi
+R510	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		05-usb-hdmi
+R511	100k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		05-usb-hdmi
+R512	200k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		05-usb-hdmi
+R513	4.7k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		05-usb-hdmi
+R514	4.7k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		05-usb-hdmi
+R515	2k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		05-usb-hdmi
+R516	2k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		05-usb-hdmi
+R517	27k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		05-usb-hdmi
+R518	22k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		05-usb-hdmi
+R519	12k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		05-usb-hdmi
+R520	100k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		05-usb-hdmi
+R601	0	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		06-pcie-m2
+R602	0	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		06-pcie-m2
+R603	49.9	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		06-pcie-m2
+R604	49.9	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		06-pcie-m2
+R605	1k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		06-pcie-m2
+R606	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		06-pcie-m2
+R607	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		06-pcie-m2
+R608	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		06-pcie-m2
+R609	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		06-pcie-m2
+R610	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		06-pcie-m2
+R611	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		06-pcie-m2
+R612	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		06-pcie-m2
+R613	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		06-pcie-m2
+R614	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		06-pcie-m2
+R615	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		06-pcie-m2
+R616	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		06-pcie-m2
+R617	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		06-pcie-m2
+R618	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		06-pcie-m2
+R619	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		06-pcie-m2
+R620	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		06-pcie-m2
+R621	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		06-pcie-m2
+R622	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		06-pcie-m2
+R623	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		06-pcie-m2
+R624	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		06-pcie-m2
+R625	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		06-pcie-m2
+R626	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		06-pcie-m2
+R627	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		06-pcie-m2
+R628	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		06-pcie-m2
+R701	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		07-canfd
+R702	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		07-canfd
+R703	33	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		07-canfd
+R704	60.4	Resistor_SMD:R_0603_1608Metric	Vishay CRCW e3 1% (D18)	DNP	07-canfd
+R705	60.4	Resistor_SMD:R_0603_1608Metric	Vishay CRCW e3 1% (D18)	DNP	07-canfd
+R706	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		07-canfd
+R707	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		07-canfd
+R708	33	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		07-canfd
+R709	60.4	Resistor_SMD:R_0603_1608Metric	Vishay CRCW e3 1% (D18)	DNP	07-canfd
+R710	60.4	Resistor_SMD:R_0603_1608Metric	Vishay CRCW e3 1% (D18)	DNP	07-canfd
+R711	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		07-canfd
+R712	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		07-canfd
+R713	33	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		07-canfd
+R714	60.4	Resistor_SMD:R_0603_1608Metric	Vishay CRCW e3 1% (D18)	DNP	07-canfd
+R715	60.4	Resistor_SMD:R_0603_1608Metric	Vishay CRCW e3 1% (D18)	DNP	07-canfd
+R716	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		07-canfd
+R717	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		07-canfd
+R718	33	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		07-canfd
+R719	60.4	Resistor_SMD:R_0603_1608Metric	Vishay CRCW e3 1% (D18)	DNP	07-canfd
+R720	60.4	Resistor_SMD:R_0603_1608Metric	Vishay CRCW e3 1% (D18)	DNP	07-canfd
+R801	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		08-rs485
+R802	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		08-rs485
+R803	120	Resistor_SMD:R_0805_2012Metric	Vishay CRCW e3 1% (D18)	DNP	08-rs485
+R804	680	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)	DNP	08-rs485
+R805	680	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)	DNP	08-rs485
+R806	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		08-rs485
+R807	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		08-rs485
+R808	120	Resistor_SMD:R_0805_2012Metric	Vishay CRCW e3 1% (D18)	DNP	08-rs485
+R809	680	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)	DNP	08-rs485
+R810	680	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)	DNP	08-rs485
+R811	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		08-rs485
+R812	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		08-rs485
+R813	120	Resistor_SMD:R_0805_2012Metric	Vishay CRCW e3 1% (D18)	DNP	08-rs485
+R814	680	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)	DNP	08-rs485
+R815	680	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)	DNP	08-rs485
+R816	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		08-rs485
+R817	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		08-rs485
+R818	120	Resistor_SMD:R_0805_2012Metric	Vishay CRCW e3 1% (D18)	DNP	08-rs485
+R819	680	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)	DNP	08-rs485
+R820	680	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)	DNP	08-rs485
+R821	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		08-rs485
+R822	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		08-rs485
+R823	120	Resistor_SMD:R_0805_2012Metric	Vishay CRCW e3 1% (D18)	DNP	08-rs485
+R824	680	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)	DNP	08-rs485
+R825	680	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)	DNP	08-rs485
+R826	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		08-rs485
+R827	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		08-rs485
+R828	120	Resistor_SMD:R_0805_2012Metric	Vishay CRCW e3 1% (D18)	DNP	08-rs485
+R829	680	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)	DNP	08-rs485
+R830	680	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)	DNP	08-rs485
+R831	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		08-rs485
+R832	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		08-rs485
+R833	120	Resistor_SMD:R_0805_2012Metric	Vishay CRCW e3 1% (D18)	DNP	08-rs485
+R834	680	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)	DNP	08-rs485
+R835	680	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)	DNP	08-rs485
+R836	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		08-rs485
+R837	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		08-rs485
+R838	120	Resistor_SMD:R_0805_2012Metric	Vishay CRCW e3 1% (D18)	DNP	08-rs485
+R839	680	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)	DNP	08-rs485
+R840	680	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)	DNP	08-rs485
+R901	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		09-rs232
+R902	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		09-rs232
+R1001	4.7k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		10-dio
+R1002	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		10-dio
+R1003	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		10-dio
+R1004	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		10-dio
+R1005	100	Resistor_SMD:R_1206_3216Metric	Vishay CRCW e3 1% (D18)		10-dio
+R1006	1k	Resistor_SMD:R_1206_3216Metric	Vishay CRCW e3 1% (D18)		10-dio
+R1007	1k	Resistor_SMD:R_1206_3216Metric	Vishay CRCW e3 1% (D18)		10-dio
+R1008	1k	Resistor_SMD:R_1206_3216Metric	Vishay CRCW e3 1% (D18)		10-dio
+R1009	1k	Resistor_SMD:R_1206_3216Metric	Vishay CRCW e3 1% (D18)		10-dio
+R1010	1k	Resistor_SMD:R_1206_3216Metric	Vishay CRCW e3 1% (D18)		10-dio
+R1011	1k	Resistor_SMD:R_1206_3216Metric	Vishay CRCW e3 1% (D18)		10-dio
+R1012	1k	Resistor_SMD:R_1206_3216Metric	Vishay CRCW e3 1% (D18)		10-dio
+R1013	1k	Resistor_SMD:R_1206_3216Metric	Vishay CRCW e3 1% (D18)		10-dio
+R1014	1k	Resistor_SMD:R_1206_3216Metric	Vishay CRCW e3 1% (D18)		10-dio
+R1015	4.7k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		10-dio
+R1016	4.7k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		10-dio
+R1017	100k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		10-dio
+R1018	100k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		10-dio
+R1019	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		10-dio
+R1020	15k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		10-dio
+R1021	100k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		10-dio
+R1022	820	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		10-dio
+R1023	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		10-dio
+R1024	15k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		10-dio
+R1025	100k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		10-dio
+R1026	820	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		10-dio
+R1027	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		10-dio
+R1028	15k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		10-dio
+R1029	100k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		10-dio
+R1030	820	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		10-dio
+R1031	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		10-dio
+R1032	15k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		10-dio
+R1033	100k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		10-dio
+R1034	820	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		10-dio
+R1035	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		10-dio
+R1036	15k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		10-dio
+R1037	100k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		10-dio
+R1038	820	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		10-dio
+R1039	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		10-dio
+R1040	15k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		10-dio
+R1041	100k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		10-dio
+R1042	820	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		10-dio
+R1043	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		10-dio
+R1044	15k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		10-dio
+R1045	100k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		10-dio
+R1046	820	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		10-dio
+R1047	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		10-dio
+R1048	15k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		10-dio
+R1049	100k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		10-dio
+R1050	820	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		10-dio
+R1051	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		10-dio
+R1052	4.7k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)	DNP	10-dio
+R1053	4.7k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)	DNP	10-dio
+R1054	100k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)	DNP	10-dio
+R1055	43.2k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)	DNP	10-dio
+R1056	100k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)	DNP	10-dio
+R1057	43.2k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)	DNP	10-dio
+R1058	100k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)	DNP	10-dio
+R1059	43.2k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)	DNP	10-dio
+R1060	100k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)	DNP	10-dio
+R1061	43.2k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)	DNP	10-dio
+R1101	2.2k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		11-housekeeping
+R1102	2.2k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		11-housekeeping
+R1103	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		11-housekeeping
+R1104	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		11-housekeeping
+R1105	100k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		11-housekeeping
+R1106	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		11-housekeeping
+R1107	1k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		11-housekeeping
+R1108	100k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		11-housekeeping
+R1109	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		11-housekeeping
+R1110	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		11-housekeeping
+R1111	1k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		11-housekeeping
+R1112	1k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		11-housekeeping
+T701	ZA9368	VayuAxis:Coilcraft_ZA9368	Coilcraft ZA9368-AED		07-canfd
+T702	ZA9368	VayuAxis:Coilcraft_ZA9368	Coilcraft ZA9368-AED		07-canfd
+T801	ZA9368	VayuAxis:Coilcraft_ZA9368	Coilcraft ZA9368-AED		08-rs485
+T802	ZA9368	VayuAxis:Coilcraft_ZA9368	Coilcraft ZA9368-AED		08-rs485
+TP201	12V_SOM	TestPoint:TestPoint_Pad_D1.0mm			02-pol-rails
+TP202	5V	TestPoint:TestPoint_Pad_D1.0mm			02-pol-rails
+TP203	3V3_M2A	TestPoint:TestPoint_Pad_D1.0mm			02-pol-rails
+TP204	3V3_M2B	TestPoint:TestPoint_Pad_D1.0mm			02-pol-rails
+TP205	3V3_SYS	TestPoint:TestPoint_Pad_D1.0mm			02-pol-rails
+TP206	1V8_SYS	TestPoint:TestPoint_Pad_D1.0mm			02-pol-rails
+TP207	PG_3V3	TestPoint:TestPoint_Pad_D1.0mm			02-pol-rails
+TP301	MASKROM (short to GND)	TestPoint:TestPoint_Pad_D1.0mm			03-som
+TP302	GND for MASKROM	TestPoint:TestPoint_Pad_D1.0mm			03-som
+TP303	RECOVERY (short to GND)	TestPoint:TestPoint_Pad_D1.0mm			03-som
+TP304	GND for RECOVERY	TestPoint:TestPoint_Pad_D1.0mm			03-som
+TP305	RESET (short to GND)	TestPoint:TestPoint_Pad_D1.0mm			03-som
+TP306	GND for RESET	TestPoint:TestPoint_Pad_D1.0mm			03-som
+TP307	PWRON (short to GND)	TestPoint:TestPoint_Pad_D1.0mm			03-som
+TP308	GND for PWRON	TestPoint:TestPoint_Pad_D1.0mm			03-som
+TP309	JTAG_TMS	TestPoint:TestPoint_Pad_D1.0mm			03-som
+TP310	JTAG_TCK	TestPoint:TestPoint_Pad_D1.0mm			03-som
+TP311	SD_D0	TestPoint:TestPoint_Pad_D1.0mm			03-som
+TP312	SD_D1	TestPoint:TestPoint_Pad_D1.0mm			03-som
+TP313	SD_CLK	TestPoint:TestPoint_Pad_D1.0mm			03-som
+TP314	SD_CMD	TestPoint:TestPoint_Pad_D1.0mm			03-som
+TP315	DEBUG TX	TestPoint:TestPoint_Pad_D1.0mm			03-som
+TP316	DEBUG RX	TestPoint:TestPoint_Pad_D1.0mm			03-som
+TP317	DEBUG GND	TestPoint:TestPoint_Pad_D1.0mm			03-som
+TP401	1V0_ETH	TestPoint:TestPoint_Pad_D1.0mm			04-ethernet
+TP402	ETH0 MDI test	TestPoint:TestPoint_Pad_D1.0mm			04-ethernet
+TP403	ETH1 MDI test	TestPoint:TestPoint_Pad_D1.0mm			04-ethernet
+TP501	HDMI0_TX_SBDP	TestPoint:TestPoint_Pad_D1.0mm			05-usb-hdmi
+TP502	HDMI0_TX_SBDN	TestPoint:TestPoint_Pad_D1.0mm			05-usb-hdmi
+TP701	5VISO_CANA	TestPoint:TestPoint_Pad_D1.0mm			07-canfd
+TP702	GNDISO_CANA	TestPoint:TestPoint_Pad_D1.0mm			07-canfd
+TP703	5VISO_CANB	TestPoint:TestPoint_Pad_D1.0mm			07-canfd
+TP704	GNDISO_CANB	TestPoint:TestPoint_Pad_D1.0mm			07-canfd
+TP801	5VISO_R485A	TestPoint:TestPoint_Pad_D1.0mm			08-rs485
+TP802	GNDISO_R485A	TestPoint:TestPoint_Pad_D1.0mm			08-rs485
+TP803	5VISO_R485B	TestPoint:TestPoint_Pad_D1.0mm			08-rs485
+TP804	GNDISO_R485B	TestPoint:TestPoint_Pad_D1.0mm			08-rs485
+TP901	SWDIO	TestPoint:TestPoint_Pad_D1.0mm			09-rs232
+TP902	SWCLK/BOOT0	TestPoint:TestPoint_Pad_D1.0mm			09-rs232
+TP903	NRST	TestPoint:TestPoint_Pad_D1.0mm			09-rs232
+TP904	USART3 PB8	TestPoint:TestPoint_Pad_D1.0mm			09-rs232
+TP905	USART3 PB9	TestPoint:TestPoint_Pad_D1.0mm			09-rs232
+TP1101	SE050 RST spare	TestPoint:TestPoint_Pad_D1.0mm			11-housekeeping
+TP1102	spare P16	TestPoint:TestPoint_Pad_D1.0mm			11-housekeeping
+TP1103	spare P17	TestPoint:TestPoint_Pad_D1.0mm			11-housekeeping
+U1	LM74800-Q1	VayuAxis:TI_DRR0012E_WSON-12_3x3mm_P0.5mm_EP1.3x2.5mm	TI LM74800QDRRRQ1		01-power-input
+U2	LM74800-Q1	VayuAxis:TI_DRR0012E_WSON-12_3x3mm_P0.5mm_EP1.3x2.5mm	TI LM74800QDRRRQ1		01-power-input
+U3	LM5177	VayuAxis:TI_DCP0038A_HTSSOP-38_4.4x9.7mm_P0.5mm_EP2.9x4.7mm	TI LM5177DCPR		01-power-input
+U4	TPS3700	VayuAxis:TI_DDC0006A_SOT-23-6_THIN	TI TPS3700DDCR		01-power-input
+U5	TPS48110-Q1	VayuAxis:TI_DGX0019A_VSSOP-19_P0.5mm	TI TPS48110AQDGXRQ1		01-power-input
+U6	LM5156	VayuAxis:TI_DSS0012B_WSON-12_2x3mm_P0.5mm_EP1.0x2.65mm	TI LM5156DSSR		01-power-input
+U201	TPS56637	VayuAxis:TI_RPA0010A_VQFN-HR-10_3x3mm	TI TPS56637RPAR		02-pol-rails
+U202	TPS56637	VayuAxis:TI_RPA0010A_VQFN-HR-10_3x3mm	TI TPS56637RPAR		02-pol-rails
+U203	TPS56637	VayuAxis:TI_RPA0010A_VQFN-HR-10_3x3mm	TI TPS56637RPAR		02-pol-rails
+U204	TPS62132	VayuAxis:TI_RGT0016C_VQFN-16_3x3mm_P0.5mm_EP1.68mm	TI TPS62132RGTR		02-pol-rails
+U205	TLV75518P	VayuAxis:TI_DBV0005A_SOT-23-5	TI TLV75518PDBVR		02-pol-rails
+U206	TPS25940-Q1 3.0 A	VayuAxis:TI_RVC0020A_WQFN-20_3x4mm_P0.5mm_EP1.6x2.6mm	TI TPS25940AQRVCRQ1		02-pol-rails
+U207	TPS25940-Q1 3.0 A	VayuAxis:TI_RVC0020A_WQFN-20_3x4mm_P0.5mm_EP1.6x2.6mm	TI TPS25940AQRVCRQ1		02-pol-rails
+U208	TPS25940-Q1 3.0 A	VayuAxis:TI_RVC0020A_WQFN-20_3x4mm_P0.5mm_EP1.6x2.6mm	TI TPS25940AQRVCRQ1		02-pol-rails
+U209	TPS25940-Q1 1.5 A	VayuAxis:TI_RVC0020A_WQFN-20_3x4mm_P0.5mm_EP1.6x2.6mm	TI TPS25940AQRVCRQ1		02-pol-rails
+U210	TPS25940-Q1 1.2 A	VayuAxis:TI_RVC0020A_WQFN-20_3x4mm_P0.5mm_EP1.6x2.6mm	TI TPS25940AQRVCRQ1		02-pol-rails
+U211	TPS25940-Q1 1.2 A	VayuAxis:TI_RVC0020A_WQFN-20_3x4mm_P0.5mm_EP1.6x2.6mm	TI TPS25940AQRVCRQ1		02-pol-rails
+U301	TPD2E2U06	VayuAxis:TI_DRL0005A_SOT-5X3	TI TPD2E2U06DRLR		03-som
+U401	TPS62130	VayuAxis:TI_RGT0016C_VQFN-16_3x3mm_P0.5mm_EP1.68mm	TI TPS62130RGTR		04-ethernet
+U402	TLV75525P	VayuAxis:TI_DBV0005A_SOT-23-5	TI TLV75525PDBVR		04-ethernet
+U403	DP83867E	VayuAxis:TI_RGZ0048B_VQFN-48_7x7mm_P0.5mm_EP4.1mm	TI DP83867ERGZR		04-ethernet
+U404	TLV75525P	VayuAxis:TI_DBV0005A_SOT-23-5	TI TLV75525PDBVR		04-ethernet
+U405	DP83867E	VayuAxis:TI_RGZ0048B_VQFN-48_7x7mm_P0.5mm_EP4.1mm	TI DP83867ERGZR		04-ethernet
+U501	TPS2553-Q1	VayuAxis:TI_DBV0006A_SOT-23-6	TI TPS2553QDBVRQ1		05-usb-hdmi
+U502	PCA9306	VayuAxis:TI_DCU0008A_VSSOP-8_2.3x2mm_P0.5mm	TI PCA9306IDCURQ1		05-usb-hdmi
+U601	LMKDB1104	VayuAxis:TI_REX0028A_VQFN-28_4x4mm_P0.4mm_EP2.6mm	TI LMKDB1104Z100REXR		06-pcie-m2
+U701	SN6505B	VayuAxis:TI_DBV0006A_SOT-23-6	TI SN6505BDBVR		07-canfd
+U702	TLV76750	Package_SON:WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm	TI TLV76750DRVR		07-canfd
+U703	MCP2518FD	VayuAxis:Microchip_SL_SOIC-14_3.9x8.65mm_P1.27mm	Microchip MCP2518FDT-E/SL		07-canfd
+U704	ISO7721	VayuAxis:TI_DWV0008A_SOIC-8W_P1.27mm	TI ISO7721DWVR		07-canfd
+U705	TCAN1462V	VayuAxis:TI_D0008A_SOIC-8_3.9x4.9mm_P1.27mm	TI TCAN1462VDRQ1		07-canfd
+U706	MCP2518FD	VayuAxis:Microchip_SL_SOIC-14_3.9x8.65mm_P1.27mm	Microchip MCP2518FDT-E/SL		07-canfd
+U707	ISO7721	VayuAxis:TI_DWV0008A_SOIC-8W_P1.27mm	TI ISO7721DWVR		07-canfd
+U708	TCAN1462V	VayuAxis:TI_D0008A_SOIC-8_3.9x4.9mm_P1.27mm	TI TCAN1462VDRQ1		07-canfd
+U709	SN6505B	VayuAxis:TI_DBV0006A_SOT-23-6	TI SN6505BDBVR		07-canfd
+U710	TLV76750	Package_SON:WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm	TI TLV76750DRVR		07-canfd
+U711	MCP2518FD	VayuAxis:Microchip_SL_SOIC-14_3.9x8.65mm_P1.27mm	Microchip MCP2518FDT-E/SL		07-canfd
+U712	ISO7721	VayuAxis:TI_DWV0008A_SOIC-8W_P1.27mm	TI ISO7721DWVR		07-canfd
+U713	TCAN1462V	VayuAxis:TI_D0008A_SOIC-8_3.9x4.9mm_P1.27mm	TI TCAN1462VDRQ1		07-canfd
+U714	MCP2518FD	VayuAxis:Microchip_SL_SOIC-14_3.9x8.65mm_P1.27mm	Microchip MCP2518FDT-E/SL		07-canfd
+U715	ISO7721	VayuAxis:TI_DWV0008A_SOIC-8W_P1.27mm	TI ISO7721DWVR		07-canfd
+U716	TCAN1462V	VayuAxis:TI_D0008A_SOIC-8_3.9x4.9mm_P1.27mm	TI TCAN1462VDRQ1		07-canfd
+U801	SN6505B	VayuAxis:TI_DBV0006A_SOT-23-6	TI SN6505BDBVR		08-rs485
+U802	TLV76750	Package_SON:WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm	TI TLV76750DRVR		08-rs485
+U803	ISO1430	VayuAxis:TI_DW0016B_SOIC-16W_P1.27mm_HV	TI ISO1430DWR		08-rs485
+U804	ISO1430	VayuAxis:TI_DW0016B_SOIC-16W_P1.27mm_HV	TI ISO1430DWR		08-rs485
+U805	ISO1430	VayuAxis:TI_DW0016B_SOIC-16W_P1.27mm_HV	TI ISO1430DWR		08-rs485
+U806	ISO1430	VayuAxis:TI_DW0016B_SOIC-16W_P1.27mm_HV	TI ISO1430DWR		08-rs485
+U807	SN6505B	VayuAxis:TI_DBV0006A_SOT-23-6	TI SN6505BDBVR		08-rs485
+U808	TLV76750	Package_SON:WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm	TI TLV76750DRVR		08-rs485
+U809	ISO1430	VayuAxis:TI_DW0016B_SOIC-16W_P1.27mm_HV	TI ISO1430DWR		08-rs485
+U810	ISO1430	VayuAxis:TI_DW0016B_SOIC-16W_P1.27mm_HV	TI ISO1430DWR		08-rs485
+U811	ISO1430	VayuAxis:TI_DW0016B_SOIC-16W_P1.27mm_HV	TI ISO1430DWR		08-rs485
+U812	ISO1430	VayuAxis:TI_DW0016B_SOIC-16W_P1.27mm_HV	TI ISO1430DWR		08-rs485
+U901	STM32G071KBT3	VayuAxis:ST_LQFP32_7x7mm_P0.8mm	ST STM32G071KBT3		09-rs232
+U902	UCC12050	VayuAxis:TI_DVE0016A_SO-MOD-16_P1.27mm_HV	TI UCC12050DVER		09-rs232
+U903	ISO7742	VayuAxis:TI_DW0016B_SOIC-16W_P1.27mm_HV	TI ISO7742DWR		09-rs232
+U904	TRS3232E	VayuAxis:TI_PW0016A_TSSOP-16_4.4x5mm_P0.65mm	TI TRS3232EQPWRQ1		09-rs232
+U905	ISO7742	VayuAxis:TI_DW0016B_SOIC-16W_P1.27mm_HV	TI ISO7742DWR		09-rs232
+U906	TRS3232E	VayuAxis:TI_PW0016A_TSSOP-16_4.4x5mm_P0.65mm	TI TRS3232EQPWRQ1		09-rs232
+U1001	ISO1228	VayuAxis:TI_DFB0038A_SSOP-38_P0.5mm_HV	TI ISO1228DFBR		10-dio
+U1002	UCC12050	VayuAxis:TI_DVE0016A_SO-MOD-16_P1.27mm_HV	TI UCC12050DVER		10-dio
+U1003	ISO1640	VayuAxis:TI_DW0016B_SOIC-16W_P1.27mm_HV	TI ISO1640DWR		10-dio
+U1004	ISO7721	VayuAxis:TI_DWV0008A_SOIC-8W_P1.27mm	TI ISO7721DWVR		10-dio
+U1005	TCA9539 (0x75)	VayuAxis:TI_PW0024A_TSSOP-24_4.4x7.8mm_P0.65mm	TI TCA9539QPWRQ1		10-dio
+U1006	TPS27S100A	VayuAxis:TI_PWP0014K_HTSSOP-14_4.4x5mm_P0.65mm_EP2.6x2.59mm	TI TPS27S100APWPR		10-dio
+U1007	TPS27S100A	VayuAxis:TI_PWP0014K_HTSSOP-14_4.4x5mm_P0.65mm_EP2.6x2.59mm	TI TPS27S100APWPR		10-dio
+U1008	TPS27S100A	VayuAxis:TI_PWP0014K_HTSSOP-14_4.4x5mm_P0.65mm_EP2.6x2.59mm	TI TPS27S100APWPR		10-dio
+U1009	TPS27S100A	VayuAxis:TI_PWP0014K_HTSSOP-14_4.4x5mm_P0.65mm_EP2.6x2.59mm	TI TPS27S100APWPR		10-dio
+U1010	TPS27S100A	VayuAxis:TI_PWP0014K_HTSSOP-14_4.4x5mm_P0.65mm_EP2.6x2.59mm	TI TPS27S100APWPR		10-dio
+U1011	TPS27S100A	VayuAxis:TI_PWP0014K_HTSSOP-14_4.4x5mm_P0.65mm_EP2.6x2.59mm	TI TPS27S100APWPR		10-dio
+U1012	TPS27S100A	VayuAxis:TI_PWP0014K_HTSSOP-14_4.4x5mm_P0.65mm_EP2.6x2.59mm	TI TPS27S100APWPR		10-dio
+U1013	TPS27S100A	VayuAxis:TI_PWP0014K_HTSSOP-14_4.4x5mm_P0.65mm_EP2.6x2.59mm	TI TPS27S100APWPR		10-dio
+U1014	UCC12050	VayuAxis:TI_DVE0016A_SO-MOD-16_P1.27mm_HV	TI UCC12050DVER	DNP	10-dio
+U1015	ISO1640	VayuAxis:TI_DW0016B_SOIC-16W_P1.27mm_HV	TI ISO1640DWR	DNP	10-dio
+U1016	ADS1115 (0x49)	VayuAxis:TI_DGS0010A_VSSOP-10_3x3mm_P0.5mm	TI ADS1115IDGSR	DNP	10-dio
+U1101	SLB9672	VayuAxis:Infineon_PG-UQFN-32-1_5x5mm_P0.5mm_EP3.6x3.6mm	Infineon SLB9672AU20FW1613XTMA1 [CONFIRM order code]		11-housekeeping
+U1102	SE050		NXP SE050C2HQ1/Z01SDZ		11-housekeeping
+U1103	MCP7940N	VayuAxis:Microchip_SN_SOIC-8_3.9x4.9mm_P1.27mm	Microchip MCP7940N-E/SN		11-housekeeping
+U1104	TPS3431	VayuAxis:TI_DRB0008A_VSON-8_3x3mm_P0.65mm_EP1.5x1.75mm	TI TPS3431SDRBR		11-housekeeping
+U1105	TCA9539 (0x74)	VayuAxis:TI_PW0024A_TSSOP-24_4.4x7.8mm_P0.65mm	TI TCA9539QPWRQ1		11-housekeeping
+X601	DSC1124	VayuAxis:Microchip_H5A_VDFN-6_3.2x2.5mm_P1.05mm	Microchip DSC1124CL2-100.0000T [CONFIRM stock]		06-pcie-m2
+X701	40 MHz	VayuAxis:Microchip_CDFN2520-4LD_2.5x2.0mm	Microchip DSC1001DL5-040.0000		07-canfd
+X702	40 MHz	VayuAxis:Microchip_CDFN2520-4LD_2.5x2.0mm	Microchip DSC1001DL5-040.0000		07-canfd
+X703	40 MHz	VayuAxis:Microchip_CDFN2520-4LD_2.5x2.0mm	Microchip DSC1001DL5-040.0000		07-canfd
+X704	40 MHz	VayuAxis:Microchip_CDFN2520-4LD_2.5x2.0mm	Microchip DSC1001DL5-040.0000		07-canfd
+Y401	25 MHz 18 pF	VayuAxis:Ecliptek_EB2532_3.2x2.5mm	Ecliptek EB2532YA18-25.000M TR		04-ethernet
+Y402	25 MHz 18 pF	VayuAxis:Ecliptek_EB2532_3.2x2.5mm	Ecliptek EB2532YA18-25.000M TR		04-ethernet
+Y901	32.768 kHz 7 pF	VayuAxis:MicroCrystal_CM7V-T1A_3.2x1.5mm	Micro Crystal CM7V-T1A 32.768kHz 7.0pF +/-20ppm TB QA [CONFIRM order code]		09-rs232
+Y1101	32.768 kHz 7 pF	VayuAxis:MicroCrystal_CM7V-T1A_3.2x1.5mm	Micro Crystal CM7V-T1A 32.768kHz 7.0pF +/-20ppm TB QA [CONFIRM order code]		11-housekeeping

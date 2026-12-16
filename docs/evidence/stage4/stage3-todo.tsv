@@ -1,0 +1,17 @@
+ref	part	needed
+BT1101	Panasonic BR1632A with PCB tabs	tab variant, drawing and footprint (O44)
+F1	Littelfuse 0456020.ER	footprint from data sheet pad layout
+F2	Littelfuse 0456020.ER	footprint from data sheet pad layout
+J1	Phoenix MSTBA 2,5/2-G-5,08	data sheet for temperature; KiCad stock footprint used
+J2	Phoenix MSTBA 2,5/2-G-5,08	data sheet for temperature; KiCad stock footprint used
+J401	Gigabit RJ45 magjack with LEDs, -40 C rated	MPN, drawing, symbol and footprint (O57)
+J402	Gigabit RJ45 magjack with LEDs, -40 C rated	MPN, drawing, symbol and footprint (O57)
+J601	TE 1-2199230-5 M.2 Key-M socket [CONFIRM -40 C rating]	footprint: copy Vayu Ultra TE 1-2199230-5 after checking against TE drawing C-2199230
+J602	TE 1-2199230-5 M.2 Key-M socket [CONFIRM -40 C rating]	footprint: copy Vayu Ultra TE 1-2199230-5 after checking against TE drawing C-2199230
+J603	M.2 Key-B socket	MPN, drawing and footprint
+J605	TE 1-2199230-1 M.2 Key-E socket	footprint: copy Vayu Ultra after checking against the TE drawing
+P1	Forlinx B2B receptacle (4 x 100-pin, 0.4 mm, 1.5 mm mated)	MPN, drawing, SoM DXF (O4)
+P2	Forlinx B2B receptacle (4 x 100-pin, 0.4 mm, 1.5 mm mated)	MPN, drawing, SoM DXF (O4)
+P3	Forlinx B2B receptacle (4 x 100-pin, 0.4 mm, 1.5 mm mated)	MPN, drawing, SoM DXF (O4)
+P4	Forlinx B2B receptacle (4 x 100-pin, 0.4 mm, 1.5 mm mated)	MPN, drawing, SoM DXF (O4)
+U1102	NXP SE050C2HQ1/Z01SDZ (HX2QFN20)	package drawing for the footprint (O40)

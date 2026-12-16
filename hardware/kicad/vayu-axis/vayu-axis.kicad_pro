@@ -1,0 +1,63 @@
+{
+  "meta": {
+    "filename": "vayu-axis.kicad_pro",
+    "version": 1
+  },
+  "schematic": {
+    "legacy_lib_dir": "",
+    "legacy_lib_list": []
+  },
+  "sheets": [
+    [
+      "7b4920af-b210-5e6e-9462-06daca35d2e9",
+      "Root"
+    ],
+    [
+      "4aa7843d-82a3-5dd8-8b2a-ca56603dcc85",
+      "01-power-input"
+    ],
+    [
+      "64ffa953-759e-5214-bc5a-4493aecc4d6c",
+      "02-pol-rails"
+    ],
+    [
+      "e929694a-b59b-511a-9d65-d7ddcd81d958",
+      "03-som"
+    ],
+    [
+      "da74f360-ec5c-5ff4-bf41-dbdb416d794b",
+      "04-ethernet"
+    ],
+    [
+      "52aed0dc-c09a-55e1-9da9-33cfbe42f469",
+      "05-usb-hdmi"
+    ],
+    [
+      "75790a94-dbe2-5c7b-87a7-95f1c826214a",
+      "06-pcie-m2"
+    ],
+    [
+      "3ffd4a1a-13b8-50f4-86b8-b85acae04dd3",
+      "07-canfd"
+    ],
+    [
+      "327f39bd-8ebc-5e0e-8e13-33b266b0b969",
+      "08-rs485"
+    ],
+    [
+      "a0fca5de-c0be-5387-aa23-7735ec4a1988",
+      "09-rs232"
+    ],
+    [
+      "51eda5e8-588c-5755-a173-a55a6cf7c314",
+      "10-dio"
+    ],
+    [
+      "2115a624-601b-5251-b945-3d0931431bcb",
+      "11-housekeeping"
+    ]
+  ],
+  "erc": {
+    "rule_severities": {}
+  }
+}

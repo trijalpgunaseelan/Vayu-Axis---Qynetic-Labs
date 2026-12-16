@@ -2,7 +2,7 @@ OPEN ITEMS · VAYU AXIS REV A0 · CONFIDENTIAL
 
 # Vayu Axis: decisions, risks and open items
 
-Last updated: 15 December 2026 (business case, O47–O55; Stage 3, D14; power test board TB-3 and TB-4 approved with D20 and D21; O38, O39). Each item names who must answer it.
+Last updated: 16 December 2026 (Stage 4 schematic: D27–D37, O56–O61; earlier: business case, O47–O55; Stage 3, D14; power test board TB-3 and TB-4 approved with D20 and D21; O38, O39). Each item names who must answer it.
 
 ## 1. Decisions
 
@@ -34,6 +34,17 @@ Last updated: 15 December 2026 (business case, O47–O55; Stage 3, D14; power te
 | D24 | RTC backup: Panasonic BR1632A primary lithium coin cell (3 V, 120 mAh, −40 to +125 °C, Panasonic data sheet) instead of a supercap. Small supercaps are rated to +60–70 °C with 250–500 h life at that temperature, which board air above +85 °C (D14) would use up in months. The MCP7940N draws about 925 nA on backup (data sheet p. 1), so the cell covers about 13 years of continuous outage and drains only while the board is off. No charging circuit: the supercap resistor and diode go. A primary cell needs reverse-charge protection for safety certification (IEC 62368-1 Annex M), so Stage 4 adds a series diode and resistor (O44) | **Decided** 15 December 2026 under your approval of the RTC backup work; tell me to revert | Qynetic |
 | D25 | CAN FD clocks: one Microchip DSC1001DL5-040.0000 40 MHz CMOS oscillator (−40 to +105 °C, option L) per MCP2518FD, into OSC1 as an external clock (MCP2518FD Table 7-3 allows 2–40 MHz digital input). A 40 MHz crystal does not start reliably: worst-case crystal gm_crit is about 2,840 µA/V (ESR 50 Ω, C0 3 pF, CL 12 pF, EB2532 data sheet), against an oscillator gm of 2,040–3,060 µA/V (MCP2518FD Table 7-3), and the usual margin is 3–5×. One oscillator per controller keeps 40 MHz traces short for EMC | **Decided** 15 December 2026 | Qynetic |
 | D26 | Crystals. 32.768 kHz: Micro Crystal CM7V-T1A 7.0 pF ±20 ppm, TB (−40 to +125 °C), QA (AEC-Q200), one each for the MCP7940N (6–9 pF, data sheet sec. 5.2.1) and the STM32G071 LSE (gm_crit 0.80 µA/V against 1.7 µA/V at medium-high drive, DS12232 Table 40). 25 MHz: Ecliptek EB2532YA18-25.000M TR, 18 pF as TI asks (SNLS504G sec. 9.2.1.3), ±50 ppm over −40 to +125 °C including the 25 °C tolerance, AEC-Q200, one per DP83867 | **Decided** 15 December 2026 | Qynetic |
+| D27 | No microSD socket on Rev A: SD_DET_L pulled high so the SoC brings the SDMMC pins up as ARM JTAG [FL 3.5.4]; SD pins to pads. The only holder found (Hirose DM3AT) is −25 to +85 °C | **Proposed** 16 December 2026 in Stage 4 (docs/04-schematic.md sec. 4); to ratify | Trijal |
+| D28 | Camera FPC build option deferred; CSI_FPC_* SoM pins left open (FPC pin-out is module-specific, O58) | **Proposed** 16 December 2026 in Stage 4 (docs/04-schematic.md sec. 4); to ratify | Trijal |
+| D29 | RS232: one ISO7742 and one TRS3232E per port, so both ports keep RTS/CTS as D23 requires (one ISO7742 / one TRS3232E only carries one port with handshake) | **Proposed** 16 December 2026 in Stage 4 (docs/04-schematic.md sec. 4); to ratify | Trijal |
+| D30 | DO_OUT_EN crosses an ISO7721 to the DO field expander's RESET#: low resets the TCA9539, ports go to inputs and 100k pull-downs switch all outputs off, also on a watchdog reset | **Proposed** 16 December 2026 in Stage 4 (docs/04-schematic.md sec. 4); to ratify | Trijal |
+| D31 | MASKROM, RECOVERY, RESET and PWRON as pad pairs, not switches (no −40 °C switch chosen; sealed box) | **Proposed** 16 December 2026 in Stage 4 (docs/04-schematic.md sec. 4); to ratify | Trijal |
+| D32 | 3V3_M2 split: 3V3_M2A (AI, NVMe) and 3V3_M2B (Key-B, Key-E) on two TPS56637, because 6.4 A at +85 °C is above one 6 A converter | **Proposed** 16 December 2026 in Stage 4 (docs/04-schematic.md sec. 4); to ratify | Trijal |
+| D33 | DP83867 1.0 V from one TPS62130 for both PHYs; 2.5 V from a TLV75525P per PHY | **Proposed** 16 December 2026 in Stage 4 (docs/04-schematic.md sec. 4); to ratify | Trijal |
+| D34 | Isolated 5 V per CAN and RS485 group: SN6505B from 3V3_SYS, Coilcraft ZA9368-AED (3.3 V in, 5 V 700 mA, −40 to +125 °C), BAT54C rectifier, TI TLV76750DRVR (VIN to 16 V, −40 to +125 °C; fixed 5.0 V is not offered in SOT-23) | **Proposed** 16 December 2026 in Stage 4 (docs/04-schematic.md sec. 4); to ratify | Trijal |
+| D35 | M.2 sideband (PERST#, CLKREQ#, RESET#, WAKE#) through 2N7002 open-drain shifters, 1.8 V SoM to 3.3 V slot; Key-B and Key-E CLKREQ# tied low | **Proposed** 16 December 2026 in Stage 4 (docs/04-schematic.md sec. 4); to ratify | Trijal |
+| D36 | SE050: VIN 3.3 V, VCC from VOUT, ENA from the logic expander, RST_N to VSS (no effect with only I²C, SE050 data sheet Rev 3.8 sec. 4.2); SoM SE050_RST_L_1V8 to a pad | **Proposed** 16 December 2026 in Stage 4 (docs/04-schematic.md sec. 4); to ratify | Trijal |
+| D37 | TPS3431 watchdog at 1.6 s (CWD open, SET1 high); EN from the expander, off at power-up so the watchdog starts only when Linux enables it | **Proposed** 16 December 2026 in Stage 4 (docs/04-schematic.md sec. 4); to ratify | Trijal |
 | DEV-01 | LM74800-Q1 C-to-A at 85 % (72 V of 85 V abs max) when one input is reversed at −36 V and the other is live at +36 V; fault case only | **Accepted** 13 December 2026 as a miswiring-fault exception (option a) | Trijal |
 
 ## 2. Open items
@@ -95,6 +106,12 @@ Last updated: 15 December 2026 (business case, O47–O55; Stage 3, D14; power te
 | O53 | Which RDSO specification and approval route applies to an on-board or wayside edge computer | RDSO | Rail pilot |
 | O54 | Toradex Aquila AM69 quote and evaluation kit for the backup variant (inline ECC, 32 TOPS on chip) | Toradex (SoM vendor) | Backup platform |
 | O55 | Competitor workbook did not arrive: re-upload and reconcile with docs/07 sec. 1 | Trijal | Business case |
+| O56 | −40 °C ratings: GCT SIM8060 nano-SIM **fails** (−20 °C, GCT data sheet); unknown for Molex 208658-1001 HDMI, Würth 692122030100 USB-A, Phoenix MC 1,5 and MSTBA 2,5 terminals, TE M.2 sockets, Semtech SM712. Fix for the SIM: a −40 °C holder or an MFF2 eSIM footprint | Trijal (vendor sites blocked here: phoenixcontact, we-online, te, gct) | BOM gate |
+| O57 | Stage 3 parts raised by the schematic: gigabit magjack (no stock 1000BASE-T magjack in KiCad), M.2 Key-M/Key-E footprints (Vayu Ultra copy after the TE drawing), Key-B socket MPN, 0456020.ER footprint, BR1632A tab variant, SE050 footprint. List in docs/evidence/stage4/stage3-todo.tsv | Me; drawings from Trijal | Layout |
+| O58 | Camera module and its FPC pin-out, if a camera build is wanted (D28) | Trijal | Camera option |
+| O59 | RK3588 hardware design guide checks: USB VBUSDET levels, HDMI lane map and TMDS coupling, HDMI SBD pair use, USB-A #1 lane choice (O17) | Rockchip via SoM vendor (Forlinx) | Layout |
+| O60 | DO current per channel and AI input range from the product spec (sets TPS27S100A RILIM and the AI divider); ISO1228 RSURGE and filter setting | Trijal (spec), me (values) | Schematic freeze |
+| O61 | Are I²C2 pull-ups fitted on the SoM? The carrier fits 2.2k | SoM vendor (Forlinx) | Schematic freeze |
 
 ## 3. Top risks
 

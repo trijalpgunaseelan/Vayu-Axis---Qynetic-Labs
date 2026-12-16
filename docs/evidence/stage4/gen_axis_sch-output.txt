@@ -1,0 +1,6 @@
+passed   sch       every net has two or more pins (639 nets)
+passed   sch       every footprint named resolves to a file
+passed   sch       symbol pins equal footprint pads on every part with a footprint (exception: LM74800 pad 13)
+warning  sch       14 parts wait for a Stage 3 footprint (all listed): BT1101, F1, F2, J401, J402, J601, J602, J603, J605, P1, P2, P3, P4, U1102
+passed   sch       no IC has two signal pins on one net
+passed   sch       11 sheets, 876 parts, 190 global nets written to hardware/kicad/vayu-axis

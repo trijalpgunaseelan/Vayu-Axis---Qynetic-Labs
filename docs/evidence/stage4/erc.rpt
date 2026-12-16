@@ -1,0 +1,28 @@
+ERC report (2026-12-16T05:40:41+0000, Encoding UTF8)
+Report includes: Errors, Warnings, Exclusions
+
+***** Sheet /
+
+***** Sheet /01-power-input/
+
+***** Sheet /02-pol-rails/
+
+***** Sheet /03-som/
+
+***** Sheet /04-ethernet/
+
+***** Sheet /05-usb-hdmi/
+
+***** Sheet /06-pcie-m2/
+
+***** Sheet /07-canfd/
+
+***** Sheet /08-rs485/
+
+***** Sheet /09-rs232/
+
+***** Sheet /10-dio/
+
+***** Sheet /11-housekeeping/
+
+ ** ERC messages: 0  Errors 0  Warnings 0

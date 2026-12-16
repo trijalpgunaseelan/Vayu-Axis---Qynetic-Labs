@@ -163,6 +163,7 @@ class Sheet:
         self.lib, self.items, self.parts = {}, [], []
         self.uuid = uid()
         self.texts = []
+        self.inst_path = None   # hierarchical sub-sheet: "/<root uuid>/<sheet block uuid>"; None = root sheet (unchanged)
 
     def add(self, ref, sym, x, y, nets, value=None, fp="", mpn="", dnp=False, extra=None, in_bom=True):
         if isinstance(sym, tuple):
@@ -196,7 +197,7 @@ class Sheet:
             f'    (property "Datasheet" "" (at {x:.2f} {y:.2f} 0) (effects (font (size 1.27 1.27)) (hide yes)))\n'
             f'    (property "MPN" {q(mpn)} (at {x:.2f} {y:.2f} 0) (effects (font (size 1.27 1.27)) (hide yes)))\n'
             + ex + pin_uuids +
-            f'    (instances (project {q(self.project)} (path "/{self.uuid}" (reference {q(ref)}) (unit 1))))\n  )\n')
+            f'    (instances (project {q(self.project)} (path "{self.inst_path or "/" + self.uuid}" (reference {q(ref)}) (unit 1))))\n  )\n')
         for p in upins:
             px, py = x + p["x"], y - p["y"]
             a = math.radians(p["ang"] + 180)
