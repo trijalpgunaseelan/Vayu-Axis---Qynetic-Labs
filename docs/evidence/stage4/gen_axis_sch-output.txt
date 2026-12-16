@@ -1,6 +1,7 @@
-passed   sch       every net has two or more pins (639 nets)
+passed   sch       every net has two or more pins (641 nets)
 passed   sch       every footprint named resolves to a file
 passed   sch       symbol pins equal footprint pads on every part with a footprint (exception: LM74800 pad 13)
 warning  sch       12 parts wait for a Stage 3 footprint (all listed): BT1101, J401, J402, J601, J602, J603, J605, P1, P2, P3, P4, U1102
 passed   sch       no IC has two signal pins on one net
-passed   sch       11 sheets, 878 parts, 190 global nets written to hardware/kicad/vayu-axis
+passed   domain    117 SoM GPIO nets checked against their 1.8 / 3.3 V bank: no pull-up to a higher rail, every IC on a matching I/O rail (5 reviewed exceptions: EXP_INT_L_1V8/U1105, PWR_FAIL_L/U4, RTC_INT_L_1V8/U1103, USBA1_VBUS_EN/U210, USBA2_VBUS_EN/U211)
+passed   sch       11 sheets, 882 parts, 190 global nets written to hardware/kicad/vayu-axis

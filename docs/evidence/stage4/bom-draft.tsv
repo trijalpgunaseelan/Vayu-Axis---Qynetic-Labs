@@ -443,6 +443,8 @@ Q13	BSC070N10LS5	VayuAxis:Infineon_PG-TDSON-8_SuperSO8_P1.27mm	BSC070N10LS5		01-
 Q20	BSC070N10LS5	VayuAxis:Infineon_PG-TDSON-8_SuperSO8_P1.27mm	BSC070N10LS5		01-power-input
 Q30	CSD19532Q5B	VayuAxis:TI_Q5B_SON-8_5x6mm_P1.27mm	CSD19532Q5B		01-power-input
 Q31	CSD19532Q5B	VayuAxis:TI_Q5B_SON-8_5x6mm_P1.27mm	CSD19532Q5B		01-power-input
+Q401	2N7002	Package_TO_SOT_SMD:SOT-23	Nexperia 2N7002P,215 (-55 to +150 C) [CONFIRM order code]		04-ethernet
+Q402	2N7002	Package_TO_SOT_SMD:SOT-23	Nexperia 2N7002P,215 (-55 to +150 C) [CONFIRM order code]		04-ethernet
 Q601	2N7002	Package_TO_SOT_SMD:SOT-23	Nexperia 2N7002P,215 (-55 to +150 C) [CONFIRM order code]		06-pcie-m2
 Q602	2N7002	Package_TO_SOT_SMD:SOT-23	Nexperia 2N7002P,215 (-55 to +150 C) [CONFIRM order code]		06-pcie-m2
 Q603	2N7002	Package_TO_SOT_SMD:SOT-23	Nexperia 2N7002P,215 (-55 to +150 C) [CONFIRM order code]		06-pcie-m2
@@ -552,8 +554,10 @@ R427	0	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)	DNP	04-ethernet
 R428	2.2k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		04-ethernet
 R429	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		04-ethernet
 R430	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		04-ethernet
-R431	470	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		04-ethernet
-R432	470	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		04-ethernet
+R431	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		04-ethernet
+R432	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		04-ethernet
+R433	470	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		04-ethernet
+R434	470	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		04-ethernet
 R501	10k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		05-usb-hdmi
 R502	20k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		05-usb-hdmi
 R503	5.1k	Resistor_SMD:R_0402_1005Metric	Vishay CRCW e3 1% (D18)		05-usb-hdmi

@@ -173,6 +173,9 @@ def sheet_eth(s):
         pre, rg = f"ETH{i}", f"RGMII{i}"
         vio = "1V8_SYS" if i == 0 else "3V3_SYS"      # RGMII0 is a 1.8 V bank, RGMII1 3.3 V (connector map)
         v25 = f"2V5_{pre}"
+        # RESET_N / INT are on the PHY's VDDIO. ETH1_PHY_RST_L / _INT_L come from a 1.8 V SoM bank (connector map) while
+        # PHY 1 runs VDDIO at 3.3 V, so they cross N-FET shifters (found by tools/kicad/check_domains.py).
+        rst, intr = (f"{pre}_PHY_RST_L", f"{pre}_PHY_INT_L") if i == 0 else (f"{pre}_RST_3V3", f"{pre}_INT_3V3")
         # 2.5 V analogue supply per PHY: TLV75525P, 137 mA per PHY (DP83867 IDD25, two-supply mode)
         ic(c, "TLV755P", {"1": "3V3_SYS", "2": "GND", "3": "3V3_SYS", "4": "NC", "5": v25}, "TLV75525P", "TI TLV75525PDBVR")
         c.C("3V3_SYS", "GND", "1u 10V", 0, 0, C0402)
@@ -186,7 +189,7 @@ def sheet_eth(s):
                 "25": f"{rg}_TXD3", "26": f"{rg}_TXD2", "27": f"{rg}_TXD1", "28": f"{rg}_TXD0", "29": f"{rg}_TXCLK",
                 "37": f"{rg}_TXEN", "32": f"{pre}_RXCLK_S", "33": f"{pre}_RXD0_S", "34": f"{pre}_RXD1_S",
                 "35": f"{pre}_RXD2_S", "36": f"{pre}_RXD3_S", "38": f"{pre}_RXCTL_S", "39": "NC", "40": "NC",
-                "43": f"{pre}_PHY_RST_L", "44": f"{pre}_PHY_INT_L", "45": "NC", "46": f"{pre}_LED_ACT",
+                "43": rst, "44": intr, "45": "NC", "46": f"{pre}_LED_ACT",
                 "47": f"{pre}_LED_LINK", "49": "GND"}
         ic(c, "DP83867E", nets, "DP83867E")
         c.R(f"{pre}_RBIAS", "GND", "11k 1%", 0, 0)                  # RBIAS 11 kOhm 1% (pin table)
@@ -198,9 +201,13 @@ def sheet_eth(s):
             c.R(f"{pre}_{a}", f"{rg}_{b}", "22", 0, 0)              # source series termination at the PHY
         c.R(f"{pre}_CLKOUT", f"{rg}_MCLKINOUT", "0", 0, 0, dnp=True)   # SoC MCLK option, not needed for RGMII [CONFIRM]
         c.R(vio, f"{rg}_MDIO", "2.2k", 0, 0)                         # MDIO pull-up (pin table)
-        c.R(vio, f"{pre}_PHY_INT_L", "10k", 0, 0)
-        c.R(vio, f"{pre}_PHY_RST_L", "10k", 0, 0)
-        c.C(f"{pre}_PHY_RST_L", "GND", "100n", 0, 0)
+        if i == 0:
+            c.R(vio, rst, "10k", 0, 0)
+            c.R(vio, intr, "10k", 0, 0)
+        else:
+            shifter(c, f"{pre}_PHY_RST_L", rst, vio)
+            shifter(c, f"{pre}_PHY_INT_L", intr, vio)
+        c.C(rst, "GND", "100n", 0, 0)
         part(c, "Y", CRYSTAL25[0], CRYSTAL25[1], CRYSTAL25[2],
              {"1": f"{pre}_XI", "3": f"{pre}_XO", "2": "GND", "4": "GND"}, "25 MHz 18 pF")
         c.C(f"{pre}_XI", "GND", "27p C0G", 0, 0)                     # 2 x (CL - Cstray): 2 x (18 - 4.5) [CONFIRM stray]

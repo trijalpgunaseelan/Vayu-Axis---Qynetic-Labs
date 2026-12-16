@@ -2,9 +2,9 @@ STAGE 4 · VAYU AXIS REV A0 · CONFIDENTIAL
 
 # Main-board schematic
 
-The full Vayu Axis Rev A0 carrier schematic: 11 sheets, 878 parts, every SoM pin wired from the Stage 1 connector map. 16 December 2026, Rev A0.
+The full Vayu Axis Rev A0 carrier schematic: 11 sheets, 882 parts, every SoM pin wired from the Stage 1 connector map. 16 December 2026, Rev A0.
 
-**Gate status.** Both checks pass: the generator's own checks and KiCad ERC (0 errors, 0 warnings). The stage gate stays open. 14 Stage 3 items are still open (section 5), several parts are not yet shown to be rated to −40 °C (section 6), and the [CONFIRM] values in section 7 need answers before layout. Layout (Stages 5–10) cannot start until the Forlinx B2B connector drawing arrives (O4).
+**Gate status.** All checks pass: the generator's own checks, the voltage-domain check and KiCad ERC (0 errors, 0 warnings). The stage gate stays open. 14 Stage 3 items are still open (section 5), several parts are not yet shown to be rated to −40 °C (section 6), and the [CONFIRM] values in section 7 need answers before layout. Layout (Stages 5–10) cannot start until the Forlinx B2B connector drawing arrives (O4).
 
 ---
 
@@ -22,6 +22,7 @@ docker run --rm -u 0 -v $PWD:/w -w /w/hardware/kicad/vayu-axis kicad/kicad:9.0.9
 | `tools/kicad/axis_s_power.py` | 01 power input (reuses the Stage 2 `power_circuit.py`, same references as the test board), 02 point-of-load rails and eFuses |
 | `tools/kicad/axis_s_som.py` | 03 SoM connectors P1–P4, boot and service pads, board ID, debug UART |
 | `tools/kicad/axis_s_io.py` | 04 Ethernet, 05 USB and HDMI, 06 PCIe clocks and M.2, 07 CAN FD, 08 RS485, 09 RS232, 10 DI/DO/AI, 11 housekeeping |
+| `tools/kicad/check_domains.py` | Voltage-domain check, run by the generator (section 2a) |
 | `tools/kicad/axis_common.py` | Footprint names, the reference ranges per sheet (sheet k uses k×100+1 to k×100+99), the Stage 3 to-do register |
 
 The method is the Vayu Ultra one. Every pin gets a short stub and a net label, or a no-connect flag. So the drawn connectivity is exactly the scripted netlist, and the netlist can be checked without reading the drawing. Parts are packed in rows with room for their labels, so no two parts touch. Nets used on more than one sheet become global labels.
@@ -41,12 +42,13 @@ Symbols come from three places:
 Full outputs: `docs/evidence/stage4/gen_axis_sch-output.txt` and `docs/evidence/stage4/erc.rpt`. The netlist, the draft BOM and the Stage 3 to-do list are in the same folder.
 
 ```
-passed   sch       every net has two or more pins (639 nets)
+passed   sch       every net has two or more pins (641 nets)
 passed   sch       every footprint named resolves to a file
 passed   sch       symbol pins equal footprint pads on every part with a footprint (exception: LM74800 pad 13)
 warning  sch       12 parts wait for a Stage 3 footprint (all listed): BT1101, J401, J402, J601, J602, J603, J605, P1, P2, P3, P4, U1102
 passed   sch       no IC has two signal pins on one net
-passed   sch       11 sheets, 878 parts, 190 global nets written to hardware/kicad/vayu-axis
+passed   domain    117 SoM GPIO nets checked against their 1.8 / 3.3 V bank: no pull-up to a higher rail, every IC on a matching I/O rail (5 reviewed exceptions: EXP_INT_L_1V8/U1105, PWR_FAIL_L/U4, RTC_INT_L_1V8/U1103, USBA1_VBUS_EN/U210, USBA2_VBUS_EN/U211)
+passed   sch       11 sheets, 882 parts, 190 global nets written to hardware/kicad/vayu-axis
  ** ERC messages: 0  Errors 0  Warnings 0
 ```
 
@@ -56,6 +58,23 @@ Exceptions, each intended:
 - LM74800 pad 13 is the exposed pad, which has no symbol pin (Stage 2).
 - The same-IC check allows supply pins, the RE/DE tie on each ISO1430, the paralleled OUT and IN pins of each TPS27S100A, and the SE050 VOUT–VCC link.
 
+## 2a. Voltage-domain check
+
+ERC cannot see voltage. `tools/kicad/check_domains.py` reads the I/O voltage of every SoM GPIO pin from the connector map (1.8 V or 3.3 V). It then checks, for each of those nets:
+- that no resistor pulls it to a higher rail;
+- that every IC on it, or behind one series resistor, has an I/O rail of the same voltage.
+
+Every exception carries the data-sheet reason it is safe:
+
+| Net | Part | Why it is safe |
+|---|---|---|
+| EXP_INT_L_1V8 | TCA9539 | INT is open drain, pulled to 1.8 V |
+| RTC_INT_L_1V8 | MCP7940N | MFP is open drain, pulled to 1.8 V |
+| PWR_FAIL_L | TPS3700 | Open-drain output, pulled to 3.3 V |
+| USBA1/2_VBUS_EN | TPS25940-Q1 | EN/UVLO is an input rated to 20 V |
+
+**Fault found and fixed.** ETH1_PHY_RST_L and ETH1_PHY_INT_L come from a 1.8 V SoM bank, but PHY 2 runs its I/O at 3.3 V (RGMII1 is a 3.3 V bank). The first version pulled both lines up to 3.3 V, which would back-drive the SoC's 1.8 V pins. A 1.8 V reset level is also below the PHY's 3.3 V input threshold. Both lines now cross 2N7002 shifters, like the M.2 sideband (D35). ERC had passed with the fault in place.
+
 ## 3. Sheets
 
 | Sheet | Parts | DNP | Contents |
@@ -63,7 +82,7 @@ Exceptions, each intended:
 | 01 power input | 114 | 0 | Stage 2 front end: OR-ing, surge, LM5177 buck-boost to 12V_SOM, 46.3 V hold-up bank, power-fail window. FE bond: M3 pad, 1 MΩ and 4.7 nF 2 kV to GND. VIN_SENSE_ADC divider 200k / 6.81k: 1.19 V at 36 V, 1.52 V at the 46.3 V bank |
 | 02 POL rails | 99 | 6 | Three TPS56637 buck converters: 5V, 3V3_M2A and 3V3_M2B. TPS62132 for 3V3_SYS (EN = CARRIER_EN). TLV75518P for 1V8_SYS. Six TPS25940-Q1 eFuses: four M.2 slots and two USB VBUS |
 | 03 SoM | 28 | 0 | P1–P4 pin for pin from `tools/data/som_connector_map.csv`. MASKROM, RECOVERY, RESET and PWRON pad pairs. Board ID divider. SD pins to JTAG pads (D27). Debug UART with 100 Ω and ESD |
-| 04 Ethernet | 89 | 2 | Two DP83867E PHYs with RGMII0 at 1.8 V and RGMII1 at 3.3 V (D22). One TPS62130 for 1V0_ETH and a TLV75525P for each PHY (D33). 25 MHz EB2532 crystals. RX_CTRL strap mode 3. 22 Ω series on the PHY outputs. Magjack placeholders |
+| 04 Ethernet | 93 | 2 | Two DP83867E PHYs with RGMII0 at 1.8 V and RGMII1 at 3.3 V (D22). One TPS62130 for 1V0_ETH and a TLV75525P for each PHY (D33). 25 MHz EB2532 crystals. RX_CTRL strap mode 3. 22 Ω series on the PHY outputs. PHY 2 reset and interrupt through FET shifters (section 2a). Magjack placeholders |
 | 05 USB / HDMI | 48 | 0 | Two USB-A 3.0 ports, each with 100 nF TX AC caps, TPD4E05U06 and TPD2E2U06. USB-C service port: Rd 5.1k, VBUS sense only, no power taken. HDMI: TPS2553-Q1 5 V (100–150 mA), PCA9306 for DDC, HPD divider to 1.8 V, three TPD4E05U06 |
 | 06 PCIe / M.2 | 81 | 0 | DSC1124 into the LMKDB1104, feeding SoM ports 0/1 and the AI and NVMe slots. Two Key-M sockets at ×2, Key-B (PCIe, USB 2.0, nano-SIM) and Key-E (PCIe only). 220 nF host-TX caps. 2N7002 shifters for PERST#, CLKREQ#, RESET# and WAKE# (D35) |
 | 07 CAN FD | 96 | 12 | Four ports in two isolated groups. Each port: MCP2518FD, DSC1001 40 MHz, ISO7721, TCAN1462V and ESD2CAN24-Q1. Split termination is DNP. Group supply per D34 |
