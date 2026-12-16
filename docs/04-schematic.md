@@ -48,6 +48,7 @@ passed   sch       symbol pins equal footprint pads on every part with a footpri
 warning  sch       12 parts wait for a Stage 3 footprint (all listed): BT1101, J401, J402, J601, J602, J603, J605, P1, P2, P3, P4, U1102
 passed   sch       no IC has two signal pins on one net
 passed   domain    117 SoM GPIO nets checked against their 1.8 / 3.3 V bank: no pull-up to a higher rail, every IC on a matching I/O rail (5 reviewed exceptions: EXP_INT_L_1V8/U1105, PWR_FAIL_L/U4, RTC_INT_L_1V8/U1103, USBA1_VBUS_EN/U210, USBA2_VBUS_EN/U211)
+passed   isolation 9 ground domains stay separate across 27 barrier parts; every isolator and isolated supply spans two domains
 passed   sch       11 sheets, 882 parts, 190 global nets written to hardware/kicad/vayu-axis
  ** ERC messages: 0  Errors 0  Warnings 0
 ```
@@ -74,6 +75,12 @@ Every exception carries the data-sheet reason it is safe:
 | USBA1/2_VBUS_EN | TPS25940-Q1 | EN/UVLO is an input rated to 20 V |
 
 **Fault found and fixed.** ETH1_PHY_RST_L and ETH1_PHY_INT_L come from a 1.8 V SoM bank, but PHY 2 runs its I/O at 3.3 V (RGMII1 is a 3.3 V bank). The first version pulled both lines up to 3.3 V, which would back-drive the SoC's 1.8 V pins. A 1.8 V reset level is also below the PHY's 3.3 V input threshold. Both lines now cross 2N7002 shifters, like the M.2 sideband (D35). ERC had passed with the fault in place.
+
+## 2b. Isolation-barrier check
+
+`tools/kicad/check_isolation.py` runs inside the generator. It treats every part as joining all of its nets, except the barrier parts (ISO7721, ISO1430, ISO7742, ISO1640, ISO1228, UCC12050, the ZA9368 transformers and the magjack). It then confirms that the nine grounds (GND, GNDISO_CANA, GNDISO_CANB, GNDISO_R485A, GNDISO_R485B, GNDISO_R232, FGND_DI, FGND_DO, FGND_AIN) stay in separate groups, and that every barrier part spans two of them. A capacitor, TVS, resistor or IC placed across a barrier by mistake would merge two grounds and fail the run. The check was proved by adding a test capacitor from GND to GNDISO_CANA, which it reported as `failed isolation 1 barrier faults: GND and GNDISO_CANA are joined`.
+
+The check covers schematic connectivity only. Creepage and clearance across each barrier (the 0.5 kV working figure accepted at Stage 2) is a layout check at Stage 6 and is not covered here.
 
 ## 3. Sheets
 

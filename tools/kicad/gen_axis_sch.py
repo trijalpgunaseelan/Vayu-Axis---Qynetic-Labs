@@ -271,6 +271,8 @@ def main():
         print("passed   sch       no IC has two signal pins on one net")
     import check_domains                                          # noqa: E402
     fails += 1 if check_domains.check([p for _, _, p in allparts]) else 0
+    import check_isolation                                        # noqa: E402
+    fails += 1 if check_isolation.check([p for _, _, p in allparts]) else 0
     lines = [f"{n}: {' '.join(sorted(pins))}" for n, pins in sorted(nets.items())]
     (EVD / "netlist.txt").write_text("\n".join(lines) + "\n")
     bom = ["ref\tvalue\tfootprint\tmpn\tdnp\tsheet"] + [
